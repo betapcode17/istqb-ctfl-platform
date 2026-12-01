@@ -15,25 +15,11 @@ Nền tảng ôn luyện chứng chỉ **ISTQB Certified Tester Foundation Level
 
 ## Mục lục
 
-1. [Điểm nổi bật dành cho Nhà tuyển dụng (Engineering Highlights)](#-điểm-nổi-bật-dành-cho-nhà-tuyển-dụng-engineering-highlights)
-2. [Kiến trúc hệ thống (System Architecture)](#-kiến-trúc-hệ-thống-system-architecture)
-3. [Hướng dẫn sử dụng chi tiết cho người mới (kèm ảnh màn hình)](#-hướng-dẫn-sử-dụng-chi-tiết-cho-người-mới)
-4. [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
-5. [Hướng dẫn cài đặt & chạy Local](#-hướng-dẫn-cài-đặt--chạy-local)
-6. [Deploy lên Vercel Production](#-deploy-lên-vercel-production)
-
----
-
-## 🚀 Điểm nổi bật dành cho Nhà tuyển dụng (Engineering Highlights)
-
-| Khía cạnh | Giải pháp kỹ thuật đã triển khai |
-| :--- | :--- |
-| **Data Extraction & Deduplication Pipeline** | Xử lý 16 bộ đề gốc (ISTQB Sample A–D, ASTQB Sample #3–#4, Bộ đề 01–10), trích xuất bảng biểu, hình ảnh và khử trùng lặp thành **604 câu hỏi chuẩn hóa** gắn ánh xạ `learning_objective`, `k_level`, `chapter`, `also_in_exams`. |
-| **Post-Reveal Theory Highlighting Engine** | Engine ánh xạ ngữ nghĩa phía client ([`theoryMatch.ts`](istqb-web/frontend/src/lib/theoryMatch.ts)) tự đối chiếu từng câu hỏi với 77 mục Syllabus (kể cả 49 câu không có sẵn mã LO bằng section/keyword fallback), chỉ kích hoạt sau khi người dùng **Xem đáp án** (`revealResult === true`) để không lộ gợi ý sớm, đồng thời **bôi vàng (`<mark>`)** chính xác đoạn & từ khóa liên quan cả trên thẻ câu hỏi lẫn trong ngăn kéo lý thuyết. |
-| **Interactive Zoom/Pan Tree Mind Map** | Tự xây dựng engine bố cục cây phân nhánh ngang trái → phải + kết nối SVG orthogonal ([`MindMapViewer.tsx`](istqb-web/frontend/src/components/MindMapViewer.tsx)) hỗ trợ zoom theo con trỏ chuột (`25%–250%`), kéo di chuyển (drag pan), vừa khung (`Fit`), đóng/mở nhánh, tìm kiếm bôi vàng song ngữ và chuyển đổi **Song ngữ / Tiếng Việt / English** cho cả 6 chương. |
-| **On-Demand Translation + MongoDB Caching** | API `POST /api/practice/translate` dịch toàn bộ đề bài, từng đáp án A–E và giải thích sang Tiếng Việt, sau đó cache trực tiếp vào MongoDB (`question_vi`, `options_vi`, `explanation_vi`) để các lần truy cập sau phản hồi tức thì mà vẫn bảo toàn bản giải thích biên soạn sẵn. |
-| **Hybrid Session Persistence** | Tiến độ luyện tập (`/practice`), vị trí câu thi thử (`/exam/[sessionId]`) và bộ lọc ôn câu sai (`/mistakes`) được lưu tức thì ở `localStorage` và đồng bộ bất đồng bộ lên MongoDB (`User.practiceState`), giữ nguyên đúng câu đang làm, thứ tự trộn câu và đáp án đã chọn khi F5 hoặc đổi thiết bị. |
-| **Weighted Mock Exam & Mastery Bank** | Sinh đề thi thử 40 câu theo đúng tỷ trọng chuẩn CTFL v4.0 (Ch.1: 8, Ch.2: 6, Ch.3: 5, Ch.4: 11, Ch.5: 8, Ch.6: 2); tự động phân tích điểm yếu theo từng chương; **Kho câu sai** yêu cầu trả lời đúng **2 lần liên tiếp** mới chuyển sang *Đã thuộc (Mastered)*. |
+1. [Kiến trúc hệ thống (System Architecture)](#-kiến-trúc-hệ-thống-system-architecture)
+2. [Hướng dẫn sử dụng chi tiết cho người mới (kèm ảnh màn hình)](#-hướng-dẫn-sử-dụng-chi-tiết-cho-người-mới)
+3. [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
+4. [Hướng dẫn cài đặt & chạy Local](#-hướng-dẫn-cài-đặt--chạy-local)
+5. [Deploy lên Vercel Production](#-deploy-lên-vercel-production)
 
 ---
 
