@@ -97,16 +97,67 @@ router.post("/practice/answer", requireAuth, async (req: AuthRequest, res: Respo
 });
 
 async function translateChunkEnToVi(chunk: string): Promise<string> {
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(
-    chunk
-  )}`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  if (!res.ok) {
-    throw new Error(`Translation upstream error (${res.status})`);
+  const headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+  };
+
+  // Provider 1: Google Translate gtx
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(
+      chunk
+    )}`;
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(7000) });
+    if (res.ok) {
+      const data = (await res.json()) as unknown[][];
+      const segments = Array.isArray(data?.[0]) ? data[0] : [];
+      const text = segments.map((seg) => (Array.isArray(seg) ? String(seg[0] || "") : "")).join("");
+      if (text.trim()) return text;
+    }
+  } catch {
+    // try fallback
   }
-  const data = (await res.json()) as unknown[][];
-  const segments = Array.isArray(data?.[0]) ? data[0] : [];
-  return segments.map((seg) => (Array.isArray(seg) ? String(seg[0] || "") : "")).join("");
+
+  // Provider 2: Google Translate clients5 endpoint
+  try {
+    const url2 = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=vi&q=${encodeURIComponent(
+      chunk
+    )}`;
+    const res2 = await fetch(url2, { headers, signal: AbortSignal.timeout(7000) });
+    if (res2.ok) {
+      const data2 = (await res2.json()) as unknown;
+      if (Array.isArray(data2) && typeof data2[0] === "string" && data2[0].trim()) {
+        return data2[0];
+      }
+      if (Array.isArray(data2) && Array.isArray(data2[0])) {
+        const text2 = (data2[0] as unknown[])
+          .map((item) => (Array.isArray(item) ? String(item[0] || "") : String(item || "")))
+          .join("");
+        if (text2.trim()) return text2;
+      }
+    }
+  } catch {
+    // try fallback
+  }
+
+  // Provider 3: MyMemory public translation API (chunks <= 450 chars work best)
+  const mmParts = chunk.length <= 450 ? [chunk] : chunk.match(/.{1,420}(?:\s+|$)/g) || [chunk];
+  const mmOut: string[] = [];
+  for (const part of mmParts) {
+    const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
+      part.trim()
+    )}&langpair=en|vi`;
+    const mmRes = await fetch(mmUrl, { headers, signal: AbortSignal.timeout(8000) });
+    if (!mmRes.ok) {
+      throw new Error(`Translation fallback error (${mmRes.status})`);
+    }
+    const mmData = (await mmRes.json()) as { responseData?: { translatedText?: string } };
+    const tr = mmData?.responseData?.translatedText || "";
+    if (!tr.trim()) {
+      throw new Error("Empty translation from all providers");
+    }
+    mmOut.push(tr);
+  }
+  return mmOut.join(" ");
 }
 
 async function translateEnToVi(text: string): Promise<string> {
