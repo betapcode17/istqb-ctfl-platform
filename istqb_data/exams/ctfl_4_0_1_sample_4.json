@@ -1,0 +1,2032 @@
+{
+  "source_exam": "ctfl_4_0_1_sample_4",
+  "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+  "source_files": [
+    "CTFL-4.0.1_Sample-Questions-4.pdf",
+    "CTFL-4.0.1_Sample-Answers-4.pdf"
+  ],
+  "total_questions": 40,
+  "questions": [
+    {
+      "id": "ctfl4-s4-1",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "1",
+      "is_appendix": false,
+      "language": "en",
+      "question": "In what way does root cause analysis contribute to quality assurance?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Helps to better identify and correct the root cause of defects",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Outlines how development teams can code faster",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Specifies the desired root causes to be achieved by other teams",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Contributes to the justification of future project funding",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. Root cause analysis can determine common causes of issues. Addressing these common causes by process improvement can increase quality. B is incorrect because root cause analysis will not make the developers code faster, better maybe, not faster. C is incorrect because root causes generally are not good things that should be transferred between teams. D is not correct because it will not improve funding. FL-1.2.2 (K1) Recall the relation between testing and quality assurance",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.2.2",
+      "k_level": "K1",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-2",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "2",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are working in an Agile team where the testers are being accused of slowing down the process because of the time system testing is taking. Which of the following would be an approach that would better spread the skills of the team to complete the tasks?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Whole Team",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Team Split",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Behavior-Driven Development",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Waterfall",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. The whole team approach would support the developers helping with the testing tasks rather than waiting for the testers to complete all the testing. FL-1.5.2 (K1) Recall the advantages of the whole team approach",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.5.2",
+      "k_level": "K1",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-3",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "3",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is an example of debugging?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "A tester finds a defect and reports it",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "A tester retests a fix from the developer and finds a regression",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "A developer finds and fixes a defect",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A developer performs unit testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. Debugging is what the developer does to identify the cause of the defect, analyze it and fix it. D may involve debugging, if the developer finds a defect, but the act of unit testing is not the same as debugging. FL 1.1.2 (K2) Differentiate testing from debugging",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.1.2",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-4",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "4",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is a true statement about exhaustive testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "It is a form of stress testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "It is not feasible except in the case of trivial software",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "It is commonly done with test automation",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "It is normally the responsibility of the developer during unit testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. Exhaustive testing, all combinations of inputs and preconditions, is not feasible unless the software is trivially simple. Otherwise, it would take too long and might not even be possible. FL-\n1.3.1 (K2) Explain the seven testing principles.",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.3.1",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-5",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "5",
+      "is_appendix": false,
+      "language": "en",
+      "question": "If you need to provide a report showing test case execution coverage of the requirements, what do you need to track?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Traceability between the test cases and the requirements",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Coverage of the risk items by test case",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Traceability between the requirements and the risk items",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Coverage of the requirements by the test cases that have been designed",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. In order to show the test execution coverage of the requirements you will need traceability between the requirements and the test cases. As the test cases are executed this traceability can be used to record tests executed against the requirements. B is not correct because it’s looking for requirements coverage, not risk coverage. C is not correct because it’s looking for test execution, not risk items. D is not correct because it’s looking for test cases that have been executed, not just designed. FL-1.4.4 (K2) Explain the value of maintaining traceability",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.4",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-6",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "6",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Who normally writes the test plan for a project?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "The project manager",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The product owner",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "The test manager",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The tester",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. Writing and updating the test plan is normally the responsibility of the test manager. A, B and D may contribute to the test plan, but the overall responsibility belongs to the test manager. FL-1.4.5 (K2) Compare the different roles in testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.5",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-7",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "7",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Your team has conducted a quality risk analysis and has determined the likelihood, impact and mitigation plan for each identified risk. This information should be captured in what work product?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Test strategy",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test plan",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Risk register",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Risk plan",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct, per the syllabus. This information should be recorded in the risk register. The risk register should be referenced in the test plan for the project. FL-1.4.3 (K2) Differentiate the testware that supports the test activities",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.3",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-8",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "8",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are working with a junior tester who has been given a user story to test. They have created only one positive path test for the story. You know there are more areas that should be tested for this story, including negative scenarios. Which of the following generic skills do they appear to be lacking?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Communication",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Curiosity",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Confidence",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Creativity",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct. It appears they are lacking in creativity in designing test scenarios. A is not correct because there is no indication that they are not communicating effectively. B is not correct, although if they were more curious, they might have done more investigation. C is not correct because it doesn’t appear that confidence is a factor, rather that they just aren’t approaching the test creation with much creativity. FL-1.5.1 (K2) Give examples of the generic skills required for testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.5.1",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-9",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "9",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is an example of a good testing practice?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Different test levels should have specific test objectives",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Testers should have development experience",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Developers should determine the order of test execution in the test procedures",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Test design should begin when the code is complete to avoid changes",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. This is a good testing practice. B is not a requirement for many testers. C is not correct because this should be determined by the testers based on priority, risk, availability, etc. D is not correct because test design should start during code design and implementation. FL-2.1.2 (K1) Recall good testing practices that apply to all software development lifecycles",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.2",
+      "k_level": "K1",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-10",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "10",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which development approach captures the requirements in a simple test case format?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "TDD",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "BDD",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "ATDD",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "TBD",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. Behavior-driven development uses the given/when/then format to define the test cases. Those are then used as the requirements to develop the code. FL-2.1.3 (K1) Recall the examples of test-first approaches to development",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.3",
+      "k_level": "K1",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-11",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "11",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Usability testing is an example of which type of testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Functional",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Non-functional",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Structural",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Change-related",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. Usability is one of the non-functional test types according to ISO 25010. FL-2.2.2 (K2) Distinguish the different test types",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.2.2",
+      "k_level": "K2",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-12",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "12",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You have been receiving daily builds from the developers. Even though they are documenting the fixes they are including in each build, you are finding that the fixes either aren’t in the build or are not working. What type of testing is best suited for finding these issues?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Unit testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "System testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Confirmation testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Regression testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. Confirmation testing will determine if a fix is present in a build and if it actually fixes the defect it is supposed to fix. A is not correct because this would be conducted by the developer as they fix the issues. While it might catch a fix that doesn’t work, it’s not likely to catch the check-in/build process that is excluding the fix from the build. B is not correct because system testing will take longer to pinpoint this problem and may result in more troubleshooting time when the problem is discovered again. D is not correct because this is the testing that is done to see if there have been any unintended changes in the software’s behavior. FL-2.2.3 (K2) Distinguish confirmation testing from regression test",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.2.3",
+      "k_level": "K2",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-13",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "13",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Your team has just completed a retrospective. They have discussed what was successful and should be retained, and they discussed what improvements are needed. What else do they need to discuss in order to recognize process improvements?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "When will the accepted changes be made",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Who is to blame for the shortcomings of the project",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "How much money was spent that could have been saved",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Why changes were not made earlier in the project",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. It’s great to gather the information, but in order for change to really be made, it has to be planned for implementation in future sprints/releases/projects. B is not correct because retrospectives are not about blaming. C is not part of a retrospective, although this information may be gathered by the project manager. D is also tending toward blaming but is something that should be considered as it may impact the ability to implement future changes. FL-2.1.6 (K2) Explain how retrospectives can be used as a mechanism for process improvement",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.6",
+      "k_level": "K2",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-14",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "14",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Your organization has decided to implement DevOps. One of the biggest concerns from the operations people is that there have been ongoing performance issues in production. How will implementing DevOps and CI/CD help with this problem?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "It won’t - the problem needs to be addressed during design",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Performance testing can be integrated into the CI/CD pipeline to test it incrementally and repeatedly throughout development",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Performance testing will be the main focus of the system integration testing, after the code has been delivered to the test environment",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Performance testing experts will be used to conduct the performance testing in an isolated environment which is developed using Infrastructure as Code",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. With a CI/CD implementation, performance testing can be implemented throughout the pipeline, starting with the unit testing and continuing through to the fully developed product. CI/CD will also help ensure that the delivery is into the proper environments that can support the various types of testing. A is not correct. The problem probably does need to be addressed during design, but it needs to be tested throughout the pipeline. C is not correct because testing performance only in SIT doesn’t leverage the capabilities of the testing pipeline. D is not correct because performance testing can be conducted early and often through the pipeline, although a final test in an isolated environment may be needed as well. FL-2.1.4 (K2) Summarize how DevOps might have an impact on testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.4",
+      "k_level": "K2",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-15",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "15",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following techniques is a form of static testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Error guessing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Automated regression testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Providing inputs and examining the resulting outputs",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Code review",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct, per syllabus. A, B and C are all forms of dynamic testing. FL-3.1.1 (K1) Recognize types of work products that can be examined by static testing techniques",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-3.1.1",
+      "k_level": "K1",
+      "chapter": "Chapter 3",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-16",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "16",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are frequently asked to participate in reviews of requirements. Unfortunately, you usually receive the document to be reviewed the night before the review meeting will be held. This is resulting in your not doing a thorough review and having to work significant overtime to get the review done. What review success factor is missing from this process?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Management support for the overall review process",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Reviewing only small chunks at a time",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Training for the proper performance in the meetings",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Allowing adequate time to conduct the review",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct. The reviewers are not being given adequate time to conduct the review. A is not correct but might be an issue given that this is a repeated problem and could indicate that the schedules are not realistic. B is not correct because there’s no indication that the work product is too big, just that it’s being delivered too late. C is not correct because the problem is not with the meetings. FL-3.2.5 (K1) Recall the factors that contribute to a successful review",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.5",
+      "k_level": "K1",
+      "chapter": "Chapter 3",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-17",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "17",
+      "is_appendix": false,
+      "language": "en",
+      "question": "What is the main difference between static and dynamic testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Static testing is performed by developers; dynamic testing is performed by testers",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Manual test cases are used for dynamic testing; automated tests are used for static testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Static testing must be executed before dynamic testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Dynamic testing requires executing the software; the software is not executed during static testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct. Dynamic testing is done while the software is actually running whereas static testing depends on examining the software while it is not running. A is not correct because both types of testing can be done by both developers and testers. B is not correct because manual and automated tests can be used for dynamic testing. C is not correct because static testing can occur at any time although it is usually done before dynamic testing. FL-3.1.3 (K2) Compare and contrast static testing and dynamic testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-3.1.3",
+      "k_level": "K2",
+      "chapter": "Chapter 3",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-18",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "18",
+      "is_appendix": false,
+      "language": "en",
+      "question": "If a review session is led by the author of the work product, what type of review is it?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Ad hoc",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Walkthrough",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Inspection",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Audit",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. In a walkthrough, the author normally leads the review session. A is not correct as this is not normally an organized session. C is not correct because an inspection is normally led by the facilitator (moderator). D is not correct because an audit is usually led by a third party. FL-3.2.4 (K2) Compare and contrast the different review types",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.4",
+      "k_level": "K2",
+      "chapter": "Chapter 3",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-19",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "19",
+      "is_appendix": false,
+      "language": "en",
+      "question": "If test cases are derived from looking at the code, what type of test technique is being used?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Black-box",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "White-box",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Specification-based",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Behavior-based",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. A, C and D are all black-box and use the specifications or requirements for the test design. FL-4.1.1 (K2) Distinguish black-box, white-box, and experience-based test techniques",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.1.1",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-20",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "20",
+      "is_appendix": false,
+      "language": "en",
+      "question": "How is statement coverage determined?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Number of test decision points divided by the number of test cases",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Number of branches tested divided by the total number of executable statements",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Number of possible test case outcomes divided by the total number of function points",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Number of executable statements tested divided by the total number of executable statements",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct, per syllabus as each tested statement is considered to be exercised. A, B and C are not valid measures. FL-4.3.1 (K2) Explain statement testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.3.1",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-21",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "21",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are working on a project with very tight deadlines. The code is being developed but is not yet executable. What type of testing could you apply that would help find defects now?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Black-box",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "White-box",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Experience-based",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Factor-based",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. You have code that can be structurally reviewed for items such as the proper handling of branching. A and C are not correct because nothing can be executed yet. D is not correct because it’s not a type of testing. FL-4.3.3 (K2) Explain the value of white-box testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.3.3",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-22",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "22",
+      "is_appendix": false,
+      "language": "en",
+      "question": "If you are using error guessing to target your testing, which type of testing are you doing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Specification-based",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Structure-based",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Experience-based",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Reference-based",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. This is an experience-based technique. FL-4.4.1 (K2) Explain error guessing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.4.1",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-23",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "23",
+      "is_appendix": false,
+      "language": "en",
+      "question": "When exploratory testing is conducted using time-boxing and test charters, what is it called?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Schedule-based testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Session-based testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Risk-based testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Formal chartering",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. This is often called session-based testing and may use session sheets. A is not correct. Exploratory doesn’t usually comply to schedules but rather allows the tester to explore and learn about the software. Coverage is difficult to assess which is one of the reasons it is difficult to match the time spent to the amount accomplished. C is not correct. This may be one of the forms of risk-based testing, but it is not entirely RBT. D is not correct as this is not actually a testing term. FL-\n4.4.2 (K2) Explain exploratory testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.4.2",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-24",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "24",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are writing some acceptance criteria for a story. You have decided to make a list of all the likely inputs to the code and the expected outputs based on those inputs. What format are you using?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "IPO chart",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Acceptance-based",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Rules-oriented",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Behavior-driven",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct per the syllabus. This is a rules-oriented format. A is not correct because, although you are tracking the inputs and outputs, you are not tracking the processing. B is not correct because this is not a recognized format. D is not correct because the given/when/then format is referred to as scenario-oriented. FL-4.5.2 (K2) Classify the different options for writing acceptance criteria",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.5.2",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-25",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "25",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are testing a banking application that allows a customer to withdraw 20, 100 or 500 dollars in a single transaction. The values are chosen from a drop-down list and no other values may be entered. How many equivalence partitions need to be tested to achieve 100% equivalence partition coverage?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "1",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "2",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "3",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "4",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct. The values to be tested are 20, 100, 500 and no selection. FL-4.2.1 (K3) Use equivalence partitioning to derive test cases",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.1",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-26",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "26",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are testing a scale system that determines shipping rates for a regional web-based auto parts distributor. Due to regulations, shipments cannot exceed 100 lbs. You want to include boundary value analysis as part of your black-box test design. How many tests will you need to execute to achieve 100% twovalue boundary value analysis? Weight 0 to 10 lbs. 11 to 25 lbs. 26 to 50 lbs. 51 lbs. to 100 Shipping Cost $5.00 $7.50 $12.00 $17.00",
+      "tables": [
+        [
+          [
+            "Weight",
+            "0 to 10 lbs.",
+            "11 to 25 lbs.",
+            "26 to 50 lbs.",
+            "51 lbs. to 100"
+          ],
+          [
+            "Shipping Cost",
+            "$5.00",
+            "$7.50",
+            "$12.00",
+            "$17.00"
+          ]
+        ]
+      ],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "4",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "8",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "10",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "12",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. 2 per valid weight range plus one for a negative weight and one for a weight exceeding 100 lbs (-1, 0, 10, 11, 25, 26, 50, 51, 100, 101). FL-4.2.2 (K3) Use boundary value analysis to derive test cases",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.2",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-27",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "27",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is the correct decision table for the following pseudocode for ordering a hamburger? Note: if you add or delete items from the basic burger, you no longer get the basic burger. Start Select basic burger If customer adds items While items to be added Ask customer which item Add item End while Endif If customer deletes items While items to be deleted Ask customer which item Delete item End while Endif If customer wants fries Add fries to order Endif Complete order End",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "",
+          "image": "assets/ctfl4_s4_q27_opt_a.png"
+        },
+        {
+          "key": "b",
+          "text": "",
+          "image": "assets/ctfl4_s4_q27_opt_b.png"
+        },
+        {
+          "key": "c",
+          "text": "",
+          "image": "assets/ctfl4_s4_q27_opt_c.png"
+        },
+        {
+          "key": "d",
+          "text": "",
+          "image": "assets/ctfl4_s4_q27_opt_d.png"
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. A is not correct because it assumes you can’t add and delete items from a burger. C is not correct because it makes the same assumption as A and has duplicate tests. D is not correct because the Results are wrong for the first four tests. FL-4.2.3 (K3) Use decision table testing to derive test cases",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.3",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-28",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "28",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are testing an e-commerce transaction that has the following states and transitions:\n1. Login (invalid) > Login\n2. Login > Search\n3. Search > Search\n4. Search > Shopping Cart\n5. Shopping Cart > Search\n6. Shopping Cart > Checkout\n7. Checkout > Search\n8. Checkout > Logout For a state diagram, how many transitions should be shown?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "4",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "6",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "8",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "16",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. There are 8 transitions that should be shown in the state diagram as explained in the question. A is not correct as this is only checking one transition from each state. B is not correct because this is probably excluding login > login and search > search. D is not correct because it is checking the invalid transitions as well and those would be included in a state table, not a state diagram. These are: Login (invalid) > Login Login > Search Login > Shopping Cart (invalid transition) Login > Checkout (invalid transition) Search > Login (invalid transition) Search > Search Search > Shopping Cart Search > Checkout (invalid transition) Shopping Cart > Login (invalid transition) Shopping Cart > Search Shopping Cart > Shopping Cart (invalid transition) Shopping Cart > Checkout Checkout > Login (invalid transition) Checkout > Search Checkout > Shopping Cart (invalid transition) Checkout > Logout FL-4.2.4 (K3) Use state transition testing to derive test cases",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.4",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-29",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "29",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are creating test cases for the following story, applying the ATDD approach. As a hotel owner I want to reserve all the rooms on a floor before moving to the next floor So I can maximize the efficiency of the housekeeping staff You have decided to apply boundary value analysis to this requirement and have identified the following partitions for the occupancy of a floor: 0 | 1 - floor full | overbooked You also want to be sure that the software is usable by the staff and that it performs quickly in determining which floors have availability. You have designed the following test cases:\n1. Test with 1 occupant on the floor\n2. Test with the floor full and ensure the next floor is made available for bookings\n3. Test with 0 occupants on the floor and ensure that floor is only available when lower floors are fully booked\n4. Test the usability to ensure hotel staff will find the software usable\n5. Test for response time when the system is at average load and the hotel is 80% occupied What are you missing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "A test with a floor partially occupied but not fully occupied",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "A test for performance",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "A test for trying to assign someone to a floor that is full",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A test for usability",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. The test that is missing is to try to see if you can allocate someone to a floor that is already fully booked. This is a negative test and should result in an error. A is covered by testing with one occupant. B and D are covered. FL-4.5.3 (K3) Use acceptance test-driven development (ATDD) to derive test cases",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.5.3",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-30",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "30",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Level of risk is determined by which of the following?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Likelihood and impact",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Priority and risk rating",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Probability and practicality",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Risk identification and mitigation",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. The combination of likelihood and impact is normally used to determine the overall risk level (sometimes called the risk priority number). FL-5.2.1 (K1) Identify risk level by using risk likelihood and risk impact",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.2.1",
+      "k_level": "K1",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-31",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "31",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is an example of a good exit criterion from system testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "All tests should be completed",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The project budget should be spent",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "All defects should be fixed",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "All severity 1 defects must be resolved",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct. This is measurable and clear. A is not correct because completed is not a clear term and this might not be a reasonable goal and “should” is not a clear goal. B is not correct because spending the budget is generally not the goal and you wouldn’t expect the budget to be spent when system testing is done because that leaves no money for acceptance testing or roll out. C is not correct because this is a “should” and also probably is not realistic. FL-5.1.3 (K2) Compare and contrast entry criteria and exit criteria",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.3",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-32",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "32",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are working on a project and have determined that exploratory testing is the best test technique to apply. Which testing quadrant are you using?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Q1",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Q2",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Q3",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Q4",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. Exploratory testing belongs to quadrant 3. FL-5.1.7 (K2) Summarize the testing quadrants and their relationships with test levels and test types",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.7",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-33",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "33",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is a project risk?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "A defect that is causing a performance issue",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "A duplicate requirement",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "An issue with a data conversion procedure",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A schedule that requires work during Christmas shutdown",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct, this is a risk to the entire project. A, B and C are product risks. FL-5.1.7 (K2) Summarize the testing quadrants and their relationships with test levels and test types",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.7",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-34",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "34",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You have just completed testing on a major ERP implementation. The project has taken two years and is now ready for final approval before go-live. What test documentation should be produced at this time?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Formal test completion",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Testing team task board",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Email to the team congratulating them on their success",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Burn down chart",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. At this point in the project, the formal test completion report should be prepared. B and D are used for information communication during the project work. C might be premature as final approval has not yet been obtained and this is not test documentation FL-5.3.3 (K2) Exemplify how to communicate the status of testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.3.3",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-35",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "35",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are working on a project that is releasing software to the test team in iterations. In iteration 3 you identified a failure. The developer found and fixed the defect and released the fix in iteration 4. You confirmed the fix and closed the defect report. You are now testing iteration 7 and the failure has occurred again. You have talked to the developer and he doesn’t know how or when the failure came back and has asked you to investigate. How can configuration management help you gather more information on this failure?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "You can see what changed in iteration 4 to fix the problem",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "You can reload and retest iterations 5 and 6 to see where the problem was re-introduced",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "You can review all the code changes that have occurred since iteration 4 to see what might have broken it",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "You can improve the regression testing to ensure the failure is caught earlier",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. Because you have configuration management, you should be able to obtain and reinstall the code from iterations 5 and 6 and see where the problem was re-introduced. A is not correct as that would have helped with the initial confirmation test and maybe regression testing, but it doesn’t help with the current problem. C is the responsibility of the developer. D is a good idea but won’t help with the current situation. FL-5.4.1 (K2) Summarize how configuration management supports testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.4.1",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-36",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "36",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are estimating the testing time required for a new project. You have gathered information from three experts and they have given you the following numbers in days: Using the average numbers from the table above and applying the three-point estimation technique, what is the estimate?",
+      "tables": [],
+      "images": [
+        "assets/ctfl4_s4_q36_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "325 ± 45",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "81.25 ± 8",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "54.17 ± 7.5",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "40 ± 2",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "C is correct. The formula is (Optimistic + 4(Likely) + Pessimistic)/6 so the answer is (30+220+75)/6 = 54.17 and the standard deviation is (75-30)/6 which is 7.5. FL-5.1.4 (K3) Use estimation techniques to calculate the required test effort",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.4",
+      "k_level": "K3",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-37",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "37",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Consider the following test cases that are used to test an accounting system: Given this information, what is the proper order in which to execute these test cases?",
+      "tables": [],
+      "images": [
+        "assets/ctfl4_s4_q37_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "5, 1, 3, 2, 4",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "1, 2, 4, 5, 3",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "1, 3, 2, 4, 5",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "3, 4, 5, 1, 2",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "B is correct. The goal is to run the highest priority tests as soon as possible. Dependency has to be considered in order for the tests to actually be executed. In order to get the highest priority test run as soon as possible, the correct order is as follows: test 1 has to go first since everything else is dependent on it. Then we need to do 2 so we can do 4 and 5 (the highest priority test) and then 3 is last because 5 is not dependent on it. A is not correct because 5 cannot be run first. C is not correct because it does not run 5 as soon as possible; it defers it until after 3 is run. D is not correct because 3 can’t be run first as it requires 1 and 2. FL-5.1.5 (K3) Apply test case prioritization",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.5",
+      "k_level": "K3",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-38",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "38",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You have received the following description section in a defect report: The report executed per the attached steps, but the data was incorrect. For example, the information in column 1 was wrong. See the attached screenshot. This report is critical to the users and they will be unable to do their jobs without this information. What is the biggest problem with this defect report?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "The developer won’t know how important the problem is",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The developer won’t know how to repeat the test",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "The developer won’t be able to see what the tester is saying is wrong",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The developer won’t know what the tester expected to see",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "D is correct. From this information, the developer only knows the tester thinks the information is wrong, but it’s not clear what was expected. A is incorrect because, although vague, the incident report seems to indicate this is an important problem. B is incorrect because the steps are attached (or so it says). C is incorrect because the screen shot should indicate column 1 that is wrong. FL-5.1.5 (K3) Apply test case prioritization",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.5",
+      "k_level": "K3",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-39",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "39",
+      "is_appendix": false,
+      "language": "en",
+      "question": "What is the primary purpose of a test execution tool?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "It runs automated test scripts to test the test object",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "It automatically records defects in the defect tracking system",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "It analyzes code to determine if there are any coding standard violations",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "It tracks test cases, defects and requirements traceability",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. This is the primary purpose of the test execution tools. B may be something the tool can do, but this is not the primary purpose. C is a static analysis tool and D is a test management tool. FL-6.1.1 (K2) Explain how different types of test tools support testing",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-6.1.1",
+      "k_level": "K2",
+      "chapter": "Chapter 6",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "ctfl4-s4-40",
+      "source_exam": "ctfl_4_0_1_sample_4",
+      "source_label": "ISTQB CTFL v4.0.1 ASTQB Sample Exam #4",
+      "source_files": [
+        "CTFL-4.0.1_Sample-Questions-4.pdf",
+        "CTFL-4.0.1_Sample-Answers-4.pdf"
+      ],
+      "question_number": "40",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is a risk with test automation?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Using an automation tool that will not be supported in the future",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Developing test automation for particularly tedious manual testing areas",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Using technical testers to implement the automation",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Developing automated reporting",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "A is correct. That is a known risk with test automation because it will be dependent upon the tool used for implementation and that tool might fall out of support by the vendor or the community. B, C and D are expected results from automation and are not risks. FL-6.2.1 (K1) Recall the benefits and risks of test automation",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-6.2.1",
+      "k_level": "K1",
+      "chapter": "Chapter 6",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    }
+  ]
+}

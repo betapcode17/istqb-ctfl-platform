@@ -1,0 +1,28 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+dist/
+build/
+out/
+
+# Environment variables & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Deployment & tooling caches
+.vercel/
+*.tsbuildinfo
+
+# Raw copyrighted source PDFs & intermediate extraction dumps
+*.pdf
+10De/
+istqb_data/all_questions_raw.json
+
+# Logs & OS files
+__pycache__/
+*.pyc
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

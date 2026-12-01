@@ -1,0 +1,2068 @@
+{
+  "source_exam": "istqb_sample_exam_c",
+  "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+  "source_files": [
+    "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+    "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+  ],
+  "total_questions": 40,
+  "questions": [
+    {
+      "id": "istqb-c-1",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "1",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is a typical test objective?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Validating that documented requirements are met",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Causing failures and identifying defects",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Initiating errors and identifying root causes",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Verifying the test object meets user expectations",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. Validating that documented requirements are met is\nincorrect as validation is concerned with meeting user requirements and\nexpectations, while verification is concerned with meeting specified\nrequirements, so this would be correct if we replaced ‘validating’ with\n‘verifying’\nb) Is correct. Causing failures and identifying defects is probably the most\ncommon objective of dynamic testing\nc) Is not correct. Initiating errors and identifying root causes is incorrect\nbecause testers do not initiate errors, they try to cause failures. Errors\nare typically made by developers (and cannot really be initiated) and\nresult in defects, which testers attempt to identify either directly through\nstatic testing or indirectly through failures with dynamic testing.\nIdentifying root causes is useful but is part of debugging, which is a\nseparate activity from testing\nd) Is not correct. Verifying the test object meets user expectations is\nincorrect as verification is concerned with checking specified\n(documented) requirements are met, while validation is concerned with\nmeeting user requirements and expectations, so this would be correct if\nwe replaced ‘verifying’ with ‘validating’",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.1.1",
+      "k_level": "K1",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-2",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "2",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following statements BEST describes the difference between testing and debugging?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Testing causes failures while debugging fixes failures",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Testing is a negative activity while debugging is a positive activity",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Testing determines that defects exist while debugging removes defects",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Testing finds the cause of defects while debugging fixes the cause of defects",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "a) Is not correct. Dynamic testing does cause failures (from which defects\ncan then be located and fixed). However, debugging is concerned with\nlocating defects and fixing these defects. Therefore, debugging does not\nfix failures\nb) Is not correct. Both testing and debugging contribute to improving the\nquality of the test object, so both should be considered positively.\nDebugging is generally considered to be a positive activity as it is fixing\nsomething. Dynamic testing does involve intentionally causing the test\nobject to fail, which is why some people consider it a negative activity,\nbut that is a very narrow view (and not one typically held by testers).\nBoth positive and negative test cases are possible. Positive test cases\ncheck that the test object correctly performs what it is supposed to do,\nwhile negative testing checks that the test object does not do what it is\nnot supposed to do\nc) Is correct. Testing determines that defects exist either directly through\nobservation of the defect in reviews (or by a tool in static analysis), or\nindirectly by causing a failure in dynamic testing. Debugging is a\nseparate activity from testing (normally performed by developers) and is\nconcerned with locating defects (only for dynamic testing) and fixing the\ndefects\nd) Is not correct. The causes of defects are typically human errors. Testing\nfinds defects either directly through static testing, or indirectly by\ncausing failures in dynamic testing, and debugging fixes defects. So,\ntesting does not find the cause of defects and debugging does not fix\nthe causes of defects",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.1.2",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-3",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "3",
+      "is_appendix": false,
+      "language": "en",
+      "question": "The ‘absence-of-defects fallacy’ is one of the principles of testing. Which of the following is an example of addressing this principle in practice?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Explaining that it is not possible for testing to show the absence of defects",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Supporting the end users to perform acceptance testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Ensuring that no implementation defects remain in the delivered system",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Modifying tests that cause no failures to ensure few defects remain",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "The ‘absence-of-defects fallacy’ is concerned with the idea that ensuring\ncorrectness in accordance with the requirements (i.e., verifying the absence\nof implementation defects) does not guarantee user satisfaction with the\nsystem. To address this it is also necessary to validate that the system\nmeets users' needs and expectations, fulfills business objectives, and\noutperforms competing systems.\na) Is not correct. The ‘testing shows the presence, not the absence of\ndefects’ principle explains that while testing can detect the existence of\ndefects in the test object, it is not possible to demonstrate that there are\nno defects and, therefore, guarantee its correctness. Therefore,\nexplaining that it is not possible for testing to show the absence of\ndefects would partially address this principle, not the ‘absence-of-\ndefects’ fallacy\nb) Is correct. By supporting the end user to perform acceptance testing it\nshould be possible to validate that the system meets users' needs and\nexpectations\nc) Is not correct. It is not possible to ensure that no implementation defects\nremain in the delivered system as the ‘testing shows the presence, not\nthe absence of defects’ principle explains that while testing can detect\nthe existence of defects in the test object, it is not possible to\ndemonstrate that there are no defects and, therefore, guarantee its\ncorrectness\nd) Is not correct. Modifying tests that cause no failures to ensure few\ndefects remain is one way to address the ‘tests wear out’ principle. This\nprinciple is concerned with the idea that repeating identical tests on\nunaltered code is unlikely to uncover novel defects and therefore,\nmodifying tests may be essential. This will not validate that the system\nmeets users' needs and expectations",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.3.1",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-4",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "4",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following test activities are MOST likely to involve the application of boundary value analysis and equivalence partitioning?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Test implementation",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test design",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Test execution",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Test monitoring",
+          "image": null
+        },
+        {
+          "key": "e",
+          "text": "Test analysis",
+          "image": null
+        }
+      ],
+      "select_count": 2,
+      "correct_answers": [
+        "b",
+        "e"
+      ],
+      "explanation": "Given the following description of test analysis:\nTo identify the features that require testing, the test basis is analyzed and\ndefined as test conditions, which are then prioritized along with related\nrisks. The systematic identification of test conditions as coverage items\noften involves using test techniques both during test analysis and as part of\nthe test design activity.\nFrom the above description, it can be seen that test techniques are often\nused in the test analysis and test design activities. Boundary value analysis\nand equivalence partitioning are test techniques.\na) Is not correct. Test implementation is not likely to involve the use of test\ntechniques as it is mostly concerned with assembling test cases into\ntest procedures, while test techniques create test cases\nb) Is correct. Test design is likely to involve the use of test techniques to\ncreate test cases from test conditions and coverage items\nc) Is not correct. Test execution is not likely to involve the use of test\ntechniques as it is mostly concerned with executing test procedures\n(and so test cases), while test techniques create test cases\nd) Is not correct. Test monitoring is not likely to involve the use of test\ntechniques. Test monitoring is mostly concerned with ongoing checks to\nensure the plan is being followed, while test techniques create test\ncases\ne) Is correct. Test analysis is likely to involve the use of test techniques to\nidentify test conditions",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.1",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-5",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "5",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the following testware:\n1. Coverage items\n2. Change requests\n3. Test execution schedule\n4. Prioritized test conditions And the following test activities\nA. Test analysis\nB. Test design\nC. Test implementation\nD. Test completion Which of the following BEST shows the testware produced by the activities?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "1B, 2D, 3C, 4A",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "1B, 2D, 3A, 4C",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "1D, 2C, 3A, 4B",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "1D, 2C, 3B, 4A",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "Considering each of the listed test activities and their output testware:\nA. Test analysis - prioritized test conditions (4) (e.g., acceptance\ncriteria), and defect reports for defects identified in the test basis\nB. Test design - prioritized test cases, test charters, coverage items\n(1), test data requirements, and test environment requirements\nC. Test implementation - test procedures, automated test scripts,\ntest suites, test data, test execution schedule (3), and test\nenvironment elements such as stubs, drivers, simulators, and\nservice virtualizations\nD. Test completion - test completion report, documented lessons\nlearned, action items for improvement, and change requests (2)\n(as product backlog items)\nThus:\na) Is correct. The correct match is: 1B, 2D, 3C, 4A\nb) Is not correct\nc) Is not correct\nd) Is not correct",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.3",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-6",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "6",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following statements about the different testing roles is MOST likely to be CORRECT?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "In Agile software development, the test management role is the primary responsibility of the team, while the testing role is primarily the responsibility of a single individual from outside the team",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The testing role is primarily responsible for test monitoring and test control, while the test management role is primarily responsible for test planning and test completion",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "In Agile software development, test management activities that span multiple teams are handled by a test manager outside the team, while some test management tasks are handled by the team itself",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The test management role is primarily responsible for test analysis and test design, while the testing role is primarily responsible for test implementation and test execution",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "a) Is not correct. Although it is correct to say that in Agile software\ndevelopment, some of the test management tasks may be handled by\nthe Agile team itself, the testing role is not primarily the responsibility of\na single individual from outside the team. Instead the testing is more\nlikely to be performed by various team members following the whole-\nteam approach\nb) Is not correct. The test management role primarily involves activities\nrelated to test planning, test monitoring and test control, and test\ncompletion. So, although this statement is partially correct, it is wrong to\nsay that the testing role is primarily responsible for test monitoring and\ntest control\nc) Is correct. In Agile software development, some of the test management\ntasks may be handled by the Agile team itself. However, for test\nactivities that span multiple teams within an organization, test managers\noutside of the development team may perform these tasks\nd) Is not correct. The test management role primarily involves activities\nrelated to test planning, test monitoring and test control, and test\ncompletion, while the testing role is primarily responsible for the\ntechnical and engineering aspects of testing, such as test analysis, test\ndesign, test implementation, and test execution. Thus the test\nmanagement role is not normally responsible for test analysis and test\ndesign, although it is correct to say that the testing role is primarily\nresponsible for test implementation and test execution",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.5",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-7",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "7",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is an advantage of the whole-team approach?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Teams with no testers",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Improved team dynamics",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Specialist team members",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Larger team sizes",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. In the whole-team approach, testers play a vital role by\nsharing their testing expertise with the team and guiding product\ndevelopment. They collaborate with other team members to achieve the\ndesired quality levels and work with business representatives to create\nacceptance tests. Testers also partner with developers to determine the\noptimal test strategy and test automation approaches\nb) Is correct. By leveraging the diverse skill sets of each team member\nmost effectively, the whole-team approach fosters superior team\ndynamics, promotes robust communication and collaboration, and\ngenerates a synergistic effect that benefits the entire project\nc) Is not correct. The whole-team approach allows any team member with\nthe requisite skills and knowledge to undertake any task, thus specialist\nteam members are not an advantage of this approach\nd) Is not correct. There is no specific guidance on the optimum size of\nteams using the whole-team approach, and there is no suggestion that\nlarger teams are better",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.5.2",
+      "k_level": "K1",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-8",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "8",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following statements about the independence of testing is CORRECT?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Independent testers will find defects due to their different technical perspective from developers, but their independence may lead to an adversarial relationship with the developers",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Developers’ familiarity with their own code means they only find a few defects in it, however their shared software background with testers means these defects would also be found by the testers",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Independent testing requires testers who are outside the developer’s team and ideally from outside the organization, however these testers find it difficult to understand the application domain",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Testers from outside the developer’s team are more independent than testers from within the team, but the testers from within the team are more likely to be blamed for delays in product release",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "a) Is correct. The primary benefit of independence of testing is that testers\nare more likely to identify different types of failures and defects\ncompared to developers, due to their varied backgrounds, technical\nviewpoints, and potential biases, including cognitive bias. However, the\nmain disadvantage of independence of testing is that testers may\nbecome isolated from the development team, leading to communication\nproblems, a lack of collaboration, and potentially an adversarial\nrelationship, with testers being blamed for delays and bottlenecks in the\nrelease process\nb) Is not correct. A developer’s familiarity with the code does not mean that\nthey rarely find defects in it, instead this familiarity means they can\nefficiently find many defects in their own code. And, rather than\ndevelopers and testers having a shared background, developers having\na different background to testers is normally cited as the reason that\ntesters and developers find different kinds of defects\nc) Is not correct. Testing can be performed at different levels of\nindependence, ranging from no independence for the author to very\nhigh independence for testers from outside the organization. In most\nprojects, multiple levels of independence are utilized, with developers\nperforming component testing and component integration testing, the\ntest team performing system testing and system integration testing, and\nbusiness representatives performing acceptance testing. So, testers can\nbe in the developer’s team and do not need to come from outside the\norganization. Knowledge of the application domain will change from\ncase to case and is not dependent on the level of independence\nd) Is not correct. Testing can be performed at different levels of\nindependence, ranging from no independence for the author to very\nhigh independence for testers from outside the organization, with testers\nfrom outside the developer’s team generally more independent than\ntesters from within the team. However, there is more reason to believe\nthat testers from outside the team are likely to be more isolated from the\ndevelopers and so are more likely to be blamed for delays in product\nrelease",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-1.5.3",
+      "k_level": "K2",
+      "chapter": "Chapter 1",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-9",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "9",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is a good testing practice that applies to all software development lifecycles?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "For each test level, there is a corresponding development level",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "For each test objective, there is a corresponding development objective",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "For every test activity, there is a corresponding user activity",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "For every development activity, there is a corresponding test activity",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. Quality control applies to all development activities,\nmeaning that every software development activity has a corresponding\ntest activity. However, here we are attempting to equate test levels with\ndevelopment levels, and, although we know what is meant by ‘test\nlevels’, there is no common understanding of the term ‘ development\nlevel’\nb) Is not correct. Every software development activity has a corresponding\ntest activity; however test objectives are quite different. For instance,\nthere might be a test objective of ensuring that a test object adheres to\na contractual requirement that a certain type of testing must be\nperformed before delivery. In this case there is no reason for there to be\na corresponding development objective\nc) Is not correct. Quality control applies to all development activities,\nmeaning that every software development activity has a corresponding\ntest activity. However, the same symmetry does not apply to testing and\nuser activities. For instance, for some systems it is difficult to even\nidentify the end users. Also, some test activities are focused on\ndevelopers (e.g., testing for ease of maintainability), which has no user\naspect to it\nd) Is correct. Quality control applies to all development activities, meaning\nthat every software development activity has a corresponding test\nactivity",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.2",
+      "k_level": "K1",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-10",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "10",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is an example of a test-first approach to development?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Component Test-Driven Development",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Integration Test-Driven Development",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "System Test-Driven Development",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Acceptance Test-Driven Development",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. Component Test-Driven Development is not a correct\nexample of a test-first approach to development\nb) Is not correct. Integration Test-Driven Development is not a correct\nexample of a test-first approach to development\nc) Is not correct. System Test-Driven Development is not a correct\nexample of a test-first approach to development\nd) Is correct. Acceptance Test-Driven Development (ATDD) is a well-\nknown example of a test-first approach to development",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.3",
+      "k_level": "K1",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-11",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "11",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following provides the BEST description of shift-left?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "When agreed by the developers, manual activities on the left-hand side of the test process are automated to support the principle of ‘early testing saves time and money’",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Where cost-effective, test activities are moved earlier in the software development lifecycle (SDLC) to reduce the total cost of quality by reducing the number of defects found later in the SDLC",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "When they have spare time available, testers are required to automate tests for regression testing, starting with component tests and component integration tests",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "When available, testers are trained to perform tasks early in the SDLC to allow more test activities to be automated later in the SDLC",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. Practices involved in shift left are aimed at implementing\nmore test activities in the early phases of the software development life\ncycle (SDLC), portraying the SDLC as moving from left to right. There is\nno such thing as the left-hand side of the test process\nb) Is correct. Shift left emphasizes the importance of starting testing earlier\nin the SDLC. Implementing shift left testing necessitates additional\ntraining, and increased effort and costs during the early phases of the\nSDLC, nevertheless, overall savings should be higher\nc) Is not correct. Although automated component tests and component\nintegration tests for regression testing are generally valuable, the\ncreation of these tests is normally the responsibility of the developers,\nand if a continuous integration/continuous delivery (CI/CD) approach is\nfollowed, then these tests will have been submitted with the code. In\nsome situations the tester may automate tests for regression testing,\nand sometimes even for component tests and component integration\ntests, however this is not part of shift left which moves testing earlier in\nthe SDLC\nd) Is not correct. Training testers to perform tasks early in the SDLC would\nsupport a shift left approach by emphasizing the importance of starting\ntesting earlier in the SDLC. However, automating more test activities to\nbe performed later in the SDLC is not part of shift-left",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.5",
+      "k_level": "K2",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-12",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "12",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is LEAST likely to occur as a result of a retrospective?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "The quality of future test objects improves by identifying improvements in development practices",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test efficiency improves by speeding up the configuration of test environments through automation",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "End users’ understanding of the development and test processes is improved",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Automated test scripts are enhanced through feedback from developers",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "a) Is not correct. One of the purposes of retrospectives is to identify\npotential process improvements, which, if put into practice, should result\nin the quality of future outputs of the development process (test objects)\nbeing higher. So, this is likely to occur as a result of a retrospective\nb) Is not correct. A benefit of retrospectives for testing includes increased\ntest efficiency through process improvements. So, this is likely to occur\nas a result of a retrospective\nc) Is correct. Participants at retrospectives typically include testers,\ndevelopers, architects, product owners, and business analysts, but end\nusers are rarely invited or attend these meetings – and they are also\nunlikely to receive any reports from these meetings. So, it is very\nunlikely that they will learn and understand more about the development\nand test processes through retrospectives\nd) Is not correct. A benefit of retrospectives for testing includes improved\nquality of testware (including automated test scripts) through joint\nreviews with developers. So, this is likely to occur as a result of a\nretrospective",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.6",
+      "k_level": "K2",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-13",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "13",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following test levels is MOST likely being performed if the testing is focused on validation and is not being performed by testers?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Component testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Component integration testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "System integration testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Acceptance testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. Component testing (also called unit testing) involves\ntesting individual components in isolation and is mostly verification\nagainst a specification, rather than validation against user needs.\nHowever, this testing is not normally performed by testers, as\ndevelopers usually carry out this testing in their development\nenvironment\nb) Is not correct. Component integration testing involves testing the\ninterfaces and interactions between components and is mostly\nverification against a specification, rather than validation against user\nneeds. However, this testing is not normally performed by testers, as\ndevelopers usually carry out this testing\nc) Is not correct. System integration testing examines the interfaces with\nother systems and external services and is mostly verification against a\nspecification, rather than validation against user needs. This type of\ntesting is also most often performed by testers\nd) Is correct. Acceptance testing focuses on validating that the system\nmeets the user's business needs and is ready for deployment. Ideally,\nthis testing is carried out by the end users",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.2.1",
+      "k_level": "K2",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-14",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "14",
+      "is_appendix": false,
+      "language": "en",
+      "question": "The navigation system software has been updated due to it suggesting routes that break traffic laws, such as driving the wrong way down one-way streets. Which of the following BEST describes the testing that will be performed?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Only confirmation testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Confirmation testing then regression testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Only regression testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Regression testing then confirmation testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. Confirmation testing to check that the updates have\nresulted in a correct implementation is necessary, however, it would\nthen be sensible to perform regression testing to ensure that no defects\nhave been introduced or uncovered in unchanged areas of the system\nb) Is correct. Confirmation testing will check that the updates have resulted\nin a correct implementation, and then regression testing will be used to\nensure that no defects have been introduced or uncovered in\nunchanged areas of the system\nc) Is not correct. Regression testing should be used to ensure that no\ndefects have been introduced or uncovered in unchanged areas of the\nsystem when the update was made, however it is also necessary to\nperform confirmation testing that will check that the updates have\nresulted in a correct implementation\nd) Is not correct. Confirmation testing will check that the updates have\nresulted in a correct implementation, and regression testing will be used\nto ensure that no defects have been introduced or uncovered in\nunchanged areas of the system. However, when performed (i.e., when\nan update needs to be tested), confirmation testing precedes regression\ntesting",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-2.2.3",
+      "k_level": "K2",
+      "chapter": "Chapter 2",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-15",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "15",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the following example defects: i. Two different parts of the design specification disagree due to the complexity of the design ii. A response time is too long and so makes users lose patience iii. A path in the code cannot be reached during execution iv. A variable is declared but never subsequently used in the program v. The amount of memory needed by the program to generate a report is too high Which of the following BEST identifies example defects that could be found by static testing (rather than dynamic testing)?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "ii, v",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "iii, v",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "i, ii, iv",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "i, iii, iv",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "Considering each of the listed example defects:\ni. Two different parts of the design specification disagree due to the\ncomplexity of the design – this is an example of a specification\ndefect, which includes inconsistencies, ambiguities,\ncontradictions, omissions, inaccuracies, and duplications, which\ncan most easily be found by static testing\nii. A response time is too long and so makes users lose patience –\nthis is an example of a response time defect, which can only be\ndetected in practice by executing the program and measuring the\nresponse time, which can most easily be found by dynamic\ntesting\niii. A path in the code cannot be reached during execution - this is an\nexample of a coding defect, which includes variables with\nundefined values, undeclared variables, duplicated or\nunreachable code, and excessive code complexity, which can\nmost easily be found by static testing\niv. A variable is declared but never subsequently used in the\nprogram - this is an example of a coding defect, which includes\nvariables with undefined values, undeclared variables, duplicated\nor unreachable code, and excessive code complexity, which can\nmost easily be found by static testing\nv. The amount of memory needed by the program to generate a\nreport is too high – this is an example of a performance defect,\nwhich can only be detected in practice by executing the program\nand measuring the memory used, which can most easily be found\nby dynamic testing\nThus:\na) Is not correct\nb) Is not correct\nc) Is not correct\nd) Is correct. The correct match for static testing is i, iii, and iv",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-3.1.3",
+      "k_level": "K2",
+      "chapter": "Chapter 3",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-16",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "16",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is a benefit of early and frequent stakeholder feedback?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Changes to requirements are understood and implemented earlier",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "It ensures business stakeholders understand user requirements",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "It allows product owners to change their requirements as often as they want",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "End users are told which requirements will not be implemented prior to release",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "a) Is correct. Obtaining feedback from stakeholders early and often in the\nsoftware development process can be highly beneficial. It facilitates\nearly communication of potential quality issues, can prevent\nmisunderstandings about requirements, and ensures that any changes\nin stakeholder requirements are understood and implemented sooner\nb) Is not correct. The feedback is from stakeholders, so providing feedback\nis unlikely to improve their understanding of their own user requirements\nc) Is not correct. Obtaining feedback from stakeholders early and often in\nthe software development process can be highly beneficial. It facilitates\nearly communication of potential quality issues, can prevent\nmisunderstandings about requirements, and ensures that any changes\nin stakeholder requirements are understood and implemented sooner.\nHowever, because changes in requirements can be understood and\nimplemented sooner, it does not mean that unlimited changes to\nrequirements are encouraged\nd) Is not correct. The feedback is from stakeholders and does not cover\ncommunication to them. Communications with end users could include\ntelling them about which requirements will not be implemented prior to\nrelease, but ideally this should not happen at all",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.1",
+      "k_level": "K1",
+      "chapter": "Chapter 3",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-17",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "17",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the following review types:\n1. Technical review\n2. Informal review\n3. Inspection\n4. Walkthrough And the following descriptions:\nA. Includes objectives such as gaining consensus, generating new ideas, and motivating authors to improve\nB. Includes objectives such as educating reviewers, gaining consensus, generating new ideas and detecting potential defects\nC. The main objective is detecting potential defects and it requires metrics collection to support process improvement\nD. The main objective is detecting potential defects and it generates no formal documented output Which of the following BEST matches the review types and the descriptions?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "1A, 2B, 3C, 4D",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "1A, 2D, 3C, 4B",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "1B, 2C, 3D, 4A",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "1C, 2D, 3A, 4B",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "Considering each of the listed review types:\n1. Technical review - This type of review is performed by technically\nqualified reviewers and led by a moderator. The objectives are to\ngain consensus and make decisions on technical problems while\nalso evaluating quality and building confidence in the work\nproduct, generating new ideas, motivating and enabling authors to\nimprove, and detecting anomalies\n2. Informal review - The main objective is to detect anomalies. The\nprocess is not defined and does not require formal documented\noutput\n3. Inspection - This is the most formal review type, and it follows the\ncomplete generic review process. The primary objective is to find\nthe most anomalies, and other objectives include evaluating\nquality and building confidence in the work product, motivating\nand enabling authors to improve, and collecting metrics that can\nbe used to enhance the software development lifecycle (SDLC),\nincluding the inspection process. The author cannot act as the\nreview leader or scribe\n4. Walkthrough - Led by the author, this type of review serves\nvarious objectives such as evaluating quality and building\nconfidence in the work product, educating reviewers, gaining\nconsensus, generating new ideas, motivating and enabling\nauthors to improve, and detecting anomalies. Reviewers might\nperform an individual review before the walkthrough, but this is\nnot mandatory\nA. Includes objectives such as gaining consensus, generating new\nideas, and motivating authors to improve\nB. Includes objectives such as educating reviewers, gaining\nconsensus, generating new ideas and detecting anomalies\nC. The main objective is detecting anomalies and it requires metrics\ncollection to support process improvement\nD. The main objective is detecting anomalies and it generates no\nformal documented output\nThus:\na) Is not correct\nb) Is correct.\nc) Is not correct\nd) Is not correct",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.4",
+      "k_level": "K2",
+      "chapter": "Chapter 3",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-18",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "18",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is a factor that contributes to a successful review?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Ensure management participate as reviewers",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Split large work products into smaller parts",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Set reviewer evaluation as an objective",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Plan to cover one document per review",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. To ensure successful reviews, it is important to secure\nmanagement's support for the review process. However that does not\nmean that they should participate as reviewers\nb) Is correct. To ensure successful reviews, it's important to break the work\nproduct into parts that are small enough to be reviewed in a reasonable\ntimescale to prevent reviewers from losing focus during individual\nreviews or review meetings\nc) Is not correct. To ensure successful reviews, it's important to clearly\ndefine objectives and measurable exit criteria, without evaluating\nparticipants\nd) Is not correct. To ensure successful reviews, it's important to break\ndown the review into smaller chunks to prevent reviewers from losing\nfocus during individual reviews or review meetings. So you should not\nplan to cover one document per review",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.5",
+      "k_level": "K1",
+      "chapter": "Chapter 3",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-19",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "19",
+      "is_appendix": false,
+      "language": "en",
+      "question": "What is the MAIN difference between black-box test techniques and experience-based test techniques?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "The test object",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The test level at which the test technique is used",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "The test basis",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The software development lifecycle (SDLC) in which the test technique can be used",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "a) Is not correct. In most cases both black-box test techniques and\nexperience-based test techniques can be used for the same test objects\nb) Is not correct. Both black-box test techniques and experience-based\ntest techniques can be used at all test levels\nc) Is correct. Black-box test techniques (also known as specification-based\ntechniques) are based on an analysis of the specified behavior of the\ntest object without reference to its internal structure. So, the test basis is\nusually a specification. Experience-based test techniques effectively use\nthe knowledge and experience of testers for the design and\nimplementation of test cases. This means that the tester, when\ndesigning tests, may not use the specification at all\nd) Is not correct. Experience-based test techniques can detect defects that\nmay be missed using black-box (and white-box) test techniques. Hence,\nexperience-based test techniques are complementary to black-box test\ntechniques and white-box test techniques and both black-box test\ntechniques and experience-based test techniques can be used in all\nSDLCs",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.1.1",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-20",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "20",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are testing a PIN validator, which accepts valid PINs and rejects invalid PINs. A PIN is a sequence of digits. A PIN is valid if it consists of four digits, which are not all the same digit. You have identified the following valid equivalence partitions: Variable: PIN code length\n• The partition “length correct”\n- four-digit PINs\n• The partition “length incorrect”\n- PINs with length other than 4 Variable: Number of different digits\n• The partition “number of different digits correct”\n- PINs with at least two different digits\n• The partition “number of different digits incorrect” - PINs with all digits being the same Which of the following is the BEST set of input test data to cover the identified equivalence partitions?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "12, 1111, 1234, 12345",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "1, 123, 1111, 1234",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "11, 12, 1111, 12345",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "123, 1222, 12345",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "a) Is correct.\n• Value “12” covers “length incorrect, too few digits”\n• Value “1111” covers “length correct” and “number of different\ndigits incorrect\n• Value “1234” again covers “length correct” and “number of\ndifferent digits correct”\n• Value “12345” covers “length incorrect, too many digits”\nb) Is not correct. All partitions are covered, however it only covers the\nlower side of “length incorrect”\nc) Is not correct. There are no value covering “correct PIN”\nd) Is not correct. There are no value covering “number of different digits”",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.1",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-21",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "21",
+      "is_appendix": false,
+      "language": "en",
+      "question": "A developer was asked to implement the following business rule: INPUT: value (integer number) IF (value ≤ 100 OR value ≥ 200) THEN write “value incorrect” ELSE write “value OK” You design the test cases using 2-value boundary value analysis. Which of the following sets of test inputs achieves the greatest coverage?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "100,  150,  200,  201",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "99, 100,  200,  201",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "98, 99, 100,  101",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "101,  150,  199,  200",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "The equivalence partitions are: {…, 99, 100}, {101, 102, …, 198, 199}, {200,\n201, …}.\nThus, there are 4 boundary values, which are: 100, 101, 199 and 200.\nIn 2-value BVA, for each boundary value there are two coverage items (the\nboundary value and its closest neighbor belonging to the adjacent partition).\nAs the closest neighbors are also boundary values in the adjacent partition,\nthen there are just four coverage items.\nThus:\na) Is not correct. Only 100 and 200 are valid coverage items for 2-value\nBVA, so we achieve 50% coverage\nb) Is not correct. Only 100 and 200 are valid coverage items for 2-value\nBVA, so we achieve 50% coverage\nc) Is not correct. Only 100 and 101 are valid coverage items for 2-value\nBVA, so we achieve 50% coverage\nd) Is correct. 101, 199 and 200 are valid coverage items for 2-value BVA,\nso we achieve 75% coverage",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.2",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-22",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "22",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are working on a project to develop a system to analyze driving test results. You have been asked to design test cases based on the following decision table. R1 R2 R3 C1: First attempt at the exam?\n-\n- F C2: Theoretical exam passed? T F\n- C3: Practical exam passed? T\n- F Issue a driving license? X Request additional driving lessons? X Request to take the exam again? X What test data will show that there are contradictory rules in the decision table?",
+      "tables": [
+        [
+          [
+            "",
+            "R1",
+            "R2",
+            "R3"
+          ],
+          [
+            "C1: First attempt at the exam?",
+            "-",
+            "-",
+            "F"
+          ],
+          [
+            "C2: Theoretical exam passed?",
+            "T",
+            "F",
+            "-"
+          ],
+          [
+            "C3: Practical exam passed?",
+            "T",
+            "-",
+            "F"
+          ],
+          [
+            "Issue a driving license?",
+            "X",
+            "",
+            ""
+          ],
+          [
+            "Request additional driving lessons?",
+            "",
+            "",
+            "X"
+          ],
+          [
+            "Request to take the exam again?",
+            "",
+            "X",
+            ""
+          ]
+        ]
+      ],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "C1 = T,  C2 = T,  C3 = F",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "C1 = T,  C2 = F,  C3 = T",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "C1 = T,  C2 = T,  C3 = T and C1 = F, C2 = T, C3 = T",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "C1 = F,  C2 = F,  C3 = F",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. The combination (T, T, F) does not match any rule. This\nis an example of omission, not a contradiction\nb) Is not correct. The combination (T, F, T) matches only one column, R2,\nso there is no contradiction\nc) Is not correct. Both combinations (T, T, T) and (F, T, T) match only one\ncolumn, R1, so there is no contradiction\nd) Is correct. The combination (F, F, F) matches both R2 and R3, but R2\nand R3 have different actions, so this shows a contradiction between R2\nand R3.",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.3",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-23",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "23",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are designing test cases based on the following state transition diagram: What is the MINIMUM number of test cases required to achieve 100% valid transitions coverage?",
+      "tables": [],
+      "images": [
+        "assets/istqb_c_q23_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "3",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "2",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "5",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "6",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "The following three transitions:\n“REQUESTING -> CONFIRMED”\n“WAITING LIST -> CONFIRMED”\n“WAITING LIST -> END”\ncannot appear in the same test case, which suggests that at least three test\ncases are required. All the other transitions can appear in combination with\none or more of these three transitions, so we need a minimum of three test\ncases. In fact, only three sequences are possible:\nTC1: START (Room request) → REQUESTING (Available) →\nCONFIRMED (Pay) → END\nTC2: START (Room request) → REQUESTING (Not available) →\nWAITING LIST (Available) → CONFIRMED (Pay) → END\nTC3: START (Room request) → REQUESTING (Not available) →\nWAITING LIST (Cancel) → END\nThus:\na) Is correct\nb) Is not correct\nc) Is not correct\nd) Is not correct",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.4",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-24",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "24",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You want to apply branch testing to the code represented by the following control flow graph. How many coverage items do you need to test?",
+      "tables": [],
+      "images": [
+        "assets/istqb_c_q24_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "2",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "4",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "8",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "7",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "In branch testing the coverage items are branches, which are represented\nby the edges of a control flow graph. There are 8 edges in the control flow\ngraph.\nThus:\na) Is not correct\nb) Is not correct\nc) Is correct\nd) Is not correct",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.3.2",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-25",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "25",
+      "is_appendix": false,
+      "language": "en",
+      "question": "How can white-box testing be useful in support of black-box testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "White-box coverage measures can help testers evaluate black-box tests in terms of the code coverage achieved by these black-box tests",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "White-box coverage analysis can help testers identify unreachable fragments of the source code",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Branch testing subsumes black-box test techniques, so achieving full branch coverage guarantees achieving full coverage of any black-box technique",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "White-box test techniques can provide coverage items for black-box techniques",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "a) Is correct. Performing only black-box testing does not provide a\nmeasure of actual code coverage. White-box coverage measures\nprovide an objective measurement of coverage and provide the\nnecessary information to allow additional tests to be generated to\nincrease this coverage, and subsequently increase confidence in the\ncode\nb) Is not correct. This statement is correct, but it has nothing to do with\nblack-box testing\nc) Is not correct. In general there are no relationships between white-box\ntest techniques and black-box test techniques\nd) Is not correct. White-box test techniques are used to design tests based\non the test object itself, while black-box test techniques are used to\ndesign tests based on the specification. Therefore, there is no relation\nbetween coverage items derived from these two types of test\ntechniques",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.3.3",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-26",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "26",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Consider the following list:\n• Correct input not accepted\n• Incorrect input accepted\n• Wrong output format\n• Division by zero What test technique is MOST PROBABLY used by the tester who uses this list when performing testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Exploratory testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Fault attack",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Checklist-based testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Boundary value analysis",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. Exploratory testing uses test charters, not a list of\npossible defects/failures. Although exploratory testing can incorporate\nthe use of other test techniques, in this case a fault attack is the most\nlikely option\nb) Is correct. This is a list of possible failures. Fault attacks are a\nmethodical approach to the implementation of error guessing and\nrequire the tester to create or acquire a list of possible errors, defects\nand failures, and to design tests that will identify defects associated with\nthe errors, expose the defects, or cause the failures\nc) Is not correct. The tester is using a checklist of items to support their\ntesting. Both error guessing and checklist-based testing use such lists,\nhowever, the list here is of possible failures, not test conditions, and so\nthe MOST PROBABLE test technique is fault attack, which focuses on\nerrors, defects and failures\nd) Is not correct. BVA is based on an analysis of boundary values of\nequivalence partitions. The above list does not mention equivalence\npartitions or their boundaries",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.4.1",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-27",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "27",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following BEST describes how using checklist-based testing can result in increased coverage?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Checklist items can be defined at a sufficiently low level of detail, so the tester can implement and execute detailed test cases based on these items",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Checklists can be automated, so each time an automated test execution covers the checklist items, it results in additional coverage",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Each checklist item should be tested separately and independently, so the elements cover different areas of the software",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Two testers designing and executing tests based on the same high-level checklist items will typically perform the testing in slightly different ways",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. Although it is true that the tester can implement and\nexecute detailed test cases based on the checklist, it does not explain\nhow this would result in increased coverage\nb) Is not correct. Checklist items should not be automated. But even if they\nare, the automated test scripts always execute the tests in the same\nway, which usually does not result in increased coverage\nc) Is not correct. It is true that each checklist item should be tested\nseparately and independently. But this impacts the test execution order\nand does not impact the achieved coverage, and so does not result in\nincreased coverage\nd) Is correct. If the checklists are high-level, some variability in the actual\ntesting is likely to occur, resulting in potentially greater coverage but\nless repeatability. If two testers follow a checklist of high-level items,\neach of them may use different test data, test steps, etc. This way, one\ntester will probably cover some areas not covered by the other tester\nand this will result in increased coverage",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.4.3",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-28",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "28",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following provides the BEST example of a scenario-oriented acceptance criterion?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "The application must allow users to delete their account and all associated data upon request",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "When a customer adds an item to their cart and proceeds to checkout, they should be prompted to log in or create an account if they haven’t already done so",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "IF (contain(product(23).Name, cart.products())) THEN return FALSE",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The website must comply with the ICT Accessibility 508 Standards and ensure that all content is accessible to users with disabilities",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. This acceptance criterion describes what rules or\nregulations the system must adhere to (in this case, the right to be\nforgotten). This is an example of a rule-oriented acceptance criterion\nb) Is correct. This acceptance criterion describes an example scenario that\nmust be realized by the system. This is an example of a scenario-\noriented acceptance criterion\nc) Is not correct. This sentence looks more like a line of code that\nimplements some business rule. Acceptance criteria should be written in\ncollaboration with business representatives, and therefore should be\nwritten in language they understand. This sentence will most likely be\nunintelligible to these stakeholders\nd) Is not correct. This acceptance criterion describes what rules or\nregulations the system must adhere to and how compliance will be\nensured. Therefore, this is an example of a rule-oriented acceptance\ncriterion, not a scenario-based acceptance criterion",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.5.2",
+      "k_level": "K2",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-29",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "29",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are using acceptance test-driven development and designing test cases based on the following user story: As a Regular or Special user, I want to be able to use my electronic floor card, to access specific floors. Acceptance Criteria: AC1: Regular users have access to floors 1 to 3 AC2: Floor 4 is only accessible to Special users AC3: Special users have all the access rights of Regular users Which test case is the MOST reasonable one to test AC3?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Check that a Regular user can access floors 1 and 3",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Check that a Regular user cannot access floor 4",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Check that a Special user can access floor 5",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Check that a Special user can access floors 1, 2 and 3",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. We want to check that Special users have the rights of\nRegular users, so we need to test access rights for a Special user, not\nfor a Regular user\nb) Is not correct. We want to check that Special users have the rights of\nRegular users, so we need to test access rights for a Special user, not\nfor a Regular user\nc) Is not correct. There is no floor 5 described in the acceptance criteria.\nThe test cases should not extend the scope of the user story. But even\nif we would like to perform negative testing, this test is not directly\nrelated to AC3\nd) Is correct. This is the way we can check if a Special user can access\nfloors which are accessible to a Regular user",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-4.5.3",
+      "k_level": "K3",
+      "chapter": "Chapter 4",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-30",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "30",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is NOT a purpose of a test plan?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "To define test data and expected results for component tests and component integration tests",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "To define as exit criteria from the component test level that “100% statement coverage and 100% branch coverage must be achieved”",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "To describe what fields the test progress report shall contain and what should be the form of this report",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "To explain why system integration testing will be excluded from testing, although the test strategy requires this test level",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "a) Is correct. The test plan may include test data requirements (as part of\nthe test approach), but not the detailed test data for test cases. Test\ndata is part of the test cases, not the test plan. Also, it is usually\nimpossible to define such data when the test plan is created, because it\nis not exactly known what the components will look like\nb) Is not correct. One of the purposes of a test plan is to help ensure that\ntest activities will meet the established criteria, by including entry criteria\nand exit criteria. The code coverage criteria are an example of such\ncriteria for the component test level\nc) Is not correct. Documentation templates are typical content of a test\nplan. This helps to facilitate communication between the stakeholders\nby defining a standard way of communicating or reporting\nd) Is not correct. One of the purposes of a test plan is to demonstrate that\ntesting will adhere to the existing test policy and test strategy, or to\nexplain why the testing will deviate from them. This is an example of\nexplaining the deviation, regarding the test levels that will be (or will not\nbe) followed",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.1",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-31",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "31",
+      "is_appendix": false,
+      "language": "en",
+      "question": "At the beginning of each iteration, the team estimates the amount of work (in person-days) they will need to complete during the iteration. Let E(n) be the estimated amount of work for iteration n, and let A(n) be the actual amount of work done in iteration n. From the third iteration, the team uses the following estimation model based on extrapolation: 𝐸(𝑛) = 3 ∗𝐴(𝑛−1) + 𝐴(𝑛−2) 4 The graph shows the estimated and actual amount of work for the first four iterations. What is the estimated amount of work for iteration #5?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "10.5 person-days",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "8.25 person-days",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "6.5 person-days",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "9.4 person-days 0 1 2 3 4 5 6 7 8 9 10 11 12 13 Iteration #1 Iteration #2 Iteration #3 Iteration #4 Estimated and actual effort (in person-days) Estimated Actual",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "From the graph we have:\nA(4)=6 and A(3)=8 (the last two gray boxes).\nFrom the formula we obtain:\nE(5) = (3*A(4) + A(3)) / 4 = (3*6+8) / 4 = 26 / 4 = 6.5 person-days.\nThus:\na) Is not correct\nb) Is not correct\nc) Is correct\nd) Is not correct",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.4",
+      "k_level": "K3",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-32",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "32",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are preparing a test execution schedule for executing seven test cases TC 1 to TC 7. The following figure includes the priorities of these test cases (1=highest priority, 3 = lowest priority). The figure also shows the dependencies between test cases using arrows. For instance, the arrow from TC 4 to TC 5 means that TC 5 can only be executed if TC 4 was previously executed. Which test case should be executed sixth?",
+      "tables": [],
+      "images": [
+        "assets/istqb_c_q32_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "TC 3",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "TC 5",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "TC 6",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "TC 2",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": "We want to run test cases according to their priorities, but we also need to\nconsider the dependencies.\nIf we only consider priorities, we want to first run TC 5 and TC 7 (highest\npriority), then TC 1, TC 3, and TC 4, and finally TC 2 and TC 6 (lowest\npriority).\nHowever, in order to run TC 7, we need to first run TC 4.\nIn order to run TC 5, we need to run TC 4 and TC 2, but TC 2 is blocked by\nTC 1, which should be run prior to TC 2.\nSo, in order to run priority 1 test cases as early as possible, the first five test\ncases should be: TC 4 - TC 7 - TC 1 - TC 2 - TC 5.\nNext, we need to run TC 3, because it has higher priority than TC 6.\nThus the full schedule will be TC 4 – TC 7 – TC 1 – TC 2 – TC 5 – TC 3 –\nTC 6.\nSo, the sixth test case will be TC 3.\nThus:\na) Is correct\nb) Is not correct\nc) Is not correct\nd) Is not correct",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.5",
+      "k_level": "K3",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-33",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "33",
+      "is_appendix": false,
+      "language": "en",
+      "question": "What does the test pyramid model show?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "That tests may have different priorities",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "That tests may have different granularity",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "That tests may require different coverage criteria",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "That tests may depend on other tests",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. The test pyramid model does not provide information\nabout test priorities\nb) Is correct. The test pyramid model shows that different tests have\ndifferent levels of granularity\nc) Is not correct. The test pyramid model is independent of coverage\ncriteria\nd) Is not correct. Test pyramid model does not show any relations between\ndifferent tests",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.6",
+      "k_level": "K1",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-34",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "34",
+      "is_appendix": false,
+      "language": "en",
+      "question": "What is the relationship between the testing quadrants, test levels and test types?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Testing quadrants represent particular combinations of test levels and test types, defining their location in the software development lifecycle",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Testing quadrants describe the degree of granularity of individual test types performed at each test level",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Testing quadrants assign the test types that can be performed to the test levels",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Testing quadrants group test levels and test types by several criteria such as targeting specific stakeholders",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. Testing quadrants group test levels and test types\nseparately according to several criteria. They do not represent any\ncombinations of test levels and test types and they are not related to\nany location within a software development lifecycle. Both test levels\nand test types are treated separately in the testing quadrants model\nb) Is not correct. Testing quadrants group test levels and test types\naccording to several criteria. They do not describe the degree of\ngranularity of individual test types performed at each test level. Such a\nmodel, regarding the test levels, is called the test pyramid\nc) Is not correct. The statement is wrong, because in general any test type\ncan be performed at any test level\nd) Is correct. The testing quadrants group test levels, test types, test\nactivities, test techniques and work products in Agile software\ndevelopment. In this model, tests can be business facing or technology\nfacing. Tests can support the team (i.e., guide the development) or\ncritique the product (i.e., measure its behavior against expectations).\nThe combination of these two viewpoints determines the four quadrants",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.7",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-35",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "35",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is an example of how product risk analysis may influence the thoroughness and scope of testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Continuous risk monitoring allows us to identify an emerging risk as soon as possible",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Risk identification allows us to implement risk mitigation activities and reduce the risk level",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "The assessed risk level helps us to select the rigor of testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Risk analysis allows us to derive coverage items",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": "a) Is not correct. Risk monitoring is part of risk control, not risk analysis\nb) Is not correct. Risk identification itself does not allow us to implement\nrisk mitigation activities. The mitigating actions are defined during the\nrisk control phase\nc) Is correct. This is an example of how risk analysis influences the\nthoroughness and scope of testing\nd) Is not correct. Coverage items are derived using test techniques, not\nthrough risk analysis",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.2.3",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-36",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "36",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following activities in the test process makes the MOST use of test progress reports?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Test design",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test completion",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Test analysis",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Test planning",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. Test progress reports are mostly used during test\nmonitoring and test control, and test completion, not during test design\nb) Is correct. A test completion report is prepared during test completion,\nwhen a project, test level, or test type is complete and when, ideally, its\nexit criteria have been met. This report uses information from test\nprogress reports and other data\nc) Is not correct. Test progress reports are mostly used during test\nmonitoring and test control, and test completion, not during test analysis\nd) Is not correct. Test progress reports are most used during test\nmonitoring and test control, and test completion, not during test planning",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.3.2",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-37",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "37",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is NOT an example of how configuration management supports testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "All commits to the repository are uniquely identified and version controlled",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "All changes in the test environment elements are tracked",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "All requirement specifications are referenced unambiguously in test plans",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "All identified defects have an assigned status",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. When a user reports a software failure, thanks to the\nunique identification of commits, it is possible to reassemble the files\nfrom the software version which was used by the user (as well as the\ncorresponding versions of the test scripts) and thus reproduce the\nfailure and locate the defect faster\nb) Is not correct. If a change to the test environment causes unexpected\nissues during testing, configuration management allows testers to roll\nback to a previous version of the environment. This ensures that testing\ncan continue without being affected by the change\nc) Is not correct. Configuration management ensures that all identified\ndocumentation (e.g., requirement specifications) and software items are\nreferenced unambiguously in test documentation (e.g., test plans)\nd) Is correct. This is ensured by defect management, not by the\nconfiguration management process",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.4.1",
+      "k_level": "K2",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-38",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "38",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Consider the following defect report for a web-based shopping application: Application: WebShop v0.99 Defect: Login button not working Steps to Reproduce: Launch the website Click on the login button Expected result: The user should be redirected to the login page. Actual result: The login button does not respond when clicked. Severity: High Priority: Urgent What is the MOST important information that is missing from this defect report?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Name of the tester and date",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test environment elements and their version numbers",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Identification of the test object",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Impact on the interests of stakeholders",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": "a) Is not correct. This is important, but not as important as test\nenvironment elements\nb) Is correct. The important thing that is missing is the identification of the\nbrowser and device used for the testing. The browser and device\ninformation are important because such a defect can be browser- or\ndevice-specific. For example, a login button may work fine on one\nbrowser (or one version of a specific browser) but not on another.\nTherefore, the browser and device information can help the developers\nto reproduce the issue and find the root cause of the problem more\nquickly\nc) Is not correct. The test object is identified (WebShop v0.99)\nd) Is not correct. The impact is included – this is severity (high)",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-5.5.1",
+      "k_level": "K3",
+      "chapter": "Chapter 5",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-39",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "39",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Tools from which of the following categories help with the organization of test cases, detected defects and configuration management?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Test execution and coverage tools",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test design and implementation tools",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Defect management tools",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Test management tools",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. Test execution and coverage tools facilitate the\nautomated execution of test cases and the measurement of the\ncoverage achieved by running those test cases. However, these tools\ndo not help with the organization of defects and configuration\nmanagement\nb) Is not correct. Test design and test implementation tools facilitate the\ngeneration of test cases, test data and test procedures, but they do not\nhelp with the organization of defects and configuration management\nc) Is not correct. Defect management tools are used to manage defects\nbut are not testing tools and are not used to organize test cases or\nconfiguration management\nd) Is correct. Test management tools increase the test process efficiency\nby facilitating the management of the software development lifecycle\n(SDLC), requirements, tests, defects, and configuration management",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-6.1.1",
+      "k_level": "K2",
+      "chapter": "Chapter 6",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "istqb-c-40",
+      "source_exam": "istqb_sample_exam_c",
+      "source_label": "ISTQB CTFL v4.0 Sample Exam C (v1.6)",
+      "source_files": [
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Questions_v1.6.pdf",
+        "ISTQB_CTFL_v4.0_Sample-Exam-C-Answers_v1.6.pdf"
+      ],
+      "question_number": "40",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is MOST likely to be a benefit of test automation?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "The capability of generating test cases without access to the test basis",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The achievement of increased coverage through more objective assessment",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "The increase in test execution times available with higher processing power",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The prevention of human errors through greater consistency and repeatability",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": "a) Is not correct. ‘The capability of generating test cases without access to\nthe test basis’ is not possible. The generation of test cases by either\ntesters or tools requires access to the test basis\nb) Is not correct. ‘The achievement of increased coverage through more\nobjective assessment’ is not a direct benefit of test automation. Test\nautomation will provide more objective assessment of coverage,\nhowever that objective assessment will not increase the coverage. Only\nby using the results of the coverage to write further test cases can the\ncoverage possibly be increased\nc) Is not correct. ‘The increase in test execution times available with higher\nprocessing power’ is a contradictory statement as higher processing\npower would normally reduce execution times, and increased execution\ntimes are not a benefit as the testing would take longer\nd) Is correct. The prevention of human errors through greater consistency\nand repeatability is a benefit of test automation as test automation\ncannot suffer from human errors. For instance, it means that tests are\nconsistently derived from requirements, test data is created in a\nsystematic manner, and tests are executed by a tool in the same order\nwith the same frequency",
+      "explanation_vi": null,
+      "explanation_images": [],
+      "learning_objective": "FL-6.2.1",
+      "k_level": "K1",
+      "chapter": "Chapter 6",
+      "knowledge": null,
+      "points": 1,
+      "also_in_exams": []
+    }
+  ]
+}

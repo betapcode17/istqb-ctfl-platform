@@ -1,0 +1,1859 @@
+{
+  "source_exam": "de_07",
+  "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+  "source_files": [
+    "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+  ],
+  "total_questions": 37,
+  "questions": [
+    {
+      "id": "de07-1",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "1",
+      "is_appendix": false,
+      "language": "en",
+      "question": "The flowchart in the figure reads p, q, r, s and contains two consecutive decisions (P &gt; Q with a statement P = s/P on the true-branch labelled w, and P + r &lt; s with a statement r = r*P on the true-branch labelled y). The diagram represents the following paths through the code: A = v-w-y; B = v-w-z; C = v-x-y; D = v-x-z. What is the MINIMUM combination of paths required to provide full statement coverage?",
+      "tables": [],
+      "images": [
+        "assets/de_07_q1_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "A",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "A, B and D",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "A, B, C and D",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A, C and D",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Liệt kê các CÂU LỆNH trong sơ đồ: “Read p,q,r,s” (mọi đường đều qua); “P = s/P” — chỉ nằm trên nhánh true của quyết định 1 (cạnh w); “r = r*P” — chỉ nằm trên nhánh true của quyết định 2 (cạnh y). Các cạnh x và z là nhánh false, KHÔNG chứa câu lệnh nào. Đường A = vw-y đi qua CẢ w LẪN y, tức thực thi đủ cả ba câu lệnh → MỘT MÌNH đường A đã đạt 100% statement coverage ⇒ (a). Các phương án còn lại thêm đường thừa. Lưu ý: nếu hỏi DECISION coverage thì một đường là không đủ — cần thêm đường D (v-x-z) để phủ hai kết cục false.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.3.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.3.1 Statement Coverage.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-2",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "2",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the state transition diagram in the figure (states S1–S4; transitions: X: S1→S2, Z: S2→S3, V: S3→S4, Y: S2→S4, W: S4→S2, U: S4→S4), match the test cases below with the relevant set of state transitions: (i) X-Z-V-W; (ii) W-Y-U-U.",
+      "tables": [],
+      "images": [
+        "assets/de_07_q2_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "(i) = S1 – S2 – S3 – S4 – S2 and (ii) = S4 – S2 – S4 – S4 – S4",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "(i) = S1 – S2 – S3 – S4 – S4 and (ii) = S2 – S4 – S4 – S4 – S2",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "(i) = S2 – S3 – S4 – S2 – S2 and (ii) = S4 – S2 – S4 – S4 – S4",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "(i) = S2 – S3 – S4 – S4 – S2 and (ii) = S2 – S3 – S4 – S4 – S4",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Lần theo từng sự kiện trên sơ đồ: (i) X-Z-V-W: X đưa S1 → S2; Z đưa S2 → S3; V đưa S3 → S4; W đưa S4 → S2. Chuỗi trạng thái: S1 – S2 – S3 – S4 – S2. (ii) W-Y-U-U: điểm xuất phát phải là S4 (nơi duy nhất W áp dụng được): W đưa S4 → S2; Y đưa S2 → S4; U là vòng tự quay S4 → S4; U lần nữa S4 → S4. Chuỗi trạng thái: S4 – S2 – S4 – S4 – S4. Cặp kết quả này khớp phương án (a).",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.4",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.4 State Transition Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-3",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "3",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Based on the state table for the TV in the figure, which of the following represents an INVALID transition (N)?",
+      "tables": [],
+      "images": [
+        "assets/de_07_q3_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "‘Off’ from ‘Display Channel 1’",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "‘Channel 2’ from ‘Display Channel 1’",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "‘Stby’ from ‘Live’",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "‘Channel 2’ from ‘Live’",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Tra bảng trạng thái (hàng = trạng thái hiện tại, cột = sự kiện): hàng “Display Channel 1”, cột “Off” = N — chuyển KHÔNG hợp lệ (đang xem kênh thì không tắt trực tiếp bằng Off được; phải qua Stby) ⇒ (a). Ba phương án còn lại đều hợp lệ theo bảng: “Channel 2” từ “Display Channel 1” → Display Channel 2; “Stby” từ “Live” → Standby; “Channel 2” từ “Live” → Display Channel 2. Bảng trạng thái (state table) chính là công cụ giúp nhìn thấy các chuyển KHÔNG hợp lệ — các ô N — mà sơ đồ trạng thái thường không vẽ ra.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.4",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.4 State Transition Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-4",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "4",
+      "is_appendix": false,
+      "language": "en",
+      "question": "What principle is BEST described when test designs are written by a third party?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Exploratory testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Independent testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Integration testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Interoperability testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Test được thiết kế bởi BÊN THỨ BA — người ngoài nhóm/tổ chức phát triển — chính là biểu hiện của INDEPENDENT TESTING (kiểm thử độc lập): mức độc lập càng cao (người khác trong nhóm → nhóm test riêng trong tổ chức → tổ chức/công ty khác) càng tránh được thiên kiến của tác giả ⇒ (b). (a) exploratory là kỹ thuật kiểm thử dựa trên kinh nghiệm; (c) integration là một test level; (d) interoperability là một loại kiểm thử phi chức năng (khả năng tương tác) — cả ba đều không liên quan đến việc AI thiết kế test.",
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.1",
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.1.1 Independent Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-5",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "5",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Based on the insurance decision table in the figure (Rule 1: age &lt; 21, class A → premium £100, excess £2,500; Rule 2: age 21–29, class A or B → premium £90, excess £2,500; Rule 3: age 30–50, class B, C or D → premium £70, excess £500; Rule 4: age &gt; 50, class C or D → premium £70, excess £1,000), which of the following test cases and expected results is VALID?",
+      "tables": [],
+      "images": [
+        "assets/de_07_q5_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "23-year-old in insurance class A — premium is 90 and excess is 2,500",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "51-year-old in insurance class C — premium is 70 and excess is 500",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "31-year-old in insurance class B — premium is 90 and excess is 2,500",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "43-year-old in insurance class D — premium is 70 and excess is 1,000",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Đối chiếu từng test case với rule tương ứng: (a) 23 tuổi, hạng A → Rule 2 (21–29, A/B): premium £90, excess £2,500 — kết quả mong đợi KHỚP ⇒ (a) hợp lệ. (b) 51 tuổi, hạng C → Rule 4 (>50, C/D): premium £70 nhưng excess phải là £1,000, không phải £500 — sai. (c) 31 tuổi, hạng B → Rule 3 (30–50, B/C/D): premium £70, excess £500, không phải 90/2,500 — sai. (d) 43 tuổi, hạng D → Rule 3: excess phải là £500, không phải £1,000 — sai.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.3",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.3 Decision Table Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-6",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "6",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following BEST matches the descriptions with the different categories of test techniques? (See the figure: 1. Test cases are based on the test basis, which may include the requirements, use cases and user stories; 2. Test cases are based on the test basis, which may include the software architecture or code; 3. Test cases can show deviations from the requirements; 4. These test techniques are applicable to both functional and non-functional testing; 5. Tests are based on the knowledge of developers, users and other stakeholders.)",
+      "tables": [],
+      "images": [
+        "assets/de_07_q6_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "Black: 1 &amp; 2; White: 3 &amp; 4; Experience: 5",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Black: 2 &amp; 3; White: 1 &amp; 5; Experience: 1",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Black: 1, 3 &amp; 4; White: 2; Experience: 5",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Black: 2 &amp; 3; White: 1; Experience: 4 &amp; 5",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Đặc trưng của BLACK-BOX theo syllabus: test suy dẫn từ TEST BASIS gồm yêu cầu, use case, user story (1); test có thể phát hiện SAI LỆCH GIỮA HIỆN THỰC VÀ YÊU CẦU (3); áp dụng được cho CẢ kiểm thử chức năng LẪN phi chức năng (4). Đặc trưng của WHITE-BOX: test suy dẫn từ KIẾN TRÚC PHẦN MỀM hoặc MÃ NGUỒN (2). Đặc trưng của EXPERIENCE-BASED: test dựa trên KIẾN THỨC, KINH NGHIỆM của developer, người dùng và các bên liên quan (5). Vậy Black = 1, 3, 4; White = 2; Experience = 5 ⇒ (c). (Bài tập tương tự với bộ mô tả khác: Câu 20 – Đề 2.)",
+      "explanation_images": [],
+      "learning_objective": "FL-4.1.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.1.1 Categories of Test Techniques.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-7",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "7",
+      "is_appendix": false,
+      "language": "en",
+      "question": "What is the difference between system integration testing and acceptance testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "System integration testing is testing non-functional requirements, while acceptance testing concentrates on the functionality of the system",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "System integration testing is executed by the developers, while acceptance testing is done by the customer",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "System integration testing verifies that a system interfaces correctly with other systems, while acceptance testing verifies compliance to requirements",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "System integration testing verifies compliance to requirements, while acceptance testing verifies correct interaction with other systems existing in the user's environment",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "SYSTEM INTEGRATION testing tập trung kiểm tra hệ thống GIAO TIẾP ĐÚNG với các hệ thống KHÁC (dịch vụ bên ngoài, hệ thống của tổ chức khác, gói phần mềm bên thứ ba) — trọng tâm là giao diện và tương tác liên hệ thống; còn ACCEPTANCE testing xác nhận hệ thống TUÂN THỦ YÊU CẦU/nhu cầu nghiệp vụ để các bên có thẩm quyền ra quyết định chấp nhận ⇒ (c). (a) sai — cả hai mức đều có thể kiểm chức năng lẫn phi chức năng. (b) chỉ nói về NGƯỜI thực hiện (và cũng không chuẩn — SIT thường do tester làm), không phải khác biệt bản chất. (d) đảo ngược đúng nội dung của (c).",
+      "explanation_images": [],
+      "learning_objective": "FL-2.2.2",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.2.2 Integration Testing & 2.2.4 Acceptance Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-10",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "10",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following BEST describes a test case?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "A statement about \"what to test\" in terms of measurable coverage criteria, identified from analysis of the test basis",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "A set of preconditions, inputs, actions (where applicable), expected results and postconditions, developed based on test conditions",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "A description of the test objectives to be achieved, and the means and the schedule for achieving them",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A source used to determine the expected results, to compare with the actual results of the system under test",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Định nghĩa TEST CASE theo Glossary: tập hợp gồm ĐIỀU KIỆN TIÊN QUYẾT (preconditions), ĐẦU VÀO, HÀNH ĐỘNG (nếu có), KẾT QUẢ MONG ĐỢI và HẬU ĐIỀU KIỆN (postconditions), được xây dựng dựa trên các test condition ⇒ (b). Các phương án còn lại là định nghĩa của khái niệm khác: (a) là TEST CONDITION — “cái cần test” với tiêu chí phủ đo được, rút ra từ phân tích test basis; (c) là TEST PLAN — mục tiêu, phương tiện và lịch trình đạt mục tiêu; (d) là TEST ORACLE — nguồn xác định kết quả mong đợi để so sánh với kết quả thực tế.",
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.3",
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "Chương 1 – Nền tảng kiểm thử, mục 1.4.3 Test Work Products & ISTQB Glossary.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-11",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "11",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the airline upgrade decision table in the figure (Rule 1: Gold + Business → free upgrade to First, discounted N/A; Rule 2: Gold + Economy → free upgrade to Business, discounted upgrade to First; Rule 3: Silver + Business → no free upgrade, discounted upgrade to First; Rule 4: Silver + Economy → free upgrade to Business, discounted none), what is the expected result for each of the following test cases? P) Gold frequent flyer, travelling in Economy class; Q) Silver frequent flyer, travelling in Business class.",
+      "tables": [],
+      "images": [
+        "assets/de_07_q11_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "P: Offer free upgrade to Business and discounted upgrade to First. Q: Offer discounted upgrade to First",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "P: Offer free upgrade to Business but cannot upgrade to First. Q: Offer discounted upgrade to First",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "P: Offer free upgrade to First. Q: Cannot upgrade to First",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "P: Offer discounted upgrade to First. Q: Offer free upgrade to First",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "P — khách Gold bay hạng Economy → khớp RULE 2: hành động gồm CẢ HAI — nâng hạng MIỄN PHÍ lên Business VÀ nâng hạng CÓ GIẢM GIÁ lên First. Q — khách Silver bay hạng Business → khớp RULE 3: KHÔNG có nâng hạng miễn phí, nhưng được đề nghị nâng hạng CÓ GIẢM GIÁ lên First. Vậy P = free lên Business + discounted lên First; Q = discounted lên First ⇒ (a). Bẫy của (b): bỏ sót hành động thứ hai của Rule 2 — với bảng quyết định, MỌI hành động có giá trị Yes trong cột rule tương ứng đều phải xuất hiện trong kết quả mong đợi.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.3",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.3 Decision Table Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-12",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "12",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Consider the code in the figure: an if with a compound condition (temperature &lt; 0 or temperature &gt; 100) whose true-branch contains alert(\"DANGER\") and a nested if (speed &gt; 100 and load &lt;= 50) with the statement speed = 50; the else-branch contains check = false. How many test cases are needed to achieve 100% statement coverage?",
+      "tables": [],
+      "images": [
+        "assets/de_07_q12_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "1",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "2",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "3",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "4",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Các câu lệnh cần phủ: alert(\"DANGER\") — cần D1 (nhiệt độ ngoài [0,100]) đúng; speed = 50 — cần D1 đúng VÀ D2 (speed > 100 and load ≤ 50) đúng; check = false — cần D1 sai. Test 1: temperature = −5, speed = 120, load = 30 → vào nhánh true của D1 và true của D2 → phủ alert + speed = 50. Test 2: temperature = 50 → nhánh else → phủ check = false. Hai test phủ đủ mọi câu lệnh; không thể 1 test vì alert/speed=50 và check=false nằm trên hai nhánh loại trừ nhau ⇒ (b). (Nếu hỏi decision coverage thì cần 3 test — thêm trường hợp D1 đúng nhưng D2 sai.)",
+      "explanation_images": [],
+      "learning_objective": "FL-4.3.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.3.1 Statement Coverage.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-13",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "13",
+      "is_appendix": false,
+      "language": "en",
+      "question": "A heating switch is switched OFF once the temperature falls below 18, and it is turned ON when the temperature is more than 21. Identify the equivalence values which belong to the SAME class.",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "12, 16, 22",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "24, 27, 17",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "22, 23, 24",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "14, 15, 19",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Hành vi của công tắc chia miền nhiệt độ thành BA phân vùng tương đương: dưới 18 (công tắc TẮT), từ 18 đến 21 (vùng trễ — không đổi trạng thái), trên 21 (công tắc BẬT). Các giá trị cùng thuộc MỘT phân vùng: (c) 22, 23, 24 — cả ba đều > 21, cùng phân vùng “bật” ⇒ (c). (a) 12, 16 thuộc vùng “tắt” nhưng 22 thuộc vùng “bật” — lẫn phân vùng; (b) 24, 27 vùng “bật” nhưng 17 vùng “tắt”; (d) 14, 15 vùng “tắt” nhưng 19 thuộc vùng giữa 18–21.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.1 Equivalence Partitioning.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-14",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "14",
+      "is_appendix": false,
+      "language": "en",
+      "question": "In which activity of the (fundamental) test process is the test environment set up?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Test implementation and execution",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test planning and control",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Test analysis and design",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Evaluating exit criteria and reporting",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Việc DỰNG VÀ XÁC MINH MÔI TRƯỜNG kiểm thử là nhiệm vụ của TEST IMPLEMENTATION (trong quy trình 5 giai đoạn của syllabus cũ, giai đoạn này gộp chung thành “Test implementation and execution”): chuẩn bị testware, nạp test data, thiết lập môi trường sẵn sàng cho việc chạy test ⇒ (a). Giai đoạn planning & control chỉ LÊN KẾ HOẠCH về môi trường (yêu cầu, trách nhiệm); analysis & design chỉ THIẾT KẾ môi trường và nhận diện hạ tầng/công cụ cần có; evaluating exit criteria & reporting diễn ra sau khi thực thi. (Đối chiếu Câu 14 và Câu 39 – Đề 5 về ranh giới design/implementation/execution theo cách chia 7 hoạt động của bản 2018.)",
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.2",
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "Chương 1 – Nền tảng kiểm thử, mục 1.4.2 Test Activities and Tasks.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-15",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "15",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following types of defect are typically found in reviews rather than in dynamic testing? (See the figure: a. deviations from standards; b. defects in interface implementation; c. poor maintainability of code; d. poor performance of the system; e. defects in requirements.)",
+      "tables": [],
+      "images": [
+        "assets/de_07_q15_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "a, c and e",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "a, b and d",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "b, d and e",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "a, c and d",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Review (kiểm thử tĩnh) soi trực tiếp work product nên tìm tốt các defect “đọc ra được”: (a) SAI LỆCH SO VỚI CHUẨN (coding/documentation standards) — thấy ngay khi đối chiếu tài liệu/mã với chuẩn; (c) KHẢ NĂNG BẢO TRÌ KÉM của mã (cấu trúc rối, trùng lặp, thiếu chú thích) — chỉ lộ khi con người đọc mã, kiểm thử động không phát hiện được; (e) DEFECT TRONG YÊU CẦU (mơ hồ, mâu thuẫn, thiếu sót) — phải review tài liệu vì chưa có gì để chạy. Ngược lại (b) defect trong HIỆN THỰC giao diện và (d) HIỆU NĂNG kém chỉ bộc lộ khi THỰC THI (integration testing, performance testing). Vậy a, c, e ⇒ (a).",
+      "explanation_images": [],
+      "learning_objective": "FL-3.1.2",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.1.2 Benefits of Static Testing (& 3.1.3).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-17",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "17",
+      "is_appendix": false,
+      "language": "en",
+      "question": "During which activity of the (fundamental) test process do you determine the exit criteria?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Test analysis and design",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Evaluating exit criteria and reporting",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Test closure activities",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Test planning and control",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "EXIT CRITERIA được XÁC ĐỊNH (define) trong TEST PLANNING — lập kế hoạch quyết định “khi nào được phép dừng kiểm thử” (mức độ phủ, mật độ defect còn lại, ràng buộc thời gian/chi phí…) ⇒ (d). Bẫy của (b): giai đoạn “evaluating exit criteria and reporting” là nơi ĐÁNH GIÁ/ĐỐI CHIẾU kết quả so với exit criteria ĐÃ ĐỊNH, không phải nơi đặt ra chúng. (a) analysis & design suy dẫn test condition/test case; (c) test closure tổng kết, bàn giao testware, rút bài học. (Cùng logic với việc pass/fail criteria thuộc test plan — xem Câu 30 – Đề 1.)",
+      "explanation_images": [],
+      "learning_objective": "FL-5.2.2",
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.2.2 & 5.2.3 (test planning và exit criteria).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-18",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "18",
+      "is_appendix": false,
+      "language": "en",
+      "question": "In the Foundation Level syllabus you will find the main basic principles of testing. Which of the following sentences describes one of these basic principles?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "With automated testing you can make statements with more confidence about the quality of a product than with manual testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Complete testing of software is attainable if you have enough resources and test tools",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "For a software system, it is not possible, under normal conditions, to test all input and output combinations",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A goal of testing is to show that the software is defect-free",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Đây là nguyên tắc 2 — EXHAUSTIVE TESTING IS IMPOSSIBLE: trừ các trường hợp tầm thường, không thể kiểm thử MỌI tổ hợp đầu vào, đầu ra và điều kiện tiên quyết; thay vào đó phải dùng phân tích rủi ro, kỹ thuật kiểm thử và độ ưu tiên để tập trung nỗ lực ⇒ (c). (b) phát biểu ngược nguyên tắc này — thêm tài nguyên/công cụ cũng không làm kiểm thử vét cạn trở nên khả thi. (d) ngược nguyên tắc 1 — kiểm thử cho thấy SỰ HIỆN DIỆN của defect, không chứng minh được phần mềm sạch lỗi. (a) không phải nguyên tắc nào — tự động hóa tăng tốc độ và tính lặp lại, không tự động cho “niềm tin cao hơn” về chất lượng.",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "Chương 1 – Nền tảng kiểm thử, mục 1.3 Seven Testing Principles (nguyên tắc 2).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-19",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "19",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following are characteristic of regression testing? (See the figure: i. regression testing is run ONLY once; ii. regression testing is used after fixes have been made; iii. regression testing is often automated; iv. regression tests need not be maintained.)",
+      "tables": [],
+      "images": [
+        "assets/de_07_q19_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "ii and iv",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "ii and iii",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "i, iii and iv",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "iii only",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "(ii) ĐÚNG: regression testing được chạy SAU khi có sửa đổi/bản sửa lỗi — để kiểm tra thay đổi không gây tác dụng phụ lên phần không đổi. (iii) ĐÚNG: bộ regression được chạy đi chạy lại nhiều lần và thường ổn định nên là ứng viên số một cho TỰ ĐỘNG HÓA. (i) SAI: regression không chạy “chỉ một lần” — nó lặp lại ở mỗi bản build/release/iteration. (iv) SAI: bộ regression PHẢI ĐƯỢC BẢO TRÌ liên tục — cập nhật khi hệ thống thay đổi, loại bỏ test lỗi thời, bổ sung test cho tính năng mới; bỏ bê bảo trì là một rủi ro kinh điển. Vậy ii, iii ⇒ (b).",
+      "explanation_images": [],
+      "learning_objective": "FL-2.3.4",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.3.4 Change-related Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-20",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "20",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following statements BEST describes how test cases are derived from a use case?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Test cases are defined based on non-functional requirements such as usability",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test cases are designed to cover the various user behaviours, including basic, exceptional or alternative, and error behaviours, associated with human users or systems",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Test cases are created using white-box test techniques to execute scenarios of use cases",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Test cases are derived based on pair testing between a user and a tester to find defects",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "USE CASE mô tả tương tác giữa ACTOR (người dùng hoặc hệ thống khác) với hệ thống dưới dạng các KỊCH BẢN: luồng CƠ BẢN (basic/main flow), các luồng NGOẠI LỆ/THAY THẾ (exceptional/alternative) và các hành vi LỖI (error handling). Suy dẫn test từ use case nghĩa là thiết kế test PHỦ các hành vi/kịch bản đó ⇒ (b). (a) use case chủ yếu mô tả hành vi CHỨC NĂNG, không phải nguồn cho yêu cầu phi chức năng. (c) use case testing là kỹ thuật BLACK- BOX, không phải white-box. (d) “pair testing” giữa người dùng và tester là một thực hành cộng tác, không phải cách suy dẫn test từ use case.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.5",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.5 Use Case Testing (syllabus 2018).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-21",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "21",
+      "is_appendix": false,
+      "language": "en",
+      "question": "In the state table in the figure (S1: A→S2, D→S1; S2: B→S3; S3: B→S4, C→S2; S4: E→S4; blank cells are invalid), which of the following represents an INVALID transition?",
+      "tables": [],
+      "images": [
+        "assets/de_07_q21_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "Event C from S3",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Event E from S4",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Event B from S2",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Event D from S4",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "Tra bảng: hàng S4, cột D là Ô TRỐNG — không có trạng thái đích, tức sự kiện D ở trạng thái S4 là chuyển KHÔNG HỢP LỆ ⇒ (d). Ba phương án còn lại đều có ô xác định: C từ S3 → S2 (hợp lệ); E từ S4 → S4 (vòng tự quay hợp lệ); B từ S2 → S3 (hợp lệ). Đây là công dụng chính của STATE TABLE so với sơ đồ trạng thái: bảng liệt kê ĐẦY ĐỦ mọi tổ hợp trạng thái × sự kiện, làm lộ ra các chuyển không hợp lệ (ô trống/N) cần được kiểm thử tiêu cực.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.4",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.4 State Transition Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-23",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "23",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is an appropriate reason for maintenance testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Bugs found in the field after upgrading the operating system",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Bugs found during system testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Bugs found during unit testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Bugs found during integration testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "MAINTENANCE testing chỉ diễn ra khi hệ thống ĐÃ VẬN HÀNH (in production/in the field) và có thay đổi: sửa lỗi phát hiện ngoài thực địa, nâng cấp môi trường (như HỆ ĐIỀU HÀNH mới), cải tiến theo kế hoạch, chuyển đổi hoặc loại bỏ hệ thống. “Bug phát hiện ngoài thực địa SAU KHI nâng cấp hệ điều hành” hội đủ cả hai dấu hiệu: hệ thống đang vận hành + thay đổi môi trường ⇒ (a). (b), (c), (d) đều là defect tìm thấy trong các test level TRƯỚC KHI phát hành — thuộc kiểm thử phát triển thông thường, không phải maintenance testing. (Đối chiếu Câu 15 và 19 – Đề 6.)",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.4 Maintenance Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-25",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "25",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Your Agile project has scheduled a final sprint before release, to fix and re-test all open defects with a priority level of 3 or above. The defect report in the figure shows the fields that are currently captured (title, date raised, author, status, what occurred, what should have occurred, priority, software build, test level, environment details). Which ONE of the following additional defect report fields would be MOST beneficial for the sprint team to add?",
+      "tables": [],
+      "images": [
+        "assets/de_07_q25_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "Severity",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test Script Id",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Actual results",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Expected results",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Soi các trường ĐÃ CÓ: “What occurred” chính là ACTUAL RESULTS và “What should have occurred” chính là EXPECTED RESULTS — nên (c) và (d) bị loại vì trùng lặp. Giữa hai trường còn thiếu, SEVERITY (mức độ nghiêm trọng — TÁC ĐỘNG của defect lên hệ thống/nghiệp vụ) bổ sung chiều thông tin mà PRIORITY (mức khẩn của việc sửa) chưa phản ánh: đội sprint đang chọn lọc defect để sửa và re-test cần biết cả tác động lẫn độ khẩn để quyết định đúng ⇒ (a). Test Script Id (b) hữu ích nhưng ít quan trọng hơn — các bước tái hiện đã có trong “What occurred” đủ để kiểm tra lại defect.",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.6 Defect Management (nội dung defect report).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-27",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "27",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Consider the flowchart in the figure: Decision 1 (P &gt;= Q) — false leads to the message \"You lose\"; true leads to Decision 2 (P = Q) — false gives \"You win\", true gives \"Draw\". Which of the following pairs of test cases will exercise BOTH outcomes from Decision 2?",
+      "tables": [],
+      "images": [
+        "assets/de_07_q27_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "P = 24, Q = 20 and P = 24, Q = 25",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "P = 36, Q = 36 and P = 37, Q = 35",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "P = 42, Q = 43 and P = 42, Q = 42",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "P = 37, Q = 36 and P = 35, Q = 36",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Muốn chạm tới Decision 2, test buộc phải qua nhánh TRUE của Decision 1, tức P ≥ Q. Cần một test P = Q (Decision 2 = true → “Draw”) và một test P > Q (Decision 2 = false → “You win”). Xét từng cặp: (b) P=36, Q=36 → P ≥ Q ✓ và P = Q → D2 true; P=37, Q=35 → P ≥ Q ✓ và P ≠ Q → D2 false — phủ CẢ HAI kết cục ⇒ (b). (a) test thứ hai (24, 25) có P < Q → rẽ “You lose”, không tới D2. (c) test thứ nhất (42, 43) có P < Q → không tới D2. (d) test thứ hai (35, 36) có P < Q → không tới D2.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.3.2",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.3.2 Decision Coverage.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-28",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "28",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which statement correctly describes debugging?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Developers identify defects, testers locate defects, developers correct and confirm that the correction has cleared the original defect",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Testers identify defects, developers locate and correct defects, testers confirm that the correction has cleared the original defect",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Testers identify and locate defects, developers correct defects and confirm that the correction has cleared the original defect",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Developers identify, locate and correct defects, testers confirm that the correction has cleared the original defect",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Phân công chuẩn giữa kiểm thử và debugging: TESTER (qua kiểm thử động) làm lộ failure và NHẬN DIỆN defect; DEVELOPER thực hiện DEBUGGING — tái hiện, ĐỊNH VỊ nguyên nhân gốc trong mã và SỬA nó; sau đó TESTER chạy CONFIRMATION testing để xác nhận bản sửa đã loại bỏ đúng defect ban đầu (kèm regression cho tác dụng phụ) ⇒ (b). (a) gán việc “định vị defect trong mã” cho tester — sai vai; (c) tương tự, tester không định vị trong mã; (d) đẩy toàn bộ cho developer, bỏ mất vai trò xác nhận độc lập của tester. (Xem quy trình debugging 3 bước theo v4.0 tại Câu bổ sung 1 – Đề 6.)",
+      "explanation_images": [],
+      "learning_objective": "FL-1.1.2",
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "Chương 1 – Nền tảng kiểm thử, mục 1.1.2 Testing and Debugging & ISTQB Glossary.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-29",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "29",
+      "is_appendix": false,
+      "language": "en",
+      "question": "In a system designed to work out the tax to be paid: an employee has £4,000 of salary tax-free; the next £1,500 is taxed at 10%; the next £28,000 is taxed at 22%; any further amount is taxed at 40%. Which of these groups of numbers would fall into the SAME equivalence class?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "28001, 32000, 35000",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "5800, 28000, 32000",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "5200, 5500, 28000",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "4800, 14000, 28000",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Các mốc: miễn thuế đến 4.000; 10% cho phần kế tiếp 1.500 → tổng lương 4.001 –\n5.500; 22% cho phần kế tiếp 28.000 → tổng lương 5.501 – 33.500; 40% cho phần vượt → từ\n33.501 trở lên. Bốn phân vùng: [0–4000], [4001–5500], [5501–33500], [33501–∞). Xét từng nhóm: (b) 5.800, 28.000, 32.000 — cả ba đều nằm trong [5501–33500] ⇒ cùng phân vùng ⇒ (b). (a) 28.001 và 32.000 thuộc [5501–33500] nhưng 35.000 thuộc [33501–∞). (c) 5.200 và 5.500 thuộc [4001–5500] nhưng 28.000 thuộc phân vùng kế. (d) 4.800 thuộc [4001–5500] nhưng\n14.000 và 28.000 thuộc [5501–33500].",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.1 Equivalence Partitioning.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-30",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "30",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the decision table in the figure (conditions: weight &lt; 10 kg, price &lt; £10; Rule 1: T/T → must pay cash, no free delivery; Rule 2: T/F → no cash requirement, no free delivery; Rule 3: F/T → must pay cash, free delivery; Rule 4: F/F → no cash requirement, free delivery), what is the expected result for the test case: purchase a toaster weighing 9 kg for £10?",
+      "tables": [],
+      "images": [
+        "assets/de_07_q30_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "No need to pay in cash, no free delivery",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Must pay in cash, no free delivery",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "No need to pay in cash, free delivery",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Must pay in cash, free delivery",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Xác định giá trị của từng điều kiện cho test case: cân nặng 9 kg → “< 10 kg” = TRUE; giá £10 → “< £10” = FALSE (10 KHÔNG nhỏ hơn 10 — đây chính là cái bẫy biên của câu hỏi). Tổ hợp True/False khớp RULE 2: “Must pay in cash only” = False và “Free delivery” = False → không bắt buộc trả tiền mặt, không giao hàng miễn phí ⇒ (a). Ai đọc vội xem £10 là “< £10 = True” sẽ rơi vào Rule 1 và chọn nhầm (b).",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.3",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.3 Decision Table Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-32",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "32",
+      "is_appendix": false,
+      "language": "en",
+      "question": "When an organization considers the use of testing tools, it should:",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Use a tool in order to help define a good test process, because the tool will force process repeatability and therefore enforce a good test process",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Perform an analysis of the test process, and then assess whether it can be supported through the introduction of tool support",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Allow the developers to select the testing tools, because tools are technical and developers have the appropriate skills to advise on test tool selection and configuration",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Always start by bringing in automated test execution tools, as these tools have the greatest return on investment and therefore should be introduced first",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Nguyên tắc vàng: QUY TRÌNH TRƯỚC — CÔNG CỤ SAU. Tổ chức cần PHÂN TÍCH quy trình kiểm thử hiện tại (điểm mạnh, điểm yếu, cơ hội) rồi mới đánh giá liệu công cụ có hỗ trợ được quy trình đó không ⇒ (b). (a) đảo ngược: đưa công cụ vào một quy trình hỗn loạn chỉ tự động hóa sự hỗn loạn — công cụ không “ép” ra quy trình tốt. (c) sai: lựa chọn công cụ kiểm thử cần sự tham gia của các bên dùng nó (tester, test manager) và đánh giá theo nhu cầu tổ chức, không khoán trắng cho developer. (d) sai: không có loại công cụ nào “luôn phải đưa vào trước” — ROI phụ thuộc bối cảnh, và test execution tool còn đòi hỏi quy trình/kỹ năng trưởng thành.",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 6",
+      "knowledge": "Chương 6 – Công cụ hỗ trợ kiểm thử, mục 6.2 (nguyên tắc lựa chọn và đưa công cụ vào tổ chức).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-33",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "33",
+      "is_appendix": false,
+      "language": "en",
+      "question": "The decision table in the figure shows a company's fuel expenses structure (Rule 1: neither car nor motorcycle driver → cannot claim; Rule 2: car + diesel + engine &lt; 1600cc → band A; Rule 3: car + diesel + engine &gt; 1600cc → band B; Rule 4: car + petrol + engine &lt; 1600cc → band C; Rule 5: car + petrol + engine &gt; 1600cc → band D; Rule 6: motorcycle → band A). Which of the following test cases based on the decision table are VALID? TC1: an employee who is neither a car nor a motorcycle driver attempts to claim fuel expenses — expected: claim not allowed. TC2: an employee who drives a 1700cc diesel car attempts to claim — expected: claim accepted at band C. TC3: an employee who rides a motorcycle attempts to claim — expected: claim accepted at band A.",
+      "tables": [],
+      "images": [
+        "assets/de_07_q33_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "Test cases 1 and 3 are valid; test case 2 is invalid",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Test cases 2 and 3 are valid; test case 1 is invalid",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Test cases 1, 2 and 3 are all valid",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Test case 2 is valid; test cases 1 and 3 are invalid",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Đối chiếu từng test case: TC1 — không lái ô tô cũng không đi mô tô → RULE 1: “Can claim expenses” = No → kết quả mong đợi “không được phép” KHỚP ⇒ hợp lệ. TC2 — ô tô diesel 1700cc (> 1600cc) → RULE 3: band B; kết quả mong đợi ghi band C — SAI ⇒ không hợp lệ (band C thuộc Rule 4 dành cho xe XĂNG < 1600cc). TC3 — đi mô tô → RULE 6: được chấp nhận ở band A → KHỚP ⇒ hợp lệ. Vậy TC1, TC3 hợp lệ; TC2 không hợp lệ ⇒ (a).",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.3",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.3 Decision Table Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-34",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "34",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following are structure-based techniques? (See the figure: a. decision table testing; b. boundary value analysis; c. multiple condition coverage; d. use case testing; e. decision testing.)",
+      "tables": [],
+      "images": [
+        "assets/de_07_q34_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "a and c",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "b and d",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "b and e",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "c and e",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "Nhóm STRUCTURE-BASED (white-box) suy dẫn test từ cấu trúc mã: (c) MULTIPLE CONDITION COVERAGE — phủ mọi tổ hợp giá trị của các điều kiện con trong một quyết định, và (e) DECISION TESTING — phủ các kết cục quyết định; cả hai là kỹ thuật/tiêu chí độ phủ white-box ⇒ c và e ⇒ (d). Các mục còn lại thuộc nhóm SPECIFICATION-BASED (black-box): (a) decision table testing — mô hình hóa tổ hợp điều kiện–hành động NGHIỆP VỤ từ đặc tả (đừng nhầm với decision testing!); (b) boundary value analysis — giá trị biên của phân vùng; (d) use case testing — kịch bản tương tác người dùng.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.1.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.1.1, 4.2 & 4.3.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-35",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "35",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following are tasks of a TESTER? (See the figure: i. interaction with the test tool vendor to identify the best ways to leverage the test tool on the project; ii. prepare and acquire test data; iii. implement tests on all test levels, execute and log the tests; iv. create the test specifications.)",
+      "tables": [],
+      "images": [
+        "assets/de_07_q35_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "i, ii and iii are true, and iv is false",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "ii, iii and iv are true, and i is false",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "i is true, and ii, iii and iv are false",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "iii and iv are correct, and i and ii are incorrect",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Nhiệm vụ của TESTER gồm: (ii) CHUẨN BỊ và THU THẬP TEST DATA; (iii) HIỆN THỰC test ở các test level, THỰC THI và GHI LOG kết quả; (iv) TẠO TEST SPECIFICATION (đặc tả test case/test procedure) — cả ba đều đúng. Còn (i) LÀM VIỆC VỚI NHÀ CUNG CẤP CÔNG CỤ để khai thác công cụ cho dự án là nhiệm vụ của TEST MANAGER/leader (lựa chọn công cụ, tổ chức đào tạo, quan hệ nhà cung cấp) — sai với vai tester. Vậy ii, iii, iv đúng; i sai ⇒ (b). (Đối chiếu Câu 38 – Đề 4 và Câu 12 – Đề 5 về phân vai manager/tester.)",
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.2",
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.1.2 Tasks of a Test Manager and Tester.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-36",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "36",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following are benefits of an independent test team, and which are drawbacks? (See the figure: a. independent testers can find different defects; b. developers may put less emphasis on quality; c. independent testers can be seen as the reason for delayed projects; d. independent testers can verify assumptions made during the specification of a system.)",
+      "tables": [],
+      "images": [
+        "assets/de_07_q36_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "a and b are benefits; c and d are drawbacks",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "b and c are benefits; a and d are drawbacks",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "a and d are benefits; b and c are drawbacks",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "c and d are benefits; a and b are drawbacks",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "LỢI ÍCH của đội kiểm thử độc lập: (a) tester độc lập NHẬN RA CÁC LOẠI DEFECT KHÁC với developer — nhờ góc nhìn, thiên kiến khác; (d) tester độc lập có thể XÁC MINH/THÁCH THỨC CÁC GIẢ ĐỊNH mà các bên đưa ra khi đặc tả và hiện thực hệ thống. HẠN CHẾ: (b) developer có thể GIẢM Ý THỨC TRÁCH NHIỆM về chất lượng (ỷ lại “đã có tester”); (c) đội test độc lập dễ bị xem là NGUYÊN NHÂN LÀM TRỄ dự án (nút thắt cổ chai). Vậy a, d là lợi ích; b, c là hạn chế ⇒ (c). (Đối chiếu Câu 23 – Đề 5 và Câu bổ sung 6 – Đề 4.)",
+      "explanation_images": [],
+      "learning_objective": "FL-5.1.1",
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.1.1 Independent Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-37",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "37",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following statements about a formal review or inspection are true? (See the figure: i. led by a trained moderator, not the author; ii. no pre-meeting preparations; iii. formal followup process; iv. the main objective is to find defects.)",
+      "tables": [],
+      "images": [
+        "assets/de_07_q37_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "ii is true; i, iii and iv are false",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "i, iii and iv are true; ii is false",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "i, iii and iv are false; ii is true",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "iii is true; i, ii and iv are false",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Đặc điểm của INSPECTION — loại review chính thức nhất: (i) ĐÚNG — do MODERATOR ĐƯỢC ĐÀO TẠO dẫn dắt, không phải author (khác walkthrough); (iii) ĐÚNG — có quy trình FOLLOW-UP chính thức: kiểm tra defect đã sửa, đối chiếu exit criteria, thu thập số đo;\n(iv) ĐÚNG — mục tiêu chính là TÌM DEFECT (tối đa hóa số defect tiềm ẩn được phát hiện). (ii) SAI — inspection BẮT BUỘC có chuẩn bị cá nhân trước cuộc họp (individual review với checklist/rules); “không cần chuẩn bị trước” là đặc điểm của informal review/walkthrough (tùy chọn). Vậy i, iii, iv đúng; ii sai ⇒ (b).",
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.3",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.2.3 Review Types (inspection).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-38",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "38",
+      "is_appendix": false,
+      "language": "en",
+      "question": "You are responsible for applying the correct technique for the review of the requirements document of a project. You identify the reviewers and the required roles, including the meeting leader — who is the requirements document author — and a separate role of scribe. Additionally, you decide to take a relatively informal approach to the review. The goal of the review is to find defects in the requirements document, such as omissions, inconsistencies and duplications. Another goal is to improve the application's usability and accessibility by considering the various stakeholders' viewpoints. Which review type and review technique does this scenario use?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "A pair review type and a perspective-based review technique",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "A walkthrough review type and a perspective-based review technique",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "A walkthrough review type and a checklist-based review technique",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A pair review type and a checklist-based review technique",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Nhận diện LOẠI review: cuộc họp do chính TÁC GIẢ tài liệu dẫn dắt, có scribe riêng, mức độ hình thức TƯƠNG ĐỐI THẤP, mục tiêu tìm defect và tạo hiểu biết — đó là dấu hiệu đặc trưng của WALKTHROUGH (loại review duy nhất do author dẫn). Nhận diện KỸ THUẬT review: đánh giá tài liệu từ GÓC NHÌN CỦA CÁC BÊN LIÊN QUAN KHÁC NHAU (người dùng cuối, nghiệp vụ, vận hành…) để cải thiện usability/accessibility — đó là PERSPECTIVE-BASED READING. Vậy walkthrough + perspective-based ⇒ (b). Không phải pair review (chỉ hai người, không có cấu trúc vai trò như mô tả) và không có dấu hiệu dùng checklist.",
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.3",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.2.3 Review Types & 3.2.4 Review Techniques.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-39",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "39",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following statements BEST states the value of static testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "It is most effective when performed after dynamic testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "It can prevent defects later in design and coding, by uncovering issues in the requirements",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "It can detect exactly the same defects as those found by dynamic testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "It can eliminate the need for team member communication",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Giá trị cốt lõi của kiểm thử tĩnh nằm ở tính SỚM và PHÒNG NGỪA: phát hiện vấn đề ngay trong YÊU CẦU (mơ hồ, mâu thuẫn, thiếu sót) trước khi chúng lan xuống thiết kế và mã — mỗi defect yêu cầu bị chặn sớm tránh được hàng loạt defect “con cháu” ở các giai đoạn sau, với chi phí sửa rẻ hơn nhiều ⇒ (b). (a) ngược đời: kiểm thử tĩnh phát huy TRƯỚC kiểm thử động. (c) sai: hai loại tìm các PHỔ DEFECT KHÁC NHAU, bổ sung cho nhau (tĩnh tìm được defect mà động không thấy và ngược lại). (d) vô lý: review còn TĂNG CƯỜNG giao tiếp và hiểu biết chung trong nhóm — một lợi ích phụ quan trọng.",
+      "explanation_images": [],
+      "learning_objective": "FL-3.1.2",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.1.2 Benefits of Static Testing (đối chiếu Câu 25 – Đề 3, Câu 7 – Đề 5). PHẦN BỔ SUNG – CÂU HỎI THEO NỘI DUNG MỚI CỦA CTFL v4.0",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-bs1",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "BS1",
+      "is_appendix": true,
+      "language": "en",
+      "question": "Which of the following lists correctly reflects the test techniques covered by the CTFL v4.0 syllabus?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Black-box: equivalence partitioning, boundary value analysis, decision table testing, state transition testing; white-box: statement testing and branch testing; experience-based: error guessing, exploratory testing, checklist-based testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Black-box: statement testing and branch testing; white-box: equivalence partitioning and boundary value analysis; experience-based: use case testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Black-box: only equivalence partitioning; white-box: all techniques that use a specification; experience-based: decision table testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The v4.0 syllabus abolished the classification of techniques; all techniques are now called exploratory",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Danh mục kỹ thuật của v4.0: nhóm BLACK-BOX gồm BỐN kỹ thuật — equivalence partitioning, boundary value analysis, decision table testing, state transition testing; nhóm WHITE-BOX gồm HAI kỹ thuật — statement testing (độ phủ câu lệnh) và BRANCH testing (độ phủ nhánh — thay cho “decision testing” của bản cũ); nhóm EXPERIENCE-BASED gồm BA — error guessing, exploratory testing, checklist-based testing ⇒ (a). Điểm cần lưu ý cho ai ôn bằng tài liệu cũ: USE CASE TESTING có trong syllabus 2018 (như Câu 20 của đề này) nhưng ĐÃ BỊ LOẠI khỏi danh mục kỹ thuật của v4.0.",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "CTFL v4.0 — Chương 4, mục 4.2 Black-box, 4.3 White-box, 4.4 Experience-based Test Techniques.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-bs2",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "BS2",
+      "is_appendix": true,
+      "language": "en",
+      "question": "According to CTFL v4.0, exploratory testing is sometimes conducted using session-based test management. Which of the following BEST describes this approach?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Testers execute only pre-scripted test cases in sessions of exactly one hour each",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Exploratory testing is conducted within a defined time-box, the tester uses a test charter containing the test objectives to guide the session, and the results are documented in test session sheets",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "The whole team meets in a session to vote on which defects should be fixed",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A tool randomly generates inputs during a session, and the tester only observes",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "SESSION-BASED test management đưa cấu trúc vào exploratory testing: mỗi phiên kiểm thử diễn ra trong một KHUNG THỜI GIAN xác định (time-box); tester bám theo TEST CHARTER — bản mô tả MỤC TIÊU kiểm thử của phiên (có thể tạo trong test planning, cập nhật dần); trong phiên, việc thiết kế – thực thi – quan sát – học diễn ra đồng thời; kết quả (khu vực đã khám phá, defect, ý tưởng, câu hỏi) được ghi vào TEST SESSION SHEET và thường được trao đổi trong buổi debriefing sau phiên ⇒ (b). (a) mâu thuẫn với bản chất “không kịch bản trước” của exploratory; (c) và (d) không liên quan.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.4.2",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "CTFL v4.0 — Chương 4, mục 4.4.2 Exploratory Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-bs3",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "BS3",
+      "is_appendix": true,
+      "language": "en",
+      "question": "According to CTFL v4.0, how should checklists used for checklist-based testing be maintained?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "A checklist must never be changed once created, to preserve comparability between test cycles",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Checklists should be updated regularly based on defect analysis and experience; however, they should not become too long, since agility can be lost when every detail must be checked",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Checklists should contain only items that can be verified automatically by a tool",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Checklists should be discarded after each release and rewritten from an empty page",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "v4.0 nhấn mạnh việc BẢO TRÌ checklist: các mục trong checklist được xây dựng từ KINH NGHIỆM — phân tích defect trong quá khứ, hiểu biết về điều quan trọng với người dùng, cách phần mềm hay hỏng — nên phải được CẬP NHẬT ĐỊNH KỲ khi có bài học mới; đồng thời checklist KHÔNG NÊN QUÁ DÀI/quá chi tiết vì sẽ đánh mất tính linh hoạt và biến kiểm thử thành việc tích ô máy móc; nguy cơ khác là các mục quen thuộc dần bị kiểm qua loa theo thời gian ⇒ (b). (a) đóng băng checklist khiến nó “mòn” theo nguyên tắc tests wear out; (c) checklist chủ yếu phục vụ con người; (d) vứt bỏ mỗi release là lãng phí tri thức tích lũy.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.4.3",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "CTFL v4.0 — Chương 4, mục 4.4.3 Checklist-Based Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-bs4",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "BS4",
+      "is_appendix": true,
+      "language": "en",
+      "question": "According to CTFL v4.0, the test process is not carried out in the same way in every situation. Which of the following are CONTEXT factors that typically influence the test process of an organization or project?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Stakeholders' needs and expectations, team members' skills, the business domain, technical factors, project constraints (scope, time, budget), organizational factors, the software development lifecycle, and the availability of tools",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Only the number of test cases planned for the release",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Only the programming language in which the system is written",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The test process is standardized worldwide and is never influenced by context",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Kiểm thử PHỤ THUỘC NGỮ CẢNH (nguyên tắc 6), nên quy trình kiểm thử của mỗi tổ chức/dự án được định hình bởi hàng loạt yếu tố bối cảnh: NHU CẦU và kỳ vọng của các BÊN LIÊN QUAN; KỸ NĂNG của các thành viên nhóm; LĨNH VỰC NGHIỆP VỤ (mức độ an toàn – pháp lý); các yếu tố KỸ THUẬT (loại hệ thống, công nghệ); RÀNG BUỘC DỰ ÁN (phạm vi, thời gian, ngân sách, nguồn lực); yếu tố TỔ CHỨC (cấu trúc, chính sách); VÒNG ĐỜI PHÁT TRIỂN được chọn (tuần tự hay Agile); và CÔNG CỤ sẵn có ⇒ (a). Các yếu tố này ảnh hưởng đến mọi thứ: chiến lược, mức độ tài liệu, độ hình thức, số đo, mức tự động hóa. (b), (c) quá hẹp; (d) phủ nhận nguyên tắc 6.",
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.1",
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "CTFL v4.0 — Chương 1, mục 1.4.1 Test Process in Context.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de07-bs5",
+      "source_exam": "de_07",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 7",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 7.pdf"
+      ],
+      "question_number": "BS5",
+      "is_appendix": true,
+      "language": "en",
+      "question": "According to CTFL v4.0, which work products can be examined by static testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Only source code, because other documents cannot contain defects",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Almost any work product that can be read — e.g., requirement specifications, source code, test plans and test cases, product backlog items, contracts, project documentation and models — while static ANALYSIS by tools additionally requires the work product to have a formal structure (e.g., code or formal models)",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Only work products that have already passed dynamic testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Only executable binaries delivered by third parties",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Điểm mạnh của kiểm thử tĩnh là phạm vi áp dụng cực rộng: GẦN NHƯ MỌI work product ĐỌC ĐƯỢC đều review được — đặc tả yêu cầu (kể cả nghiệp vụ/chức năng/phi chức năng), mã nguồn, test plan/test case, hạng mục product backlog, test charter, tài liệu dự án, HỢP ĐỒNG, mô hình… Riêng STATIC ANALYSIS bằng công cụ đòi hỏi work product có CẤU TRÚC HÌNH THỨC để máy kiểm tra được (mã nguồn, mô hình hình thức) ⇒ (b). (a) sai — phần lớn giá trị của static testing nằm ở tài liệu TRƯỚC khi có mã; (c) ngược trình tự — static đi TRƯỚC dynamic; (d) sai — mã thực thi đóng gói của bên thứ ba là thứ KHÓ review nhất, không phải đối tượng điển hình.",
+      "explanation_images": [],
+      "learning_objective": "FL-3.1.1",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "CTFL v4.0 — Chương 3, mục 3.1.1 Work Products Examinable by Static Testing.",
+      "points": 1,
+      "also_in_exams": []
+    }
+  ]
+}

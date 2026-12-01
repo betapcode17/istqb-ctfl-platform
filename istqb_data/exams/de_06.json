@@ -1,0 +1,1486 @@
+{
+  "source_exam": "de_06",
+  "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+  "source_files": [
+    "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+  ],
+  "total_questions": 30,
+  "questions": [
+    {
+      "id": "de06-1",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "1",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following details would most likely be included in an incident report? I. Identification of the test item (configuration item) and environment; II. Development process characteristics such as organization stability and the test process used; III. A review of the test basis, such as requirements, design, interfaces; IV. Scope or degree of the impact on the stakeholders' interests.",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "I, II and III",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "II and III",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "I and IV",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "IV and III",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Incident (defect) report cần chứa thông tin phục vụ tái hiện và xử lý: ĐỊNH DANH test item (configuration item) và MÔI TRƯỜNG nơi phát hiện (I) — bắt buộc, vì thiếu nó không biết failure xảy ra trên phiên bản/cấu hình nào; và PHẠM VI/MỨC ĐỘ TÁC ĐỘNG đến lợi ích các bên liên quan (IV) — cơ sở để đánh giá severity/priority. Còn (II) đặc điểm quy trình phát triển của tổ chức và (III) việc review test basis là thông tin bối cảnh dự án/hoạt động kiểm thử tĩnh — không thuộc nội dung một incident report ⇒ I và IV ⇒ (c).",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.6 Defect Management (nội dung defect report).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-2",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "2",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Company ABC is going to provide their employees with a bonus based on the employee's length of service: zero if they have been with the company for less than two years, 10% of their salary for two or more but less than five years, 25% for five to less than ten years, and 35% for ten years or more. The interface will not allow a negative value to be input, but it will allow zero. How many equivalence partitions are needed to test the calculation of the bonus?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Two equivalence partitions",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Three equivalence partitions",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Four equivalence partitions",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Five equivalence partitions",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Miền đầu vào là số năm thâm niên ≥ 0 (giao diện chặn giá trị âm nên KHÔNG có phân vùng âm không hợp lệ). Quy tắc thưởng chia miền này thành BỐN phân vùng, mỗi phân vùng được xử lý khác nhau: [0, 2) → 0%; [2, 5) → 10%; [5, 10) → 25%; [10, ∞) → 35%. Vậy cần 4 phân vùng tương đương ⇒ (c). Bẫy thường gặp: đếm thêm phân vùng “số âm” thành 5 — sai vì đề nói rõ giao diện không cho nhập giá trị âm, tức giá trị đó không thể xảy ra.",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.1 Equivalence Partitioning.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-9",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "9",
+      "is_appendix": false,
+      "language": "en",
+      "question": "The following rule must be followed when using the equivalence class partitioning method:",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "The representatives of the valid equivalence classes of the parameters can be combined",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The representatives of the invalid equivalence classes of the parameters shall be combined",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "The representatives of the invalid equivalence classes of the parameters must be combined pairwise",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A representative of one invalid equivalence class shall be combined with a representative of another invalid equivalence class",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Quy tắc kết hợp trong EP khi hàm có nhiều tham số: các đại diện của phân vùng HỢP LỆ có thể được KẾT HỢP với nhau trong cùng một test case (một test phủ đồng thời nhiều phân vùng hợp lệ của các tham số khác nhau) ⇒ (a); ngược lại, mỗi giá trị KHÔNG HỢP LỆ phải được kiểm RIÊNG LẺ — một test chỉ chứa một giá trị không hợp lệ, các tham số còn lại giữ giá trị hợp lệ — để tránh hiện tượng CHE LẤP LỖI (failure của giá trị sai này che mất phản ứng với giá trị sai kia). Các phương án (b), (c), (d) đều bắt kết hợp các giá trị không hợp lệ — đi ngược quy tắc. (Xem thêm Câu bổ sung 10 – Đề 4 về lý do fault masking.)",
+      "explanation_images": [],
+      "learning_objective": "FL-4.2.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.2.1 Equivalence Partitioning.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-11",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "11",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is NOT a \"Test Analysis and Design\" activity in the (fundamental) test process?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Identifying necessary test data to support the test conditions and test cases",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Identifying and prioritizing test conditions based on analysis of the test items, the specification, and the behavior and structure of the software",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Creating bi-directional traceability between the test basis and the test cases",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Creating test suites from the test procedures for efficient test execution",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "TẠO TEST SUITE từ các test procedure (gom nhóm, sắp xếp để thực thi hiệu quả) là nhiệm vụ của TEST IMPLEMENTATION — giai đoạn chuẩn bị chạy — không thuộc phân tích & thiết kế ⇒ (d). Ba phương án còn lại đúng là hoạt động phân tích/thiết kế: nhận diện test data cần thiết cho test condition và test case (a — thiết kế); nhận diện và ưu tiên hóa test condition từ việc phân tích test item, đặc tả, hành vi và cấu trúc phần mềm (b — phân tích); thiết lập truy vết hai chiều giữa test basis và test case (c — xuyên suốt phân tích/thiết kế).",
+      "explanation_images": [],
+      "learning_objective": "FL-1.4.2",
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "Chương 1 – Nền tảng kiểm thử, mục 1.4.2 Test Activities and Tasks.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-13",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "13",
+      "is_appendix": false,
+      "language": "en",
+      "question": "A defect was found during testing: the system crashed when the network got disconnected while receiving data from the server. The defect was fixed by correcting the code which checks network availability during data transfer. The corresponding module had 100% statement coverage with the existing test cases. To verify the fix and to ensure more extensive coverage, some tests were designed and added to the test suite. What types of testing are mentioned above?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Functional testing, structural testing, performance testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Functional testing, confirmation testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Functional testing, confirmation testing, structural testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Functional testing, confirmation testing, performance testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Ba loại kiểm thử xuất hiện trong tình huống: (1) FUNCTIONAL testing — kiểm thử hành vi xử lý mất kết nối mạng khi nhận dữ liệu (hệ thống phải xử lý được, không crash); (2) CONFIRMATION testing — chạy lại để XÁC NHẬN bản sửa lỗi hoạt động (“to verify the fix”); (3) STRUCTURAL testing — dùng SỐ ĐO ĐỘ PHỦ (100% statement coverage) và thiết kế thêm test để đạt độ phủ rộng hơn (“ensure more extensive coverage”) — đúng cách dùng white-box để đo và bổ sung độ phủ ⇒ (c). PERFORMANCE testing (thời gian đáp ứng, thông lượng) không hề được nhắc đến — loại (a) và (d).",
+      "explanation_images": [],
+      "learning_objective": "FL-2.3.1",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – mục 2.3 Test Types (kết hợp 2.3.1, 2.3.3, 2.3.4).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-15",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "15",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the following types of testing (a. Regression testing; b. Confirmation testing) and the following testing scenarios: 1. Testing to ensure that a new version of the operating system does not have any unintended side-effects on the system; 2. Testing due to the application of a security patch; 3. Testing due to the application of a new version of the database management system; 4. Testing to ensure that the fix to the payroll system truly works. Which of the following correctly matches them?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "1 – a, 2 – a, 3 – b, 4 – b",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "1 – b, 2 – b, 3 – a, 4 – a",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "1 – a, 2 – a, 3 – a, 4 – b",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "1 – b, 2 – b, 3 – b, 4 – a",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Tiêu chí phân biệt: kiểm để chắc thay đổi KHÔNG GÂY TÁC DỤNG PHỤ ngoài ý muốn = REGRESSION; kiểm để chắc một defect/vấn đề cụ thể ĐÃ ĐƯỢC SỬA ĐÚNG = CONFIRMATION. (1) nâng cấp hệ điều hành — kiểm side-effect → regression (a); (2) vá bảo mật — kiểm hệ thống không bị ảnh hưởng ngoài ý muốn bởi bản vá → regression (a); (3) nâng phiên bản DBMS — như (1) → regression (a); (4) xác nhận bản sửa của hệ thống lương “thực sự chạy đúng” → confirmation (b). Vậy 1-a, 2-a, 3-a, 4-b ⇒ (c). Ba tình huống đầu chính là các thay đổi MÔI TRƯỜNG điển hình kích hoạt maintenance testing với trọng tâm regression. (Định nghĩa hai loại test: xem Câu 28 – Đề 1.)",
+      "explanation_images": [],
+      "learning_objective": "FL-2.3.4",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – mục 2.3.4 Change-related Testing & 2.4 Maintenance Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-17",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "17",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is NOT correct?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Statement coverage is determined by the number of all executable statements in the code under test",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Decision coverage is determined by the number of all decision outcomes covered by test cases, divided by the number of all possible decision outcomes in the code under test",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Decision coverage is a form of control flow testing, as it follows the specific flows of control through the decision points",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "100% statement coverage guarantees 100% decision coverage",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "Phát biểu SAI là (d) vì quan hệ bao hàm đi theo chiều NGƯỢC LẠI: 100% DECISION coverage bảo đảm 100% statement coverage, còn 100% statement KHÔNG bảo đảm 100% decision — ví dụ lệnh “if” không có nhánh else: một test đi qua nhánh true đã chạy hết mọi câu lệnh (100% statement) nhưng kết cục false của quyết định chưa hề được kiểm ⇒ (d). Các phát biểu còn lại đúng: (a) mẫu số của statement coverage là tổng số câu lệnh THỰC THI ĐƯỢC; (b) decision coverage = kết cục quyết định đã phủ ÷ tổng kết cục quyết định; (c) decision testing là một dạng kiểm thử LUỒNG ĐIỀU KHIỂN. (Xem thêm Câu bổ sung 5 – Đề 3 về thuật ngữ branch coverage của v4.0.)",
+      "explanation_images": [],
+      "learning_objective": "FL-4.3.1",
+      "k_level": null,
+      "chapter": "Chapter 4",
+      "knowledge": "Chương 4 – Kỹ thuật kiểm thử, mục 4.3.1, 4.3.2 & 4.3.3.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-18",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "18",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is NOT a valid objective of incident (defect) reports?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "To provide developers and other parties with feedback about the problem, to enable identification, isolation and correction as necessary",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "To provide ideas for test process improvement",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "To provide a vehicle for assessing tester competence",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "To provide testers with a means of tracking the quality of the system under test",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Ba mục tiêu hợp lệ của defect report theo syllabus: cung cấp cho developer và các bên liên quan THÔNG TIN về vấn đề để nhận diện, cô lập và sửa chữa (a); cung cấp cho test manager phương tiện THEO DÕI CHẤT LƯỢNG hệ thống và tiến độ kiểm thử (d); cung cấp Ý TƯỞNG CẢI TIẾN quy trình phát triển và kiểm thử (b). Dùng defect report làm công cụ ĐÁNH GIÁ NĂNG LỰC TESTER (c) không phải mục tiêu hợp lệ — đi ngược nguyên tắc không dùng dữ liệu kiểm thử để đánh giá cá nhân, và sẽ bóp méo hành vi báo lỗi ⇒ (c).",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.6 Defect Management.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-19",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "19",
+      "is_appendix": false,
+      "language": "en",
+      "question": "This testing includes regression testing to parts of the system that have NOT been changed. The scope of this testing is related to the risk of the change, the size of the existing system, and the size of the change. What is this testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Maintenance testing",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Interoperability testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Re-testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Structural testing",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Đây là định nghĩa đặc trưng của MAINTENANCE TESTING — kiểm thử khi hệ thống ĐANG VẬN HÀNH bị thay đổi (sửa lỗi, cải tiến, thay đổi môi trường, chuyển đổi): nó gồm kiểm thử phần thay đổi VÀ REGRESSION TESTING trên các phần KHÔNG thay đổi; PHẠM VI được quyết định bởi ba yếu tố: mức RỦI RO của thay đổi, KÍCH THƯỚC hệ thống hiện có và KÍCH THƯỚC của thay đổi ⇒ (a). (b) interoperability là kiểm thử khả năng tương tác giữa các hệ thống; (c) re-testing (confirmation) chỉ kiểm lại defect đã sửa; (d) structural là nhóm kỹ thuật white-box.",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.4 Maintenance Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-20",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "20",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is NOT about system testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "It may include tests based on risks and/or on requirements specifications, business processes, use cases",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The test environment should correspond to the final target or production environment",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "It should investigate functional and non-functional requirements of the system, and data quality characteristics",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "It tests the interactions between different systems, or between hardware and software",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "Kiểm thử TƯƠNG TÁC GIỮA CÁC HỆ THỐNG khác nhau (hoặc giữa phần cứng và phần mềm) là trọng tâm của INTEGRATION testing — cụ thể là system integration testing — không phải system testing (vốn tập trung vào hành vi của MỘT hệ thống hoàn chỉnh end-toend) ⇒ (d). Ba phát biểu còn lại đúng với system testing: test basis gồm đặc tả yêu cầu, quy trình nghiệp vụ, use case và các rủi ro (a); môi trường kiểm thử nên tương ứng môi trường đích/production để giảm rủi ro bỏ sót failure đặc thù môi trường (b); phạm vi gồm yêu cầu chức năng, phi chức năng và cả đặc tính chất lượng dữ liệu (c).",
+      "explanation_images": [],
+      "learning_objective": "FL-2.2.3",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.2.3 System Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-21",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "21",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is INCORRECT about success factors for reviews?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Each review has clear, predefined objectives",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The right people for the review objectives are involved",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Testers should not be involved in reviewing documents",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Defects found are welcomed and expressed objectively",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "c"
+      ],
+      "explanation": null,
+      "explanation_vi": "Phát biểu SAI là (c): syllabus khuyến nghị NGƯỢC LẠI — TESTER là những reviewer có giá trị: họ đóng góp góc nhìn kiểm thử vào tài liệu (yêu cầu, thiết kế), phát hiện sớm vấn đề, đồng thời hiểu sản phẩm để chuẩn bị test sớm hơn ⇒ (c). Ba phương án còn lại là các yếu tố thành công chuẩn của review: mỗi review có MỤC TIÊU rõ ràng được định trước (a); chọn ĐÚNG NGƯỜI phù hợp mục tiêu review — có chuyên môn, đại diện các góc nhìn (b); defect tìm thấy được CHÀO ĐÓN và nêu một cách KHÁCH QUAN — văn hóa không đổ lỗi (d).",
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.5",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.2.5 Success Factors for Reviews.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-22",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "22",
+      "is_appendix": false,
+      "language": "en",
+      "question": "A project to introduce a chosen test tool in an organization would best be run like which of the following alternatives?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Pilot project, adaptation of processes, developing adapted rules and standards, training, stepwise introduction, coaching, follow-up of costs and benefits",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Pilot project, adaptation of processes, rules and standards, developing an FAQ, training, introduction, coaching, adaptation of the tool, follow-up of costs and benefits",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Pilot project, stepwise introduction, adaptation of processes, follow-up of costs and benefits",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Pilot project, adaptation of processes, training, stepwise introduction, coaching, follow-up of costs and benefits",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "Trình tự triển khai công cụ được khuyến nghị: bắt đầu bằng DỰ ÁN PILOT (học công cụ, đánh giá độ khớp, quyết định cách dùng chuẩn, đánh giá chi phí – lợi ích) → ĐIỀU CHỈNH QUY TRÌNH cho khớp với công cụ → ĐÀO TẠO người dùng → TRIỂN KHAI TĂNG DẦN (stepwise/incremental rollout) sang các nhóm còn lại → KÈM CẶP, HUẤN LUYỆN liên tục (coaching/mentoring) → THEO DÕI CHI PHÍ VÀ LỢI ÍCH thu được ⇒ (d) nêu đúng, đủ và gọn chuỗi này. (a) và (b) chèn thêm các bước không thuộc khuyến nghị chuẩn (xây bộ rules/standards riêng, viết FAQ, chỉnh sửa công cụ); (c) thiếu hẳn đào tạo và coaching — hai yếu tố thành công quan trọng.",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 6",
+      "knowledge": "Chương 6 – Công cụ hỗ trợ kiểm thử, mục 6.2 (đưa công cụ vào tổ chức).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-23",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "23",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is NOT correct regarding iterative-incremental development?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "It is the process of establishing requirements, designing, building and testing a system in a series of short development cycles",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "This model demonstrates the relationships between each phase of the development lifecycle and its associated phase of testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "A system that is produced using this model is tested at several test levels during each iteration",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Regression testing is increasingly important on all iterations after the first one",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Phát biểu (b) mô tả V-MODEL — mô hình TUẦN TỰ thể hiện quan hệ giữa từng giai đoạn phát triển với mức kiểm thử tương ứng — chứ không phải mô hình lặp-tăng trưởng ⇒ (b). Ba phát biểu còn lại đúng với iterative-incremental: hệ thống được xây qua CHUỖI CHU KỲ NGẮN gồm xác định yêu cầu – thiết kế – xây dựng – kiểm thử (a); trong MỖI iteration, phần tăng trưởng được kiểm thử ở NHIỀU test level (component, integration, system…) (c); và REGRESSION testing ngày càng quan trọng từ iteration thứ hai trở đi vì mỗi phần mới có thể ảnh hưởng các phần đã bàn giao (d).",
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.1",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.1.1 Software Development Lifecycle Models.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-24",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "24",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following alternatives contains typical PROJECT risks to be considered by the test manager?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Delays, and especially complex areas in the delivered product",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Low quality of requirements, design, code and tests, as well as failure-prone areas in the delivered product",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Potential failure areas in the software or system",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Supplier problems, organizational factors, and the low quality of the design, code, test data and tests",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "PROJECT risk gồm ba nhóm: vấn đề TỔ CHỨC (thiếu kỹ năng/nhân sự, vấn đề con người, thái độ với kiểm thử…), vấn đề KỸ THUẬT của quá trình thực hiện (yêu cầu không được định nghĩa đúng, CHẤT LƯỢNG THẤP của thiết kế – mã – dữ liệu cấu hình – test data – các test, môi trường không sẵn sàng…), và vấn đề NHÀ CUNG CẤP (bên thứ ba giao trễ, phá sản…). Phương án (d) gộp đúng ba nhóm này ⇒ (d). Các phương án còn lại đều LẪN product risk: “vùng phức tạp/dễ hỏng trong SẢN PHẨM bàn giao” (a, b) và “vùng có khả năng failure trong phần mềm” (c) là rủi ro về chất lượng sản phẩm.",
+      "explanation_images": [],
+      "learning_objective": "FL-5.5.2",
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.5.2 Product and Project Risks.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-26",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "26",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following are conclusions you could draw from the testing principles? (See the figure for statements A–E.)",
+      "tables": [],
+      "images": [
+        "assets/de_06_q26_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "A, D and E are reasonable conclusions; the others are not",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "B, C and D are reasonable conclusions; the others are not",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "B, C and E are reasonable conclusions; the others are not",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "B, D and E are reasonable conclusions; the others are not",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "(B) HỢP LÝ: mức độ phủ cần thiết ở tổ chức này có thể không phù hợp tổ chức khác — hệ quả trực tiếp của nguyên tắc “Testing is context dependent”. (C) HỢP LÝ: vì không thể kiểm thử vét cạn (nguyên tắc 2), cần ĐÁNH GIÁ RỦI RO để biết “test bao nhiêu là đủ” cho từng hệ thống. (D) HỢP LÝ: hệ thống safety-critical đòi độ phủ cao hơn hệ thống thường — cũng từ tính phụ thuộc ngữ cảnh + rủi ro. (A) KHÔNG hợp lý: “website không thể kiểm thử được vì tổ hợp quá nhiều” — suy diễn sai từ nguyên tắc 2; vét cạn bất khả thi không có nghĩa không test được, mà phải dùng phân tích rủi ro và độ ưu tiên để tập trung nỗ lực. (E) KHÔNG hợp lý: “hệ thống safety-critical được kiểm thử VÉT CẠN” — mâu thuẫn thẳng với nguyên tắc 2. Vậy B, C, D ⇒ (b).",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "Chương 1 – Nền tảng kiểm thử, mục 1.3 Seven Testing Principles (nguyên tắc 2 & 6).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-27",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "27",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following CORRECTLY matches the roles and responsibilities in a formal review?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Review leader — creates the work product under review",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Scribe — collates potential defects found during the individual review activity",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Author — identifies potential defects in the work product under review",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Facilitator — fixes defects in the work product under review",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "SCRIBE (người ghi chép) có nhiệm vụ TẬP HỢP các defect tiềm ẩn, câu hỏi, điểm mở được tìm thấy trong hoạt động review cá nhân và ghi nhận thông tin mới trong cuộc họp review ⇒ (b). Các cặp còn lại ghép sai: REVIEW LEADER chịu trách nhiệm chung, quyết định ai tham gia, thời gian – địa điểm (không phải người TẠO ra tài liệu — đó là AUTHOR); AUTHOR tạo và SỬA work product (việc “tìm defect” là của REVIEWER); FACILITATOR/moderator điều hành cuộc họp hiệu quả, hòa giải quan điểm (không sửa defect — đó là việc của author).",
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.2",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.2.2 Roles and Responsibilities in a Formal Review.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-29",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "29",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following statements is the BEST example of non-functional testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Testing based on the internal structure of a component or system",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Tests related to \"what\" the system should do",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Tests which calculate overtime pay for those employees entitled to such",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Tests which capture the time it takes to save a file",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "Kiểm thử PHI CHỨC NĂNG đánh giá “hệ thống vận hành TỐT ĐẾN ĐÂU”: đo THỜI GIAN LƯU MỘT FILE là kiểm thử HIỆU NĂNG (thời gian đáp ứng) — ví dụ non-functional điển hình ⇒ (d). (a) “dựa trên cấu trúc bên trong” là kiểm thử WHITE-BOX/cấu trúc — một chiều phân loại khác. (b) “what the system should do” là định nghĩa của kiểm thử CHỨC NĂNG. (c) tính lương làm thêm giờ là một QUY TẮC NGHIỆP VỤ — kiểm thử nó là functional testing.",
+      "explanation_images": [],
+      "learning_objective": "FL-2.3.2",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.3.2 Non-functional Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-30",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "30",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following is NOT a goal of writing an effective problem/bug report?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Explaining how to reproduce the problem",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Analyzing the error so you can describe it in a minimum number of steps",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Writing a report that is complete, easy to understand, and non-antagonistic",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Illustrating how to fix the problem",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "d"
+      ],
+      "explanation": null,
+      "explanation_vi": "Bug report hiệu quả nhằm giúp người khác HIỂU và TÁI HIỆN vấn đề: mô tả CÁCH TÁI HIỆN failure (a); phân tích, RÚT GỌN về số bước tối thiểu để tái hiện — càng ngắn gọn càng dễ chẩn đoán (b); viết ĐẦY ĐỦ, DỄ HIỂU và KHÔNG CÔNG KÍCH — phê bình sản phẩm chứ không phê bình con người (c). Còn CHỈ CÁCH SỬA lỗi (d) KHÔNG phải mục tiêu của bug report: chẩn đoán nguyên nhân và quyết định cách sửa là việc của developer (debugging); tester chỉ cung cấp thông tin khách quan về failure ⇒ (d).",
+      "explanation_images": [],
+      "learning_objective": "FL-1.5.1",
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.6 Defect Management (& Chương 1, mục 1.5.1).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-32",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "32",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which is a WRONG explanation about static analysis tools?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Static analysis tools measure the complexity of source code",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Static analysis tools measure code coverage and the effectiveness of static testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Static analysis tools find defects matching certain patterns in source code",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Static analysis tools measure the level of compliance with coding rules",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Phát biểu SAI là (b): CODE COVERAGE (độ phủ mã) chỉ đo được khi THỰC THI test — đó là việc của COVERAGE MEASUREMENT tool trong kiểm thử ĐỘNG; công cụ phân tích tĩnh không chạy chương trình nên không đo được độ phủ, và cũng không có số đo “hiệu quả của kiểm thử tĩnh” ⇒ (b). Ba phát biểu còn lại đúng về static analysis tool: đo ĐỘ PHỨC TẠP của mã (ví dụ cyclomatic complexity) (a); tìm defect theo các MẪU (pattern) đã biết trong mã — biến chưa gán, mã chết, lỗ hổng bảo mật (c); kiểm tra mức TUÂN THỦ CHUẨN LẬP TRÌNH (coding rules/standards) (d).",
+      "explanation_images": [],
+      "learning_objective": "FL-6.1.1",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.3 (static analysis) & Chương 6, mục 6.1.1.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-33",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "33",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following alternatives contains typical PRODUCT risks to be considered by the test manager?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Error-prone areas, the potential harm to the user, poor product characteristics",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Low quality of requirements, design, code and tests, as well as error-prone areas",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Political problems, and delays in especially complex areas of the product",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Problems in defining the right requirements, and potential failure areas in the software or system",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "PRODUCT risk là rủi ro về CHẤT LƯỢNG SẢN PHẨM: các VÙNG DỄ LỖI (error/failure-prone areas), KHẢ NĂNG GÂY HẠI cho người dùng (safety), các ĐẶC TÍNH SẢN PHẨM KÉM (chức năng, độ tin cậy, usability, hiệu năng…) — phương án (a) chỉ gồm các mục này ⇒ (a). Các phương án còn lại đều lẫn PROJECT risk: chất lượng thấp của yêu cầu/thiết kế/mã/test (b — vấn đề kỹ thuật của quá trình thực hiện), vấn đề chính trị và chậm trễ (c — vấn đề tổ chức/tiến độ), khó khăn khi xác định đúng yêu cầu (d — vấn đề của dự án). Đối chiếu Câu 24 phía trên (chiều ngược lại — chọn danh sách project risk).",
+      "explanation_images": [],
+      "learning_objective": "FL-5.5.2",
+      "k_level": null,
+      "chapter": "Chapter 5",
+      "knowledge": "Chương 5 – Quản lý kiểm thử, mục 5.5.2 Product and Project Risks.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-34",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "34",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Acceptance testing may occur at more than just a single test level, WITH THE EXCEPTION of which of the following?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Acceptance testing after a change has been released to the user community",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Acceptance testing of the usability of a component may be done during component testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Acceptance testing of a new functional enhancement may come before system testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A COTS software product may be acceptance tested when it is installed or integrated",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Syllabus nêu đúng BA ví dụ acceptance testing xuất hiện ở các thời điểm/mức khác nhau: sản phẩm COTS có thể được acceptance test khi CÀI ĐẶT hoặc TÍCH HỢP (d); USABILITY của một COMPONENT có thể được acceptance test ngay trong component testing (b); acceptance test cho một CẢI TIẾN CHỨC NĂNG mới có thể diễn ra TRƯỚC system testing (c). Phương án (a) — “acceptance testing sau khi thay đổi ĐÃ PHÁT HÀNH đến cộng đồng người dùng” — không thuộc danh sách này: khi phần mềm đã release, việc kiểm thử thuộc phạm trù maintenance testing chứ không phải một hình thức acceptance testing ở mức khác ⇒ (a).",
+      "explanation_images": [],
+      "learning_objective": "FL-2.2.4",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.2.4 Acceptance Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-35",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "35",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following statements about functional testing is TRUE?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Functional testing is primarily concerned with \"what\" a system does, rather than \"how\" it does it",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Control flow models and menu structure models are used primarily in functional testing",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Functional testing includes, but is not limited to, load testing, stress testing and reliability testing",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Functional testing is often referred to as \"structural\" testing by testers and developers",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Kiểm thử CHỨC NĂNG đánh giá các chức năng mà hệ thống PHẢI THỰC HIỆN — trả lời câu hỏi “WHAT” (hệ thống làm gì), trong khi “HOW” (làm thế nào bên trong) là địa hạt của kiểm thử cấu trúc ⇒ (a). (b) sai: mô hình LUỒNG ĐIỀU KHIỂN thuộc kiểm thử cấu trúc (whitebox); mô hình cấu trúc menu dùng cho phủ giao diện — không phải công cụ chủ đạo của functional testing. (c) sai: load, stress, reliability là kiểm thử PHI CHỨC NĂNG. (d) sai: “structural testing” là tên khác của WHITE-BOX testing, không phải của functional testing.",
+      "explanation_images": [],
+      "learning_objective": "FL-2.3.1",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.3.1 Functional Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-36",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "36",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Which of the following software development models BEST exemplifies a model that does NOT support the principle of early testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "The Waterfall model",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "The V-model",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "The Incremental development model",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "The Iterative development model",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Trong mô hình THÁC NƯỚC (Waterfall) nguyên bản, kiểm thử là MỘT GIAI ĐOẠN CUỐI, chỉ diễn ra sau khi toàn bộ phân tích – thiết kế – lập trình hoàn tất; defect trong yêu cầu/thiết kế bị phát hiện rất muộn với chi phí sửa cao — đi ngược nguyên tắc EARLY TESTING ⇒ (a). V-model (b) khắc phục đúng nhược điểm này: mỗi giai đoạn phát triển có mức kiểm thử tương ứng, hoạt động test bắt đầu song song từ sớm. Các mô hình tăng trưởng (c) và lặp (d) kiểm thử trong TỪNG chu kỳ ngắn — kiểm thử diễn ra sớm và liên tục.",
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.1",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "Chương 2 – Kiểm thử trong vòng đời phần mềm, mục 2.1.1 (& Chương 1, mục 1.3 – nguyên tắc 3).",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-37",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "37",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the review process main activities (a. Planning; b. Initiate review; c. Issue communication and analysis; d. Fixing and reporting) and the specific review activities (1. Creating defect reports; 2. Estimating effort; 3. Recording the updated status of defects; 4. Selecting the people to participate; 5. Distributing the work product and other material; 6. Evaluating the review findings): which of the following BEST matches the main activities with the specific activities? (See the figure.)",
+      "tables": [],
+      "images": [
+        "assets/de_06_q37_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "2-a, 5-a, 1-b, 4-b, 3-c, 6-d",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "2-a, 4-a, 5-b, 6-c, 1-d, 3-d",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "1-a, 4-b, 5-b, 2-d, 3-d, 6-c",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "2-a, 4-b, 5-c, 6-d, 1-d, 3-d",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Ánh xạ chuẩn theo quy trình review: PLANNING (a) gồm ƯỚC LƯỢNG effort và khung thời gian (2) và LỰA CHỌN NGƯỜI THAM GIA (4); INITIATE REVIEW (b) gồm PHÂN PHỐI work product và tài liệu liên quan (5); ISSUE COMMUNICATION AND ANALYSIS (c) gồm ĐÁNH GIÁ các phát hiện của review — phân tích, đối chiếu exit criteria (6); FIXING AND REPORTING (d) gồm TẠO DEFECT REPORT (1) và GHI NHẬN TRẠNG THÁI CẬP NHẬT của defect (3). Vậy 2-a, 4-a, 5-b, 6-c, 1-d, 3-d ⇒ (b). (Đối chiếu Câu 17 – Đề 4 và Câu 19 – Đề 5 về năm hoạt động của quy trình review.)",
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.1",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.2.1 Work Product Review Process.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-40",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "40",
+      "is_appendix": false,
+      "language": "en",
+      "question": "Given the review types (a. Pair review; b. Walkthrough; c. Technical review; d. Inspection) and the review characteristics (1. Formal; 2. Informal; 3. Purposes include evaluating the quality of the work product under review and generating new ideas, e.g. brainstorming solutions; 4. Purposes include improving the software product and training the review participants): which of the following BEST matches the review type with the review characteristic? (See the figure.)",
+      "tables": [],
+      "images": [
+        "assets/de_06_q40_img1.png"
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "a-2; b-4; c-3; d-1",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "a-2; b-3; c-4; d-1",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "a-4; b-3; c-2; d-1",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "a-1; b-4; c-3; d-2",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "PAIR REVIEW (review giữa hai đồng nghiệp) là một hình thức INFORMAL review — không theo quy trình chính thức → a-2. INSPECTION là loại review CHÍNH THỨC NHẤT (quy trình chuẩn, rules/checklist, entry–exit criteria, số đo) → d-1. TECHNICAL REVIEW có mục tiêu gồm ĐÁNH GIÁ CHẤT LƯỢNG work product, tạo đồng thuận kỹ thuật và SINH Ý TƯỞNG MỚI (brainstorming giải pháp) → c-3. WALKTHROUGH có mục tiêu gồm tìm defect, CẢI THIỆN SẢN PHẨM phần mềm, cân nhắc phương án hiện thực khác, trao đổi ý tưởng và ĐÀO TẠO NGƯỜI THAM GIA (đặc biệt khi dùng để truyền đạt nội dung tài liệu) → b-4. Vậy a-2, b-4, c-3, d-1 ⇒ (a).",
+      "explanation_images": [],
+      "learning_objective": "FL-3.2.3",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "Chương 3 – Kiểm thử tĩnh, mục 3.2.3 Review Types. PHẦN BỔ SUNG – CÂU HỎI THEO NỘI DUNG MỚI CỦA CTFL v4.0",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-bs1",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "BS1",
+      "is_appendix": true,
+      "language": "en",
+      "question": "According to CTFL v4.0, testing and debugging are separate activities. Which of the following BEST describes the debugging process when a dynamic test triggers a failure?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "Reproduction of the failure, diagnosis (finding the root cause), and fixing the cause; afterwards, confirmation testing checks whether the fix resolved the issue",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Writing new test cases, executing them, and reporting the results to the stakeholders",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Reviewing the requirements, updating the test plan, and re-estimating the remaining test effort",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Archiving the testware and releasing the test environment",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "v4.0 tách bạch: TESTING làm lộ failure (hoặc trực tiếp tìm defect qua kiểm thử tĩnh), còn DEBUGGING là hoạt động PHÁT TRIỂN gồm ba bước khi failure xuất hiện từ kiểm thử động: (1) TÁI HIỆN failure; (2) CHẨN ĐOÁN — truy ra nguyên nhân gốc (defect); (3) SỬA nguyên nhân đó. Sau khi sửa, CONFIRMATION testing (thường do chính người trước đó chạy test) kiểm tra bản sửa có giải quyết được vấn đề không; regression testing kiểm tác dụng phụ ⇒ (a). (b) là hoạt động kiểm thử, không phải debugging. (c) là quản lý kiểm thử. (d) là hoạt động test completion.",
+      "explanation_images": [],
+      "learning_objective": "FL-1.1.2",
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "CTFL v4.0 — Chương 1, mục 1.1.2 Testing and Debugging.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-bs2",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "BS2",
+      "is_appendix": true,
+      "language": "en",
+      "question": "Which of the following BEST describes the difference between quality assurance (QA) and testing according to CTFL v4.0?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "QA and testing are two names for the same activity",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "QA is process-oriented and focuses on ensuring that good processes are followed to prevent defects, while testing is a form of quality control — product-oriented, focusing on detecting defects and providing information about quality",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "QA is performed only by managers, while testing is performed only by developers",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Testing prevents defects from being introduced, while QA detects the defects that testing missed",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "v4.0 phân biệt rõ: QUALITY ASSURANCE hướng vào QUY TRÌNH — tạo niềm tin rằng các quy trình đúng đắn được tuân thủ, từ đó PHÒNG NGỪA defect ngay từ đầu (quy trình tốt sinh sản phẩm tốt); TESTING là một hình thức của QUALITY CONTROL — hướng vào SẢN PHẨM, gồm các hoạt động (kể cả tĩnh và động) nhằm PHÁT HIỆN defect và cung cấp thông tin về mức chất lượng đạt được. Kết quả kiểm thử được cả QA lẫn QC sử dụng: QC dùng để sửa defect, QA dùng làm phản hồi cải tiến quy trình ⇒ (b). (a) đánh đồng hai khái niệm; (c) phân vai sai; (d) đảo ngược vai trò phòng ngừa – phát hiện.",
+      "explanation_images": [],
+      "learning_objective": "FL-1.2.2",
+      "k_level": null,
+      "chapter": "Chapter 1",
+      "knowledge": "CTFL v4.0 — Chương 1, mục 1.2.2 Testing and Quality Assurance.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-bs3",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "BS3",
+      "is_appendix": true,
+      "language": "en",
+      "question": "CTFL v4.0 lists good testing practices that apply to any software development lifecycle. Which of the following is one of them?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "For every software development activity there is a corresponding test activity, and test analysis and design for a given test level begin during the corresponding development phase",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Testing activities should only start once the code is complete, to avoid wasted effort on changing requirements",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Testers should not review work products until they are officially approved and baselined",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Each test level should use exactly the same test objectives and the same tests to guarantee consistency",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "a"
+      ],
+      "explanation": null,
+      "explanation_vi": "Ba thực hành kiểm thử tốt áp dụng cho MỌI SDLC theo v4.0: (1) MỖI hoạt động phát triển có một hoạt động kiểm thử TƯƠNG ỨNG — nhờ đó mọi sản phẩm đều được kiểm với chất lượng; (2) MỖI test level có MỤC TIÊU RIÊNG, cụ thể cho level đó — giúp kiểm thử toàn diện mà tránh trùng lặp; (3) PHÂN TÍCH và THIẾT KẾ test cho một level BẮT ĐẦU ngay trong giai đoạn phát triển tương ứng (nguyên tắc kiểm thử sớm/shift-left), và tester tham gia review work product ngay khi có BẢN NHÁP ⇒ (a) gói đúng thực hành (1) và (3). (b), (c) trì hoãn kiểm thử — ngược nguyên tắc early testing; (d) mâu thuẫn với thực hành (2).",
+      "explanation_images": [],
+      "learning_objective": "FL-2.1.2",
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "CTFL v4.0 — Chương 2, mục 2.1.2 SDLC and Good Testing Practices.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-bs4",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "BS4",
+      "is_appendix": true,
+      "language": "en",
+      "question": "A company decides to RETIRE its legacy customer management system and move all customer data to a new platform. According to CTFL v4.0, which testing is typically required in this maintenance scenario?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "No testing is needed, because the old system will be switched off anyway",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Testing of data migration and, where required by the retiring application, testing of data archiving and restore/retrieve procedures",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "Only performance testing of the old system, to document its final state",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "Re-running the complete unit test suite of the old system one last time",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "v4.0 nêu ba nhóm TÁC NHÂN kích hoạt maintenance testing: SỬA ĐỔI (cải tiến theo kế hoạch, sửa lỗi, hotfix), NÂNG CẤP/CHUYỂN ĐỔI MÔI TRƯỜNG (migration — nền tảng mới, kèm kiểm thử vận hành trên môi trường mới VÀ kiểm thử chuyển đổi dữ liệu khi dữ liệu từ ứng dụng khác được đưa vào), và LOẠI BỎ hệ thống (retirement). Khi hệ thống bị loại bỏ, cần kiểm thử DI TRÚ DỮ LIỆU (data migration) sang hệ thống mới; nếu nghiệp vụ đòi lưu giữ dữ liệu dài hạn thì kiểm thử cả việc LƯU TRỮ (archiving) và các thủ tục KHÔI PHỤC/TRUY XUẤT dữ liệu sau lưu trữ ⇒ (b). (a), (c), (d) đều bỏ sót nghĩa vụ bảo toàn dữ liệu — rủi ro lớn nhất của kịch bản retirement.",
+      "explanation_images": [],
+      "learning_objective": null,
+      "k_level": null,
+      "chapter": "Chapter 2",
+      "knowledge": "CTFL v4.0 — Chương 2, mục 2.3 Maintenance Testing.",
+      "points": 1,
+      "also_in_exams": []
+    },
+    {
+      "id": "de06-bs5",
+      "source_exam": "de_06",
+      "source_label": "Đề thi thử ISTQB CTFL – Đề 6",
+      "source_files": [
+        "Giải chi tiết đề thi thử ISTQB CTFL – Đề 6.pdf"
+      ],
+      "question_number": "BS5",
+      "is_appendix": true,
+      "language": "en",
+      "question": "According to CTFL v4.0, which of the following defects is typically EASIER to find with static testing than with dynamic testing?",
+      "tables": [],
+      "images": [],
+      "options": [
+        {
+          "key": "a",
+          "text": "A memory leak that only appears after the system has been running for 48 hours",
+          "image": null
+        },
+        {
+          "key": "b",
+          "text": "Defects in requirements documents (e.g., ambiguities, contradictions, omissions), unreachable code, and deviations from coding standards",
+          "image": null
+        },
+        {
+          "key": "c",
+          "text": "A calculation error that only occurs with a specific combination of user inputs at runtime",
+          "image": null
+        },
+        {
+          "key": "d",
+          "text": "A timeout failure that occurs when the network latency exceeds two seconds",
+          "image": null
+        }
+      ],
+      "select_count": 1,
+      "correct_answers": [
+        "b"
+      ],
+      "explanation": null,
+      "explanation_vi": "Kiểm thử tĩnh xem xét TRỰC TIẾP work product mà không cần thực thi, nên nó tìm được — dễ và rẻ hơn, thậm chí là CÁCH DUY NHẤT — các loại defect mà kiểm thử động khó/không chạm tới: defect trong TÀI LIỆU YÊU CẦU (mơ hồ, mâu thuẫn, thiếu sót, thiếu chính xác), defect thiết kế, MÃ KHÔNG THỂ ĐẠT TỚI (unreachable/dead code), VI PHẠM CHUẨN LẬP TRÌNH, lỗ hổng bảo mật dạng mẫu, sai lệch giao diện giữa các module ⇒ (b). Ngược lại (a), (c), (d) là các failure chỉ BỘC LỘ KHI CHẠY (điều kiện thời gian dài, tổ hợp đầu vào cụ thể, độ trễ mạng) — địa hạt của kiểm thử động.",
+      "explanation_images": [],
+      "learning_objective": "FL-3.1.3",
+      "k_level": null,
+      "chapter": "Chapter 3",
+      "knowledge": "CTFL v4.0 — Chương 3, mục 3.1.3 Static Testing and Dynamic Testing.",
+      "points": 1,
+      "also_in_exams": []
+    }
+  ]
+}

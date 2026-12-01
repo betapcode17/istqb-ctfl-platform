@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "total_raw_questions": 610,
+    "total_unique_questions": 604,
+    "duplicates_removed": 6,
+    "answer_conflicts_count": 0
+  },
+  "answer_conflicts": [],
+  "duplicates": [
+    {
+      "kept_id": "istqb-a-a6",
+      "kept_source": "istqb_sample_exam_a",
+      "removed_id": "de02-22",
+      "removed_source": "de_02",
+      "match_type": "fuzzy_high_match",
+      "similarity": 0.9484,
+      "same_option_order": false,
+      "question_preview": "Which of the following BEST explains a benefit of independence of testing?"
+    },
+    {
+      "kept_id": "de09-bs6",
+      "kept_source": "de_09",
+      "removed_id": "de10-36",
+      "removed_source": "de_10",
+      "match_type": "exact_normalized",
+      "similarity": 1.0,
+      "same_option_order": true,
+      "question_preview": "During PLANNING POKER for a testing task, most team members show 5 story points, but one experienced tester shows 13. According to the estim"
+    },
+    {
+      "kept_id": "de09-bs7",
+      "kept_source": "de_09",
+      "removed_id": "de10-37",
+      "removed_source": "de_10",
+      "match_type": "exact_normalized",
+      "similarity": 1.0,
+      "same_option_order": true,
+      "question_preview": "A tester applies equivalence partitioning to the \"membership level\" input, identifying FOUR partitions: Bronze, Silver, Gold, and invalid va"
+    },
+    {
+      "kept_id": "de09-bs8",
+      "kept_source": "de_09",
+      "removed_id": "de10-38",
+      "removed_source": "de_10",
+      "match_type": "exact_normalized",
+      "similarity": 1.0,
+      "same_option_order": true,
+      "question_preview": "Classify the following four activities as quality assurance (QA) or quality control (QC), according to CTFL v4.0: (1) defining and auditing "
+    },
+    {
+      "kept_id": "de09-bs10",
+      "kept_source": "de_09",
+      "removed_id": "de10-40",
+      "removed_source": "de_10",
+      "match_type": "exact_normalized",
+      "similarity": 1.0,
+      "same_option_order": true,
+      "question_preview": "In a small product company, developers test only their own code; there are no other checks before release, and escaped defects are increasin"
+    },
+    {
+      "kept_id": "de09-bs9",
+      "kept_source": "de_09",
+      "removed_id": "de10-39",
+      "removed_source": "de_10",
+      "match_type": "exact_normalized",
+      "similarity": 1.0,
+      "same_option_order": true,
+      "question_preview": "A test team uses Docker containers and virtual machines to spin up identical, disposable test environments on demand for every test run in t"
+    }
+  ]
+}
