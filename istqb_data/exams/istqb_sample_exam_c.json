@@ -1573,9 +1573,11 @@
       "question_number": "31",
       "is_appendix": false,
       "language": "en",
-      "question": "At the beginning of each iteration, the team estimates the amount of work (in person-days) they will need to complete during the iteration. Let E(n) be the estimated amount of work for iteration n, and let A(n) be the actual amount of work done in iteration n. From the third iteration, the team uses the following estimation model based on extrapolation: 𝐸(𝑛) = 3 ∗𝐴(𝑛−1) + 𝐴(𝑛−2) 4 The graph shows the estimated and actual amount of work for the first four iterations. What is the estimated amount of work for iteration #5?",
+      "question": "At the beginning of each iteration, the team estimates the amount of work (in person-days) they will need to complete during the iteration. Let E(n) be the estimated amount of work for iteration n, and let A(n) be the actual amount of work done in iteration n. From the third iteration, the team uses the following estimation model based on extrapolation: E(n) = (3 * A(n-1) + A(n-2)) / 4. The graph shows the estimated and actual amount of work for the first four iterations. What is the estimated amount of work for iteration #5?",
       "tables": [],
-      "images": [],
+      "images": [
+        "assets/istqb_c_q31_img1.png"
+      ],
       "options": [
         {
           "key": "a",
@@ -1594,7 +1596,7 @@
         },
         {
           "key": "d",
-          "text": "9.4 person-days 0 1 2 3 4 5 6 7 8 9 10 11 12 13 Iteration #1 Iteration #2 Iteration #3 Iteration #4 Estimated and actual effort (in person-days) Estimated Actual",
+          "text": "9.4 person-days",
           "image": null
         }
       ],
