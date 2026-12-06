@@ -305,10 +305,10 @@ function TheoryContent() {
           Đang tải toàn văn lý thuyết song ngữ...
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid gap-5 lg:grid-cols-12">
           {/* Chapter Sidebar */}
-          <aside className="lg:col-span-3">
-            <div className="sticky top-20 space-y-2 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+          <aside className="lg:col-span-4 xl:col-span-3">
+            <div className="space-y-1.5 rounded-2xl border border-slate-200 bg-white p-2.5 lg:sticky lg:top-20 lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto dark:border-slate-800 dark:bg-slate-900">
               {chapters.map((ch) => {
                 const isAct = !query && activeChapter === ch.chapter;
                 const chDone = ch.sections.filter((s) => isSectionDone(s)).length;
@@ -329,7 +329,7 @@ function TheoryContent() {
                       setSearch("");
                       setActiveChapter(ch.chapter);
                     }}
-                    className={`w-full rounded-xl p-3 text-left transition ${
+                    className={`w-full rounded-xl px-2.5 py-2 text-left transition ${
                       isAct
                         ? "bg-indigo-600 text-white shadow-xs"
                         : isAllDone
@@ -337,12 +337,12 @@ function TheoryContent() {
                         : "hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className={`text-sm font-bold ${isAct ? "text-white" : "text-slate-900 dark:text-white"}`}>
+                    <div className="flex items-start justify-between gap-1.5">
+                      <span className={`text-[13px] leading-snug font-bold ${isAct ? "text-white" : "text-slate-900 dark:text-white"}`}>
                         {ch.title_vi}
                       </span>
                       <span
-                        className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        className={`mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                           isAct
                             ? "bg-white/20 text-white"
                             : isAllDone
@@ -356,12 +356,12 @@ function TheoryContent() {
                         {chDone}/{ch.sections.length}
                       </span>
                     </div>
-                    <div className={`text-[11px] ${isAct ? "text-indigo-100" : "text-slate-500"}`}>
+                    <div className={`mt-0.5 truncate text-[11px] ${isAct ? "text-indigo-100" : "text-slate-500"}`} title={ch.title_en}>
                       {ch.title_en}
                     </div>
                     {chQTotal > 0 && chQAnswered > 0 && (
                       <div
-                        className={`mt-1 text-[10px] font-semibold ${
+                        className={`mt-0.5 text-[10px] font-semibold ${
                           isAct ? "text-emerald-200" : "text-emerald-600 dark:text-emerald-400"
                         }`}
                       >
@@ -373,11 +373,11 @@ function TheoryContent() {
               })}
 
               {/* Quick Formula Cheat Card */}
-              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-200">
-                <div className="flex items-center gap-1.5 font-bold">
-                  <Calculator className="h-4 w-4" /> Công thức & Quy tắc nhớ nhanh
+              <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-[11px] text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-200">
+                <div className="flex items-center gap-1.5 text-xs font-bold">
+                  <Calculator className="h-3.5 w-3.5" /> Công thức & Quy tắc nhớ nhanh
                 </div>
-                <ul className="mt-2 space-y-1.5 leading-relaxed">
+                <ul className="mt-1.5 space-y-1 leading-snug">
                   <li>• <strong>Three-Point:</strong> E = (a + 4m + b)/6 · SD = (b - a)/6</li>
                   <li>• <strong>2-value BVA [min,max]:</strong> min-1, min, max, max+1</li>
                   <li>• <strong>3-value BVA:</strong> thêm min+1 và max-1</li>
@@ -390,7 +390,7 @@ function TheoryContent() {
           </aside>
 
           {/* Main Theory Content */}
-          <div className="space-y-6 lg:col-span-9">
+          <div className="space-y-6 lg:col-span-8 xl:col-span-9">
             {filteredChapters.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
                 Không tìm thấy mục lý thuyết hoặc thuật ngữ nào khớp với &ldquo;{search}&rdquo;.
