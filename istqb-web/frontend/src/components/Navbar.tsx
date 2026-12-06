@@ -123,7 +123,7 @@ export function Navbar() {
 
   const allNavItems =
     user?.role === "admin"
-      ? [...NAV_ITEMS, { href: "/admin", label: "Quản trị", icon: ShieldCheck }]
+      ? [...NAV_ITEMS, { href: "/admin", label: "Dashboard", icon: ShieldCheck }]
       : NAV_ITEMS;
 
   return (
@@ -142,20 +142,20 @@ export function Navbar() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-0.5 md:flex lg:gap-1">
             {allNavItems.map(({ href, label, icon: Icon }) => {
               const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
               return (
                 <Link
                   key={href}
                   href={href}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition lg:px-3 ${
                     active
                       ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4 shrink-0" />
                   {label}
                 </Link>
               );
@@ -177,9 +177,13 @@ export function Navbar() {
                 <User className="h-3.5 w-3.5 text-indigo-600" />
                 <span className="max-w-[110px] truncate text-slate-800 dark:text-slate-200">{user.name}</span>
                 {user.role === "admin" && (
-                  <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                  <Link
+                    href="/admin"
+                    title="Mở Admin Dashboard"
+                    className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 transition hover:bg-indigo-600 hover:text-white dark:bg-indigo-500/20 dark:text-indigo-300 dark:hover:bg-indigo-600 dark:hover:text-white"
+                  >
                     ADMIN
-                  </span>
+                  </Link>
                 )}
                 <button
                   type="button"
