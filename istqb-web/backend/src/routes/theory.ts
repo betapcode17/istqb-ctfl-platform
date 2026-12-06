@@ -1,5 +1,6 @@
 import { Router, Request, Response } from "express";
 import { Theory } from "../models/Theory";
+import { Question } from "../models/Question";
 import { User } from "../models/User";
 import { AuthRequest, requireAuth, resolveIdentity } from "../middleware/identity";
 
@@ -16,24 +17,104 @@ router.get("/", async (_req: Request, res: Response) => {
 });
 
 router.get("/progress", resolveIdentity, async (req: AuthRequest, res: Response) => {
-  if (!req.userId) {
-    res.json({ completedTheory: [] });
-    return;
+  try {
+    const [allQuestions, chapters, user] = await Promise.all([
+      Question.find({}, { id: 1, chapter: 1, learning_objective: 1 }).lean(),
+      Theory.find().sort({ order: 1 }).select("chapter sections").lean(),
+      req.userId ? User.findById(req.userId).select("completedTheory practiceState").lean() : Promise.resolve(null),
+    ]);
+
+    const revealedMap =
+      ((user?.practiceState as { revealedMap?: Record<string, { isCorrect?: boolean }> } | null)
+        ?.revealedMap) || {};
+
+    const loStats: Record<string, { total: number; answered: number; correct: number }> = {};
+    for (const q of allQuestions) {
+      const lo = q.learning_objective;
+      if (!lo) continue;
+      if (!loStats[lo]) loStats[lo] = { total: 0, answered: 0, correct: 0 };
+      loStats[lo].total += 1;
+      const rev = revealedMap[q.id];
+      if (rev) {
+        loStats[lo].answered += 1;
+        if (rev.isCorrect) loStats[lo].correct += 1;
+      }
+    }
+
+    const savedSet = new Set<string>(user?.completedTheory || []);
+    const autoSet = new Set<string>();
+
+    for (const [lo, st] of Object.entries(loStats)) {
+      if (st.total > 0 && st.answered >= st.total) {
+        autoSet.add(lo);
+      }
+    }
+
+    const sectionStats: Record<string, { total: number; answered: number; correct: number }> = {};
+    for (const ch of chapters) {
+      for (const sec of ch.sections || []) {
+        let total = 0;
+        let answered = 0;
+        let correct = 0;
+        const losWithQuestions: string[] = [];
+        for (const lo of sec.learning_objectives || []) {
+          const st = loStats[lo];
+          if (st && st.total > 0) {
+            total += st.total;
+            answered += st.answered;
+            correct += st.correct;
+            losWithQuestions.push(lo);
+          }
+        }
+        sectionStats[sec.section] = { total, answered, correct };
+
+        const allQuestionsDone = total > 0 && answered >= total;
+        const allChildLosDone =
+          losWithQuestions.length > 0 &&
+          losWithQuestions.every((lo) => savedSet.has(lo) || autoSet.has(lo));
+        if (allQuestionsDone || allChildLosDone) {
+          autoSet.add(sec.section);
+        }
+      }
+    }
+
+    const mergedCompleted = [...new Set([...savedSet, ...autoSet])];
+    if (req.userId && mergedCompleted.length > savedSet.size) {
+      await User.findByIdAndUpdate(req.userId, {
+        $addToSet: { completedTheory: { $each: [...autoSet] } },
+      }).catch(() => {});
+    }
+
+    res.json({
+      completedTheory: mergedCompleted,
+      loStats,
+      sectionStats,
+    });
+  } catch (err) {
+    console.error("[THEORY] get progress error:", err);
+    res.status(500).json({ error: "Không thể tải tiến độ lý thuyết." });
   }
-  const user = await User.findById(req.userId).select("completedTheory").lean();
-  res.json({ completedTheory: user?.completedTheory || [] });
 });
 
 router.post("/progress", requireAuth, async (req: AuthRequest, res: Response) => {
   try {
-    const { itemId, completed = true } = req.body as { itemId?: string; completed?: boolean };
-    if (!itemId) {
+    const { itemId, itemIds, completed = true } = req.body as {
+      itemId?: string;
+      itemIds?: string[];
+      completed?: boolean;
+    };
+    const targets = Array.isArray(itemIds)
+      ? itemIds.filter(Boolean)
+      : itemId
+      ? [itemId]
+      : [];
+    if (targets.length === 0) {
       res.status(400).json({ error: "Thiếu itemId." });
       return;
     }
     const update = completed
-      ? { $addToSet: { completedTheory: itemId } }
-      : { $pull: { completedTheory: itemId } };
+      ? { $addToSet: { completedTheory: { $each: targets } } }
+      : { $pull: { completedTheory: { $in: targets } } };
 
     const user = await User.findByIdAndUpdate(req.userId, update, { new: true })
       .select("completedTheory")

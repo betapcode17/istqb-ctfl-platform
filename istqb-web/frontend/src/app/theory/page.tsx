@@ -12,13 +12,26 @@ import {
   GitBranch,
   Languages,
   ListChecks,
+  RotateCcw,
   Search,
   Tags,
 } from "lucide-react";
 import { apiFetch, getAuthToken } from "@/lib/api";
-import { TheoryBlock, TheoryChapter } from "@/types/istqb";
+import { TheoryBlock, TheoryChapter, TheorySection } from "@/types/istqb";
 
 type ViewLang = "bilingual" | "vi" | "en";
+
+interface ProgressStat {
+  total: number;
+  answered: number;
+  correct: number;
+}
+
+interface TheoryProgressResp {
+  completedTheory: string[];
+  loStats?: Record<string, ProgressStat>;
+  sectionStats?: Record<string, ProgressStat>;
+}
 
 function TheoryContent() {
   const searchParams = useSearchParams();
@@ -28,6 +41,8 @@ function TheoryContent() {
   const [showKeywords, setShowKeywords] = useState(true);
   const [showLOs, setShowLOs] = useState(true);
   const [completed, setCompleted] = useState<string[]>([]);
+  const [loStats, setLoStats] = useState<Record<string, ProgressStat>>({});
+  const [sectionStats, setSectionStats] = useState<Record<string, ProgressStat>>({});
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -44,17 +59,39 @@ function TheoryContent() {
 
   useEffect(() => {
     const loadProgress = () => {
-      if (getAuthToken()) {
-        apiFetch<{ completedTheory: string[] }>("/api/theory/progress")
-          .then((res) => setCompleted(res.completedTheory || []))
-          .catch(() => {});
-      } else if (typeof window !== "undefined") {
+      let localDone: string[] = [];
+      if (typeof window !== "undefined") {
         try {
           const raw = localStorage.getItem("istqb_theory_done");
-          if (raw) setCompleted(JSON.parse(raw));
+          if (raw) localDone = JSON.parse(raw);
         } catch {
           // ignore
         }
+      }
+
+      if (getAuthToken()) {
+        apiFetch<TheoryProgressResp>("/api/theory/progress")
+          .then((res) => {
+            const serverDone = res.completedTheory || [];
+            const merged = [...new Set([...serverDone, ...localDone])];
+            setCompleted(merged);
+            if (res.loStats) setLoStats(res.loStats);
+            if (res.sectionStats) setSectionStats(res.sectionStats);
+
+            // Sync any guest localStorage completions up to account
+            const missingOnServer = localDone.filter((id) => !serverDone.includes(id));
+            if (missingOnServer.length > 0) {
+              apiFetch("/api/theory/progress", {
+                method: "POST",
+                body: JSON.stringify({ itemIds: missingOnServer, completed: true }),
+              }).catch(() => {});
+            }
+          })
+          .catch(() => {
+            setCompleted(localDone);
+          });
+      } else {
+        setCompleted(localDone);
       }
     };
     loadProgress();
@@ -62,24 +99,69 @@ function TheoryContent() {
     return () => window.removeEventListener("istqb-auth-changed", loadProgress);
   }, []);
 
-  const toggleCompleted = async (itemId: string, forceState?: boolean) => {
-    const isCurrentlyDone = completed.includes(itemId);
-    const nextState = forceState !== undefined ? forceState : !isCurrentlyDone;
-    if (nextState === isCurrentlyDone) return;
+  const isLoDone = (loCode: string) => {
+    if (completed.includes(loCode)) return true;
+    const st = loStats[loCode];
+    return Boolean(st && st.total > 0 && st.answered >= st.total);
+  };
+
+  const isSectionDone = (sec: TheorySection) => {
+    if (completed.includes(sec.section)) return true;
+    const st = sectionStats[sec.section];
+    if (st && st.total > 0 && st.answered >= st.total) return true;
+    const losWithQs = sec.learning_objectives.filter((lo) => (loStats[lo]?.total || 0) > 0);
+    const checkLos = losWithQs.length > 0 ? losWithQs : sec.learning_objectives;
+    return checkLos.length > 0 && checkLos.every((lo) => isLoDone(lo));
+  };
+
+  const updateCompletedBatch = async (itemIds: string[], nextState: boolean) => {
+    const cleanIds = [...new Set(itemIds.filter(Boolean))];
+    if (cleanIds.length === 0) return;
 
     const updated = nextState
-      ? [...new Set([...completed, itemId])]
-      : completed.filter((x) => x !== itemId);
+      ? [...new Set([...completed, ...cleanIds])]
+      : completed.filter((x) => !cleanIds.includes(x));
     setCompleted(updated);
+
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("istqb_theory_done", JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+    }
 
     if (getAuthToken()) {
       await apiFetch("/api/theory/progress", {
         method: "POST",
-        body: JSON.stringify({ itemId, completed: nextState }),
+        body: JSON.stringify({ itemIds: cleanIds, completed: nextState }),
       }).catch(() => {});
-    } else if (typeof window !== "undefined") {
-      localStorage.setItem("istqb_theory_done", JSON.stringify(updated));
     }
+  };
+
+  const toggleLoCompleted = async (loCode: string, parentCh?: TheoryChapter) => {
+    const nextState = !isLoDone(loCode);
+    const ids = [loCode];
+
+    if (parentCh) {
+      const parentSec = parentCh.sections.find((s) => s.learning_objectives.includes(loCode));
+      if (parentSec) {
+        if (nextState) {
+          const othersDone = parentSec.learning_objectives
+            .filter((x) => x !== loCode)
+            .every((x) => isLoDone(x));
+          if (othersDone) ids.push(parentSec.section);
+        } else {
+          ids.push(parentSec.section);
+        }
+      }
+    }
+    await updateCompletedBatch(ids, nextState);
+  };
+
+  const toggleSectionCompleted = async (sec: TheorySection) => {
+    const nextState = !isSectionDone(sec);
+    await updateCompletedBatch([sec.section, ...sec.learning_objectives], nextState);
   };
 
   const handleCompleteSectionAndNext = async (
@@ -88,9 +170,7 @@ function TheoryContent() {
     nextChapterName?: string,
     nextSectionId?: string
   ) => {
-    for (const id of [secId, ...secLos]) {
-      await toggleCompleted(id, true);
-    }
+    await updateCompletedBatch([secId, ...secLos], true);
     if (nextSectionId) {
       const el = document.getElementById(`sec-${nextSectionId}`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -114,8 +194,9 @@ function TheoryContent() {
     );
   };
 
-  const allSectionIds = chapters.flatMap((c) => c.sections.map((s) => s.section));
-  const doneSectionsCount = allSectionIds.filter((id) => completed.includes(id)).length;
+  const allSections = chapters.flatMap((c) => c.sections);
+  const allSectionIds = allSections.map((s) => s.section);
+  const doneSectionsCount = allSections.filter((s) => isSectionDone(s)).length;
 
   const filteredChapters = query
     ? chapters
@@ -230,7 +311,16 @@ function TheoryContent() {
             <div className="sticky top-20 space-y-2 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
               {chapters.map((ch) => {
                 const isAct = !query && activeChapter === ch.chapter;
-                const chDone = ch.sections.filter((s) => completed.includes(s.section)).length;
+                const chDone = ch.sections.filter((s) => isSectionDone(s)).length;
+                const isAllDone = ch.sections.length > 0 && chDone === ch.sections.length;
+                const chQTotal = ch.sections.reduce(
+                  (acc, s) => acc + (sectionStats[s.section]?.total || 0),
+                  0
+                );
+                const chQAnswered = ch.sections.reduce(
+                  (acc, s) => acc + (sectionStats[s.section]?.answered || 0),
+                  0
+                );
                 return (
                   <button
                     key={ch.chapter}
@@ -242,6 +332,8 @@ function TheoryContent() {
                     className={`w-full rounded-xl p-3 text-left transition ${
                       isAct
                         ? "bg-indigo-600 text-white shadow-xs"
+                        : isAllDone
+                        ? "border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 dark:border-emerald-800/60 dark:bg-emerald-950/20"
                         : "hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
@@ -249,13 +341,33 @@ function TheoryContent() {
                       <span className={`text-sm font-bold ${isAct ? "text-white" : "text-slate-900 dark:text-white"}`}>
                         {ch.title_vi}
                       </span>
-                      <span className={`text-[10px] font-semibold ${isAct ? "text-indigo-100" : "text-emerald-600"}`}>
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          isAct
+                            ? "bg-white/20 text-white"
+                            : isAllDone
+                            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
+                            : chDone > 0
+                            ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300"
+                            : "text-emerald-600"
+                        }`}
+                      >
+                        {isAllDone && <CheckCircle2 className="h-3 w-3" />}
                         {chDone}/{ch.sections.length}
                       </span>
                     </div>
                     <div className={`text-[11px] ${isAct ? "text-indigo-100" : "text-slate-500"}`}>
                       {ch.title_en}
                     </div>
+                    {chQTotal > 0 && chQAnswered > 0 && (
+                      <div
+                        className={`mt-1 text-[10px] font-semibold ${
+                          isAct ? "text-emerald-200" : "text-emerald-600 dark:text-emerald-400"
+                        }`}
+                      >
+                        Đã làm {chQAnswered}/{chQTotal} câu trắc nghiệm
+                      </div>
+                    )}
                   </button>
                 );
               })}
@@ -369,15 +481,16 @@ function TheoryContent() {
                         {showLOs && (
                           <div className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
                             {ch.learning_objectives_list.map((lo) => {
-                              const loDone = completed.includes(lo.code);
+                              const loDone = isLoDone(lo.code);
+                              const st = loStats[lo.code];
                               return (
-                                <div key={lo.code} className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
+                                <div key={lo.code} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
                                   <div className="flex flex-1 items-start gap-2">
                                     <button
                                       type="button"
-                                      onClick={() => toggleCompleted(lo.code)}
+                                      onClick={() => toggleLoCompleted(lo.code, ch)}
                                       className="mt-0.5 text-slate-400 hover:text-emerald-600"
-                                      title="Đánh dấu đã học mục này"
+                                      title="Đánh dấu hoàn thành / bỏ hoàn thành mục này"
                                     >
                                       {loDone ? (
                                         <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -393,6 +506,21 @@ function TheoryContent() {
                                         <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-mono font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
                                           {lo.k_level}
                                         </span>
+                                        {st && st.total > 0 && (
+                                          <span
+                                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                              st.answered >= st.total
+                                                ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                                                : st.answered > 0
+                                                ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
+                                                : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                                            }`}
+                                          >
+                                            {st.answered >= st.total
+                                              ? `✓ Đã xong ${st.answered}/${st.total} câu`
+                                              : `${st.answered}/${st.total} câu`}
+                                          </span>
+                                        )}
                                         {viewLang !== "en" && (
                                           <span className="font-semibold text-slate-900 dark:text-white">{lo.vi}</span>
                                         )}
@@ -400,12 +528,25 @@ function TheoryContent() {
                                       {viewLang !== "vi" && <div className="text-slate-500">{lo.en}</div>}
                                     </div>
                                   </div>
-                                  <Link
-                                    href={`/practice?lo=${encodeURIComponent(lo.code)}`}
-                                    className="shrink-0 rounded-lg border border-indigo-200 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-600 hover:text-white dark:border-indigo-800 dark:text-indigo-300"
-                                  >
-                                    Luyện {lo.code} →
-                                  </Link>
+                                  <div className="flex shrink-0 items-center gap-1.5">
+                                    {st && st.answered > 0 && (
+                                      <Link
+                                        href={`/practice?lo=${encodeURIComponent(lo.code)}&redo=1`}
+                                        className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 hover:bg-amber-500 hover:text-white dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-300"
+                                        title={`Xóa kết quả cũ và làm lại từ đầu mục ${lo.code}`}
+                                      >
+                                        <RotateCcw className="h-3 w-3" /> Làm lại câu
+                                      </Link>
+                                    )}
+                                    <Link
+                                      href={`/practice?lo=${encodeURIComponent(lo.code)}`}
+                                      className="rounded-lg border border-indigo-200 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-600 hover:text-white dark:border-indigo-800 dark:text-indigo-300"
+                                    >
+                                      {st && st.answered >= st.total && st.total > 0
+                                        ? `Xem ${lo.code} →`
+                                        : `Luyện ${lo.code} →`}
+                                    </Link>
+                                  </div>
                                 </div>
                               );
                             })}
@@ -416,21 +557,41 @@ function TheoryContent() {
 
                     {/* Detailed Sections */}
                     {ch.sections.map((sec, sIdx) => {
-                      const secDone = completed.includes(sec.section);
+                      const secDone = isSectionDone(sec);
+                      const secStat = sectionStats[sec.section];
+                      const secPracticeQuery = `chapter=${encodeURIComponent(ch.chapter)}&los=${encodeURIComponent(
+                        sec.learning_objectives.join(",")
+                      )}&section=${encodeURIComponent(sec.section)}`;
                       const nextSec = sIdx < ch.sections.length - 1 ? ch.sections[sIdx + 1] : null;
                       return (
                         <section
                           key={sec.section}
                           id={`sec-${sec.section}`}
-                          className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                          className={`scroll-mt-24 rounded-2xl border bg-white p-5 shadow-xs dark:bg-slate-900 ${
+                            secDone
+                              ? "border-emerald-300/80 dark:border-emerald-800/70"
+                              : "border-slate-200 dark:border-slate-800"
+                          }`}
                         >
                           <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
                             <div>
-                              {viewLang !== "en" && (
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                                  {sec.title_vi || `${sec.section}. ${sec.title}`}
-                                </h3>
-                              )}
+                              <div className="flex flex-wrap items-center gap-2">
+                                {viewLang !== "en" && (
+                                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                    {sec.title_vi || `${sec.section}. ${sec.title}`}
+                                  </h3>
+                                )}
+                                {secDone && (
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                                    <CheckCircle2 className="h-3 w-3" /> Đã hoàn thành
+                                  </span>
+                                )}
+                                {secStat && secStat.total > 0 && (
+                                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                    Đã làm {secStat.answered}/{secStat.total} câu
+                                  </span>
+                                )}
+                              </div>
                               {viewLang !== "vi" && (
                                 <p
                                   className={
@@ -444,15 +605,23 @@ function TheoryContent() {
                               )}
                             </div>
                             <div className="flex flex-wrap gap-1.5">
-                              {sec.learning_objectives.map((lo) => (
-                                <Link
-                                  key={lo}
-                                  href={`/practice?lo=${encodeURIComponent(lo)}`}
-                                  className="rounded-md bg-indigo-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-indigo-700 hover:bg-indigo-600 hover:text-white dark:bg-indigo-500/15 dark:text-indigo-300"
-                                >
-                                  {lo} →
-                                </Link>
-                              ))}
+                              {sec.learning_objectives.map((lo) => {
+                                const lDone = isLoDone(lo);
+                                return (
+                                  <Link
+                                    key={lo}
+                                    href={`/practice?lo=${encodeURIComponent(lo)}`}
+                                    className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold transition ${
+                                      lDone
+                                        ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-600 hover:text-white dark:bg-emerald-500/20 dark:text-emerald-300"
+                                        : "bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white dark:bg-indigo-500/15 dark:text-indigo-300"
+                                    }`}
+                                  >
+                                    {lDone && <CheckCircle2 className="h-3 w-3" />}
+                                    {lo} →
+                                  </Link>
+                                );
+                              })}
                             </div>
                           </div>
 
@@ -555,18 +724,38 @@ function TheoryContent() {
 
                           {/* Section Completion & Next Navigation Footer */}
                           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-                            <button
-                              type="button"
-                              onClick={() => toggleCompleted(sec.section)}
-                              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                                secDone
-                                  ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
-                                  : "border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
-                              }`}
-                            >
-                              <CheckCircle2 className="h-3.5 w-3.5" />
-                              {secDone ? `Đã hoàn thành mục ${sec.section}` : `Đánh dấu đã xong mục ${sec.section}`}
-                            </button>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => toggleSectionCompleted(sec)}
+                                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                                  secDone
+                                    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                                    : "border border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+                                }`}
+                              >
+                                <CheckCircle2 className="h-3.5 w-3.5" />
+                                {secDone ? `Đã hoàn thành mục ${sec.section}` : `Đánh dấu đã xong mục ${sec.section}`}
+                              </button>
+
+                              {secStat && secStat.total > 0 && (
+                                <Link
+                                  href={`/practice?${secPracticeQuery}`}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-600 hover:text-white dark:border-indigo-800 dark:bg-indigo-950/30 dark:text-indigo-300"
+                                >
+                                  Luyện mục {sec.section} ({secStat.total} câu) →
+                                </Link>
+                              )}
+
+                              {secStat && secStat.answered > 0 && (
+                                <Link
+                                  href={`/practice?${secPracticeQuery}&redo=1`}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-500 hover:text-white dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-300"
+                                >
+                                  <RotateCcw className="h-3.5 w-3.5" /> Làm lại câu mục {sec.section}
+                                </Link>
+                              )}
+                            </div>
 
                             {nextSec ? (
                               <button

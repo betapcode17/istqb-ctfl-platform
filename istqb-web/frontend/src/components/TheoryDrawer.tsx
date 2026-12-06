@@ -130,11 +130,18 @@ export function TheoryDrawer({
 
   const handleCompleteAndNext = async () => {
     if (!isDone) {
-      setCompleted((prev) => [...prev, activeLo]);
+      const ids = [activeLo];
+      if (data?.section) {
+        const othersDone = data.section.learning_objectives
+          .filter((x) => x !== activeLo)
+          .every((x) => completed.includes(x));
+        if (othersDone) ids.push(data.section.section);
+      }
+      setCompleted((prev) => [...new Set([...prev, ...ids])]);
       if (getAuthToken()) {
         await apiFetch("/api/theory/progress", {
           method: "POST",
-          body: JSON.stringify({ itemId: activeLo, completed: true }),
+          body: JSON.stringify({ itemIds: ids, completed: true }),
         }).catch(() => {});
       }
     }

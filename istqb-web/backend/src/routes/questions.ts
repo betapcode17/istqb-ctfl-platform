@@ -128,6 +128,7 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
     const {
       chapter,
       lo,
+      los,
       source_exam,
       k_level,
       search,
@@ -139,7 +140,17 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
 
     const andConditions: Record<string, unknown>[] = [];
     if (chapter) andConditions.push({ chapter });
-    if (lo) andConditions.push({ learning_objective: lo });
+    if (los) {
+      const loArr = los
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (loArr.length > 0) {
+        andConditions.push({ learning_objective: { $in: loArr } });
+      }
+    } else if (lo) {
+      andConditions.push({ learning_objective: lo });
+    }
     if (source_exam) {
       andConditions.push({
         $or: [{ source_exam }, { "also_in_exams.source_exam": source_exam }],

@@ -8,6 +8,7 @@ import {
   XCircle,
   Flag,
   Highlighter,
+  RotateCcw,
   ZoomIn,
   X,
   StickyNote,
@@ -51,6 +52,7 @@ interface QuestionCardProps {
   note?: string;
   onSaveNote?: (note: string) => Promise<void> | void;
   onOpenTheory?: (lo: string, ctx?: TheoryHighlightContext) => void;
+  onRedoQuestion?: () => void;
   disabled?: boolean;
 }
 
@@ -73,6 +75,7 @@ export function QuestionCard({
   note = "",
   onSaveNote,
   onOpenTheory,
+  onRedoQuestion,
   disabled = false,
 }: QuestionCardProps) {
   const [zoomSrc, setZoomSrc] = useState<string | null>(null);
@@ -241,6 +244,17 @@ export function QuestionCard({
         </div>
 
         <div className="flex items-center gap-1.5">
+          {revealResult && onRedoQuestion && (
+            <button
+              type="button"
+              onClick={onRedoQuestion}
+              className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 transition hover:bg-amber-500 hover:text-white dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-300"
+              title="Xóa lựa chọn đã chấm để làm lại câu hỏi này"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Làm lại câu này
+            </button>
+          )}
           {onToggleFlag && (
             <button
               type="button"
@@ -541,6 +555,16 @@ export function QuestionCard({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {onRedoQuestion && (
+                <button
+                  type="button"
+                  onClick={onRedoQuestion}
+                  className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-50 dark:border-amber-700 dark:bg-slate-800 dark:text-amber-300"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Chọn làm lại câu
+                </button>
+              )}
               {fullViMode === "off" ? (
                 <button
                   type="button"

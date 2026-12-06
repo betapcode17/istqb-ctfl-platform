@@ -14,11 +14,11 @@ import {
   Search,
 } from "lucide-react";
 import { apiFetch, getAuthToken, getStoredUser } from "@/lib/api";
-import { QuestionItem } from "@/types/istqb";
+import { QuestionItem, TheoryChapter } from "@/types/istqb";
 import { QuestionCard } from "@/components/QuestionCard";
 import { TheoryDrawer } from "@/components/TheoryDrawer";
 import { AuthGate } from "@/components/AuthGate";
-import { TheoryHighlightContext } from "@/lib/theoryMatch";
+import { fetchAllTheoryChapters, TheoryHighlightContext } from "@/lib/theoryMatch";
 
 interface MetaLoItem {
   lo: string;
@@ -79,18 +79,31 @@ function PracticeContent() {
   const urlChapter = searchParams.get("chapter") || "";
   const urlSourceExam = searchParams.get("source_exam") || "";
   const urlLo = searchParams.get("lo") || "";
+  const urlLos = searchParams.get("los") || "";
+  const urlSection = searchParams.get("section") || "";
+  const urlRedo = searchParams.get("redo") === "1";
   const urlSearch = searchParams.get("q") || searchParams.get("search") || "";
-  const hasExplicitUrlFilter = Boolean(urlChapter || urlSourceExam || urlLo || urlSearch);
+  const hasExplicitUrlFilter = Boolean(
+    urlChapter || urlSourceExam || urlLo || urlLos || urlSearch
+  );
 
   const [meta, setMeta] = useState<MetaResp | null>(null);
+  const [theoryChapters, setTheoryChapters] = useState<TheoryChapter[]>([]);
+  const [completedItems, setCompletedItems] = useState<string[]>([]);
+  const [loQuestionProgress, setLoQuestionProgress] = useState<
+    Record<string, { total: number; answered: number; correct: number }>
+  >({});
   const [chapter, setChapter] = useState(urlChapter);
   const [sourceExam, setSourceExam] = useState(urlSourceExam);
   const [loFilter, setLoFilter] = useState(urlLo);
+  const [losFilter, setLosFilter] = useState(urlLos);
+  const [sectionLabel, setSectionLabel] = useState(urlSection);
   const [kLevel, setKLevel] = useState("");
   const [search, setSearch] = useState(urlSearch);
   const [shuffle, setShuffle] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<"all" | "unanswered" | "answered" | "wrong">("all");
 
-  const [questions, setQuestions] = useState<QuestionItem[]>([]);
+  const [rawQuestions, setRawQuestions] = useState<QuestionItem[]>([]);
   const [total, setTotal] = useState(0);
   const [idx, setIdx] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -108,16 +121,25 @@ function PracticeContent() {
 
   const savedOrderRef = useRef<string[]>([]);
   const restoreIdxRef = useRef<number | null>(null);
+  const pendingRedoRef = useRef<boolean>(urlRedo);
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const didInitRestoreRef = useRef(false);
   const expectedUrlQueryRef = useRef<string | null>(null);
 
   const syncUrlFilters = useCallback(
-    (next: { chapter?: string; sourceExam?: string; loFilter?: string }) => {
+    (next: {
+      chapter?: string;
+      sourceExam?: string;
+      loFilter?: string;
+      losFilter?: string;
+      sectionLabel?: string;
+    }) => {
       const params = new URLSearchParams();
       if (next.chapter) params.set("chapter", next.chapter);
       if (next.sourceExam) params.set("source_exam", next.sourceExam);
       if (next.loFilter) params.set("lo", next.loFilter);
+      if (next.losFilter) params.set("los", next.losFilter);
+      if (next.sectionLabel) params.set("section", next.sectionLabel);
       const qs = params.toString();
       expectedUrlQueryRef.current = qs;
       router.replace(qs ? `/practice?${qs}` : "/practice", { scroll: false });
@@ -127,6 +149,18 @@ function PracticeContent() {
 
   useEffect(() => {
     apiFetch<MetaResp>("/api/questions/meta").then(setMeta).catch(() => {});
+    fetchAllTheoryChapters().then(setTheoryChapters).catch(() => {});
+    if (getAuthToken()) {
+      apiFetch<{
+        completedTheory: string[];
+        loStats?: Record<string, { total: number; answered: number; correct: number }>;
+      }>("/api/theory/progress")
+        .then((res) => {
+          setCompletedItems(res.completedTheory || []);
+          if (res.loStats) setLoQuestionProgress(res.loStats);
+        })
+        .catch(() => {});
+    }
   }, []);
 
   // Restore saved practice state on mount (localStorage first, then MongoDB fallback)
@@ -140,10 +174,14 @@ function PracticeContent() {
       }
       restoreIdxRef.current = null;
       savedOrderRef.current = [];
+      if (urlRedo) pendingRedoRef.current = true;
       setChapter(urlChapter);
       setSourceExam(urlSourceExam);
       setLoFilter(urlLo);
+      setLosFilter(urlLos);
+      setSectionLabel(urlSection);
       setSearch(urlSearch);
+      setStatusFilter("all");
       setIdx(0);
       return;
     }
@@ -154,11 +192,13 @@ function PracticeContent() {
       if (!active) return;
       if (saved && saved.filters) {
         const sameAsUrl =
-          !hasExplicitUrlFilter ||
-          (saved.filters.chapter === urlChapter &&
-            saved.filters.sourceExam === urlSourceExam &&
-            saved.filters.loFilter === urlLo &&
-            saved.filters.search === urlSearch);
+          !urlRedo &&
+          !urlLos &&
+          (!hasExplicitUrlFilter ||
+            (saved.filters.chapter === urlChapter &&
+              saved.filters.sourceExam === urlSourceExam &&
+              saved.filters.loFilter === urlLo &&
+              saved.filters.search === urlSearch));
 
         if (sameAsUrl) {
           setChapter(saved.filters.chapter || "");
@@ -206,7 +246,7 @@ function PracticeContent() {
     return () => {
       active = false;
     };
-  }, [searchParams, hasExplicitUrlFilter, urlChapter, urlSourceExam, urlLo, urlSearch]);
+  }, [searchParams, hasExplicitUrlFilter, urlChapter, urlSourceExam, urlLo, urlLos, urlSection, urlRedo, urlSearch]);
 
   // Hydrate user's saved notes & bookmarks
   useEffect(() => {
@@ -234,7 +274,8 @@ function PracticeContent() {
     const params = new URLSearchParams({ limit: "650" });
     if (chapter) params.set("chapter", chapter);
     if (sourceExam) params.set("source_exam", sourceExam);
-    if (loFilter) params.set("lo", loFilter);
+    if (losFilter) params.set("los", losFilter);
+    else if (loFilter) params.set("lo", loFilter);
     if (kLevel) params.set("k_level", kLevel);
     if (search.trim()) params.set("search", search.trim());
     if (shuffle && savedOrderRef.current.length === 0) params.set("shuffle", "true");
@@ -250,8 +291,28 @@ function PracticeContent() {
           );
           savedOrderRef.current = [];
         }
-        setQuestions(list);
+        setRawQuestions(list);
         setTotal(res.total);
+
+        if (pendingRedoRef.current && list.length > 0) {
+          pendingRedoRef.current = false;
+          const resetIds = new Set(list.map((q) => q.id));
+          setSelectedMap((prev) => {
+            const next = { ...prev };
+            for (const id of resetIds) delete next[id];
+            return next;
+          });
+          setRevealedMap((prev) => {
+            const next = { ...prev };
+            for (const id of resetIds) delete next[id];
+            return next;
+          });
+          setStatusFilter("all");
+          setIdx(0);
+          syncUrlFilters({ chapter, sourceExam, loFilter, losFilter, sectionLabel });
+          return;
+        }
+
         if (restoreIdxRef.current !== null) {
           const targetIdx = Math.min(Math.max(restoreIdxRef.current, 0), Math.max(list.length - 1, 0));
           setIdx(targetIdx);
@@ -262,7 +323,26 @@ function PracticeContent() {
       })
       .catch((e: Error) => setLoadErr(e.message))
       .finally(() => setLoading(false));
-  }, [stateRestored, chapter, sourceExam, loFilter, kLevel, search, shuffle]);
+  }, [stateRestored, chapter, sourceExam, loFilter, losFilter, sectionLabel, kLevel, search, shuffle, syncUrlFilters]);
+
+  const questions = useMemo(() => {
+    if (statusFilter === "unanswered") {
+      return rawQuestions.filter((q) => !revealedMap[q.id]);
+    }
+    if (statusFilter === "answered") {
+      return rawQuestions.filter((q) => Boolean(revealedMap[q.id]));
+    }
+    if (statusFilter === "wrong") {
+      return rawQuestions.filter((q) => revealedMap[q.id] && !revealedMap[q.id].isCorrect);
+    }
+    return rawQuestions;
+  }, [rawQuestions, revealedMap, statusFilter]);
+
+  useEffect(() => {
+    if (idx > 0 && idx >= questions.length) {
+      setIdx(Math.max(0, questions.length - 1));
+    }
+  }, [idx, questions.length]);
 
   useEffect(() => {
     fetchQuestions();
@@ -272,11 +352,11 @@ function PracticeContent() {
 
   // Persist practice state to localStorage + MongoDB whenever user progresses or answers
   useEffect(() => {
-    if (!stateRestored || loading || questions.length === 0) return;
+    if (!stateRestored || loading || rawQuestions.length === 0) return;
     const payload: SavedPracticeState = {
       filters: { chapter, sourceExam, loFilter, kLevel, search, shuffle },
       idx,
-      questionIds: questions.map((q) => q.id),
+      questionIds: rawQuestions.map((q) => q.id),
       selectedMap,
       revealedMap,
       sessionStats,
@@ -297,7 +377,32 @@ function PracticeContent() {
         }).catch(() => {});
       }, 600);
     }
-  }, [stateRestored, loading, questions, chapter, sourceExam, loFilter, kLevel, search, shuffle, idx, selectedMap, revealedMap, sessionStats]);
+  }, [stateRestored, loading, rawQuestions, chapter, sourceExam, loFilter, kLevel, search, shuffle, idx, selectedMap, revealedMap, sessionStats]);
+
+  const markItemsCompleted = useCallback(
+    (ids: string[]) => {
+      const clean = [...new Set(ids.filter(Boolean))];
+      if (clean.length === 0) return;
+      setCompletedItems((prev) => {
+        const next = [...new Set([...prev, ...clean])];
+        if (typeof window !== "undefined") {
+          try {
+            localStorage.setItem("istqb_theory_done", JSON.stringify(next));
+          } catch {
+            // ignore
+          }
+        }
+        return next;
+      });
+      if (getAuthToken()) {
+        apiFetch("/api/theory/progress", {
+          method: "POST",
+          body: JSON.stringify({ itemIds: clean, completed: true }),
+        }).catch(() => {});
+      }
+    },
+    []
+  );
 
   const current = questions[idx];
 
@@ -305,6 +410,26 @@ function PracticeContent() {
     if (!current || revealedMap[current.id]) return;
     setSelectedMap((prev) => ({ ...prev, [current.id]: next }));
   };
+
+  const handleRedoQuestion = useCallback((qId: string) => {
+    setSelectedMap((prev) => {
+      const next = { ...prev };
+      delete next[qId];
+      return next;
+    });
+    setRevealedMap((prev) => {
+      const old = prev[qId];
+      if (old) {
+        setSessionStats((st) => ({
+          correct: old.isCorrect ? Math.max(0, st.correct - 1) : st.correct,
+          wrong: !old.isCorrect ? Math.max(0, st.wrong - 1) : st.wrong,
+        }));
+      }
+      const next = { ...prev };
+      delete next[qId];
+      return next;
+    });
+  }, []);
 
   const handleRevealAnswer = useCallback(async () => {
     if (!current || revealedMap[current.id]) return;
@@ -317,20 +442,97 @@ function PracticeContent() {
         method: "POST",
         body: JSON.stringify({ questionId: current.id, selected: picked }),
       });
-      setRevealedMap((prev) => ({ ...prev, [current.id]: res }));
+      const nextRevealed = { ...revealedMap, [current.id]: res };
+      setRevealedMap(nextRevealed);
       setSessionStats((st) => ({
         correct: st.correct + (res.isCorrect ? 1 : 0),
         wrong: st.wrong + (res.isCorrect ? 0 : 1),
       }));
+
+      // Auto-sync LO & Theory Section completion when all questions of an LO are answered
+      const qLo = current.learning_objective;
+      if (qLo) {
+        const metaLoCount = meta?.los?.find((x) => x.lo === qLo)?.count || 0;
+        const loadedForLo = rawQuestions.filter((q) => q.learning_objective === qLo);
+        const answeredInLoaded = loadedForLo.filter((q) => Boolean(nextRevealed[q.id])).length;
+
+        setLoQuestionProgress((prev) => {
+          const prevSt = prev[qLo] || { total: metaLoCount || loadedForLo.length, answered: 0, correct: 0 };
+          const nextAns = Math.max(prevSt.answered + 1, answeredInLoaded);
+          const nextTotal = metaLoCount || prevSt.total || loadedForLo.length;
+          const nextMap = {
+            ...prev,
+            [qLo]: {
+              total: nextTotal,
+              answered: Math.min(nextAns, nextTotal),
+              correct: prevSt.correct + (res.isCorrect ? 1 : 0),
+            },
+          };
+
+          if (nextTotal > 0 && nextAns >= nextTotal) {
+            const doneIds = [qLo];
+            for (const ch of theoryChapters) {
+              for (const sec of ch.sections) {
+                if (!sec.learning_objectives.includes(qLo)) continue;
+                const secLosWithQs = sec.learning_objectives.filter(
+                  (l) => (meta?.los?.find((m) => m.lo === l)?.count || nextMap[l]?.total || 0) > 0
+                );
+                const allSecLosDone =
+                  secLosWithQs.length > 0 &&
+                  secLosWithQs.every((l) => {
+                    if (l === qLo) return true;
+                    const st = nextMap[l];
+                    return completedItems.includes(l) || Boolean(st && st.total > 0 && st.answered >= st.total);
+                  });
+                if (allSecLosDone) doneIds.push(sec.section);
+              }
+            }
+            markItemsCompleted(doneIds);
+          }
+
+          return nextMap;
+        });
+      }
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : "Không thể kiểm tra đáp án.");
     } finally {
       setRevealingId(null);
     }
-  }, [current, revealedMap, selectedMap]);
+  }, [current, revealedMap, selectedMap, meta, rawQuestions, theoryChapters, completedItems, markItemsCompleted]);
+
+  const handleResetCurrentPart = useCallback(() => {
+    const qIds = new Set(rawQuestions.map((q) => q.id));
+    if (qIds.size === 0) return;
+    setStatusFilter("all");
+    setIdx(0);
+    setSelectedMap((prev) => {
+      const next = { ...prev };
+      for (const id of qIds) delete next[id];
+      return next;
+    });
+    setRevealedMap((prev) => {
+      const next = { ...prev };
+      for (const id of qIds) delete next[id];
+      return next;
+    });
+  }, [rawQuestions]);
 
   const handleResetSession = () => {
-    if (!window.confirm("Bạn muốn xóa tiến độ phiên luyện tập này để làm lại từ câu 1?")) return;
+    const isFiltered = Boolean(loFilter || losFilter || chapter || sourceExam || kLevel || search.trim());
+    if (isFiltered) {
+      if (
+        !window.confirm(
+          `Bạn muốn xóa kết quả đã chọn của ${rawQuestions.length} câu trong mục đang lọc để làm lại từ câu 1?`
+        )
+      ) {
+        return;
+      }
+      handleResetCurrentPart();
+      return;
+    }
+
+    if (!window.confirm("Bạn muốn xóa toàn bộ tiến độ luyện tập 604 câu để làm lại từ câu 1?")) return;
+    setStatusFilter("all");
     setIdx(0);
     setSelectedMap({});
     setRevealedMap({});
@@ -503,17 +705,17 @@ function PracticeContent() {
 
   const handleSwitchLo = useCallback(
     (nextLoCode: string, markCurrentComplete = false) => {
-      if (markCurrentComplete && loFilter && getAuthToken()) {
-        apiFetch("/api/theory/progress", {
-          method: "POST",
-          body: JSON.stringify({ itemId: loFilter, completed: true }),
-        }).catch(() => {});
+      if (markCurrentComplete && loFilter) {
+        markItemsCompleted([loFilter]);
       }
       restoreIdxRef.current = null;
       savedOrderRef.current = [];
       setChapter("");
       setSourceExam("");
+      setLosFilter("");
+      setSectionLabel("");
       setSearch("");
+      setStatusFilter("all");
       setLoFilter(nextLoCode);
       setIdx(0);
       if (theoryLo) {
@@ -524,7 +726,7 @@ function PracticeContent() {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     },
-    [loFilter, theoryLo, syncUrlFilters]
+    [loFilter, theoryLo, syncUrlFilters, markItemsCompleted]
   );
 
   const handleSwitchPart = useCallback(
@@ -535,6 +737,9 @@ function PracticeContent() {
       }
       restoreIdxRef.current = null;
       savedOrderRef.current = [];
+      setLosFilter("");
+      setSectionLabel("");
+      setStatusFilter("all");
       if (target.type === "chapter") {
         setChapter(target.value);
         setLoFilter("");
@@ -553,26 +758,15 @@ function PracticeContent() {
     [handleSwitchLo, chapter, sourceExam, syncUrlFilters]
   );
 
-  const handleResetCurrentPart = () => {
-    const qIds = new Set(questions.map((q) => q.id));
-    setIdx(0);
-    setSelectedMap((prev) => {
-      const next = { ...prev };
-      for (const id of qIds) delete next[id];
-      return next;
-    });
-    setRevealedMap((prev) => {
-      const next = { ...prev };
-      for (const id of qIds) delete next[id];
-      return next;
-    });
-  };
-
-  const partAnsweredCount = questions.filter((q) => Boolean(revealedMap[q.id])).length;
-  const partCorrectCount = questions.filter((q) => revealedMap[q.id]?.isCorrect).length;
+  const partAnsweredCount = rawQuestions.filter((q) => Boolean(revealedMap[q.id])).length;
+  const partCorrectCount = rawQuestions.filter((q) => revealedMap[q.id]?.isCorrect).length;
+  const partWrongCount = rawQuestions.filter(
+    (q) => revealedMap[q.id] && !revealedMap[q.id].isCorrect
+  ).length;
+  const partUnansweredCount = rawQuestions.length - partAnsweredCount;
   const showPartCompletionBanner =
-    questions.length > 0 &&
-    (partAnsweredCount === questions.length ||
+    rawQuestions.length > 0 &&
+    (partAnsweredCount === rawQuestions.length ||
       (idx >= questions.length - 1 && Boolean(current && revealedMap[current.id])));
   const selectableLos = (meta?.los || []).filter(
     (item) => (!chapter || item.chapter === chapter) && (item.count > 0 || item.lo === loFilter)
@@ -643,16 +837,27 @@ function PracticeContent() {
                 savedOrderRef.current = [];
                 setChapter(nextChapter);
                 setLoFilter("");
+                setLosFilter("");
+                setSectionLabel("");
+                setStatusFilter("all");
                 syncUrlFilters({ chapter: nextChapter, sourceExam });
               }}
               className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium dark:border-slate-700 dark:bg-slate-800"
             >
               <option value="">Tất cả 6 Chương</option>
-              {meta?.chapters.map((c) => (
-                <option key={c.chapter} value={c.chapter}>
-                  {c.chapter} ({c.count} câu)
-                </option>
-              ))}
+              {meta?.chapters.map((c) => {
+                const chTheory = theoryChapters.find((t) => t.chapter === c.chapter);
+                const chAllSecDone =
+                  chTheory &&
+                  chTheory.sections.length > 0 &&
+                  chTheory.sections.every((s) => completedItems.includes(s.section));
+                return (
+                  <option key={c.chapter} value={c.chapter}>
+                    {chAllSecDone ? "✓ " : ""}
+                    {c.chapter} ({c.count} câu)
+                  </option>
+                );
+              })}
             </select>
 
             <select
@@ -665,17 +870,33 @@ function PracticeContent() {
                   restoreIdxRef.current = null;
                   savedOrderRef.current = [];
                   setLoFilter("");
+                  setLosFilter("");
+                  setSectionLabel("");
+                  setStatusFilter("all");
                   syncUrlFilters({ chapter, sourceExam });
                 }
               }}
               className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium dark:border-slate-700 dark:bg-slate-800"
             >
               <option value="">Tất cả mục (LO)</option>
-              {selectableLos.map((l) => (
-                <option key={l.lo} value={l.lo}>
-                  {l.lo} ({l.count} câu)
-                </option>
-              ))}
+              {selectableLos.map((l) => {
+                const st = loQuestionProgress[l.lo];
+                const isDone =
+                  completedItems.includes(l.lo) ||
+                  Boolean(st && st.total > 0 && st.answered >= st.total);
+                const progSuffix =
+                  st && st.answered > 0 && st.answered < l.count
+                    ? ` · đã làm ${st.answered}/${l.count}`
+                    : isDone
+                    ? ` · Hoàn thành`
+                    : "";
+                return (
+                  <option key={l.lo} value={l.lo}>
+                    {isDone ? "✓ " : ""}
+                    {l.lo} ({l.count} câu{progSuffix})
+                  </option>
+                );
+              })}
             </select>
 
             <select
@@ -747,23 +968,80 @@ function PracticeContent() {
             </button>
           </div>
 
-          {(partNav.currentLabel || loFilter) && (
+          {/* Answer Status Quick Filter + Redo Current Set */}
+          {rawQuestions.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs dark:border-slate-800">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-semibold text-slate-500">Trạng thái câu:</span>
+                {(
+                  [
+                    ["all", `Tất cả (${rawQuestions.length})`],
+                    ["unanswered", `Chưa làm (${partUnansweredCount})`],
+                    ["answered", `Đã làm (${partAnsweredCount})`],
+                    ["wrong", `Làm sai (${partWrongCount})`],
+                  ] as const
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => {
+                      setStatusFilter(mode);
+                      setIdx(0);
+                    }}
+                    className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
+                      statusFilter === mode
+                        ? "bg-indigo-600 text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {partAnsweredCount > 0 && (
+                <button
+                  type="button"
+                  onClick={handleResetCurrentPart}
+                  className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 transition hover:bg-amber-500 hover:text-white dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-300"
+                >
+                  <RotateCcw className="h-3 w-3" /> Làm lại mục đang chọn ({partAnsweredCount} câu)
+                </button>
+              )}
+            </div>
+          )}
+
+          {(partNav.currentLabel || loFilter || losFilter) && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-xs dark:border-indigo-900/50 dark:bg-indigo-950/30">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-indigo-700 dark:text-indigo-300">
-                  Phần hiện tại: {partNav.currentLabel || loFilter}
+                  Phần hiện tại:{" "}
+                  {sectionLabel
+                    ? `${chapter ? `${chapter} · ` : ""}Mục ${sectionLabel}`
+                    : partNav.currentLabel || loFilter || losFilter}
                 </span>
-                {questions.length > 0 && (
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                    Đã trả lời {partAnsweredCount}/{questions.length}
+                {rawQuestions.length > 0 && (
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      partAnsweredCount >= rawQuestions.length
+                        ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                        : "bg-white text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                    }`}
+                  >
+                    {partAnsweredCount >= rawQuestions.length && <CheckCircle2 className="h-3 w-3" />}
+                    {partAnsweredCount >= rawQuestions.length
+                      ? `Đã hoàn thành ${partAnsweredCount}/${rawQuestions.length}`
+                      : `Đã trả lời ${partAnsweredCount}/${rawQuestions.length}`}
                   </span>
                 )}
-                {loFilter && (
+                {(loFilter || losFilter) && (
                   <button
                     type="button"
                     onClick={() => {
                       restoreIdxRef.current = null;
                       setLoFilter("");
+                      setLosFilter("");
+                      setSectionLabel("");
                       syncUrlFilters({ chapter, sourceExam });
                     }}
                     className="text-rose-600 hover:underline"
@@ -842,20 +1120,21 @@ function PracticeContent() {
                 setTheoryLo(lo);
                 setTheoryCtx(ctx || null);
               }}
+              onRedoQuestion={() => handleRedoQuestion(current.id)}
               disabled={Boolean(revealedMap[current.id])}
             />
 
-            {showPartCompletionBanner && (partNav.nextPart || partNav.prevPart || partNav.currentLabel) && (
+            {showPartCompletionBanner && (partNav.nextPart || partNav.prevPart || partNav.currentLabel || sectionLabel) && (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2 text-sm font-bold text-emerald-800 dark:text-emerald-300">
                     <CheckCircle2 className="h-4 w-4" />
-                    {partAnsweredCount === questions.length
-                      ? `Đã hoàn thành ${partNav.currentLabel || "bộ câu hỏi hiện tại"}!`
-                      : `Bạn đã tới câu cuối của ${partNav.currentLabel || "phần này"}`}
+                    {partAnsweredCount === rawQuestions.length
+                      ? `Đã hoàn thành ${sectionLabel ? `mục ${sectionLabel}` : partNav.currentLabel || "bộ câu hỏi hiện tại"}!`
+                      : `Bạn đã tới câu cuối của ${sectionLabel ? `mục ${sectionLabel}` : partNav.currentLabel || "phần này"}`}
                   </div>
                   <p className="text-xs text-emerald-700 dark:text-emerald-400">
-                    Đã kiểm tra {partAnsweredCount}/{questions.length} câu · Đúng {partCorrectCount}/{partAnsweredCount || 0} câu.
+                    Đã kiểm tra {partAnsweredCount}/{rawQuestions.length} câu · Đúng {partCorrectCount}/{partAnsweredCount || 0} câu.
                   </p>
                 </div>
 
