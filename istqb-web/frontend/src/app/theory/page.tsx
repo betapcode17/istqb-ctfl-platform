@@ -308,7 +308,7 @@ function TheoryContent() {
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Chapter Sidebar */}
           <aside className="lg:col-span-4 xl:col-span-3">
-            <div className="space-y-1.5 rounded-2xl border border-slate-200 bg-white p-2.5 lg:sticky lg:top-20 lg:max-h-[calc(100vh-5.5rem)] lg:overflow-y-auto dark:border-slate-800 dark:bg-slate-900">
+            <div className="space-y-1.5 rounded-2xl border border-slate-200 bg-white p-2.5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto dark:border-slate-800 dark:bg-slate-900">
               {chapters.map((ch) => {
                 const isAct = !query && activeChapter === ch.chapter;
                 const chDone = ch.sections.filter((s) => isSectionDone(s)).length;
