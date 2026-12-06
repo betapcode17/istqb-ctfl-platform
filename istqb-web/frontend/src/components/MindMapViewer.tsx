@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpenCheck,
   ChevronDown,
   ChevronRight,
   Focus,
@@ -79,6 +80,8 @@ function nodeMatches(node: MindMapNode, q: string): boolean {
     ...node.keyPoints_vi,
     ...(node.traps || []),
     ...(node.traps_vi || []),
+    ...(node.examples || []),
+    ...(node.qaExamples || []).flatMap((ex) => [ex.id, ex.en, ex.vi]),
   ]
     .join(" ")
     .toLowerCase();
@@ -875,19 +878,64 @@ export function MindMapViewer({ initialChapter }: MindMapViewerProps) {
                 </div>
               )}
 
+              {selectedNode.qaExamples && selectedNode.qaExamples.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="flex items-center gap-1 text-[11px] font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-400">
+                    <BookOpenCheck className="h-3.5 w-3.5" />{" "}
+                    {lang === "en"
+                      ? "Exam Question Definitions & Worked Examples"
+                      : "Định nghĩa & Ví dụ thực tế từ Câu hỏi Đề thi"}
+                  </h3>
+                  <ul className="space-y-2 text-xs leading-relaxed">
+                    {selectedNode.qaExamples.map((ex, i) => (
+                      <li
+                        key={`${ex.id}-${i}`}
+                        className="space-y-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 p-2.5 dark:border-emerald-800/60 dark:bg-emerald-950/25"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <Link
+                            href={`/practice?q=${encodeURIComponent(ex.id)}`}
+                            className="inline-flex items-center gap-1 rounded bg-emerald-600 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white hover:bg-emerald-700"
+                            title="Mở trực tiếp câu hỏi này trong Luyện tập"
+                          >
+                            [{ex.id}] <ArrowRight className="h-2.5 w-2.5" />
+                          </Link>
+                        </div>
+                        {lang !== "en" && (
+                          <p className="text-slate-800 dark:text-slate-100">{ex.vi}</p>
+                        )}
+                        {lang !== "vi" && (
+                          <p
+                            className={
+                              lang === "bilingual"
+                                ? "text-[11px] text-emerald-900/80 dark:text-emerald-200/80"
+                                : "text-slate-800 dark:text-slate-100"
+                            }
+                          >
+                            {lang === "bilingual" && <span className="mr-1 font-bold">[EN]</span>}
+                            {ex.en}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {selectedNode.examples && selectedNode.examples.length > 0 && (
                 <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
                   <h3 className="mb-1.5 text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                    Sample Exam Questions
+                    {lang === "en" ? "Sample Exam Questions (Click to Practice)" : "Câu hỏi đề thi tiêu biểu (Bấm để làm ngay)"}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedNode.examples.map((ex) => (
-                      <span
+                      <Link
                         key={ex}
-                        className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                        href={`/practice?q=${encodeURIComponent(ex)}`}
+                        className="rounded-md border border-indigo-200 bg-indigo-50/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-indigo-700 transition hover:bg-indigo-600 hover:text-white dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-600 dark:hover:text-white"
                       >
                         {ex}
-                      </span>
+                      </Link>
                     ))}
                   </div>
                 </div>

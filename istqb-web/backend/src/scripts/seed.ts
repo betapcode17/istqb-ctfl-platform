@@ -25,13 +25,19 @@ async function seed(): Promise<void> {
   const qJson = JSON.parse(fs.readFileSync(questionsPath, "utf-8"));
   const tJson = JSON.parse(fs.readFileSync(theoryPath, "utf-8"));
 
-  const qOps = qJson.questions.map((q: Record<string, unknown>) => ({
-    updateOne: {
-      filter: { id: q.id },
-      update: { $set: q },
-      upsert: true,
-    },
-  }));
+  const qOps = qJson.questions.map((q: Record<string, unknown>) => {
+    const cleanQ = { ...q };
+    if (!cleanQ.explanation_vi) delete cleanQ.explanation_vi;
+    if (!cleanQ.question_vi) delete cleanQ.question_vi;
+    if (!cleanQ.options_vi) delete cleanQ.options_vi;
+    return {
+      updateOne: {
+        filter: { id: q.id },
+        update: { $set: cleanQ },
+        upsert: true,
+      },
+    };
+  });
 
   const qRes = await Question.bulkWrite(qOps, { ordered: false });
   console.log(

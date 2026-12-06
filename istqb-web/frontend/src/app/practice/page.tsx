@@ -79,14 +79,15 @@ function PracticeContent() {
   const urlChapter = searchParams.get("chapter") || "";
   const urlSourceExam = searchParams.get("source_exam") || "";
   const urlLo = searchParams.get("lo") || "";
-  const hasExplicitUrlFilter = Boolean(urlChapter || urlSourceExam || urlLo);
+  const urlSearch = searchParams.get("q") || searchParams.get("search") || "";
+  const hasExplicitUrlFilter = Boolean(urlChapter || urlSourceExam || urlLo || urlSearch);
 
   const [meta, setMeta] = useState<MetaResp | null>(null);
   const [chapter, setChapter] = useState(urlChapter);
   const [sourceExam, setSourceExam] = useState(urlSourceExam);
   const [loFilter, setLoFilter] = useState(urlLo);
   const [kLevel, setKLevel] = useState("");
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(urlSearch);
   const [shuffle, setShuffle] = useState(false);
 
   const [questions, setQuestions] = useState<QuestionItem[]>([]);
@@ -142,6 +143,7 @@ function PracticeContent() {
       setChapter(urlChapter);
       setSourceExam(urlSourceExam);
       setLoFilter(urlLo);
+      setSearch(urlSearch);
       setIdx(0);
       return;
     }
@@ -155,7 +157,8 @@ function PracticeContent() {
           !hasExplicitUrlFilter ||
           (saved.filters.chapter === urlChapter &&
             saved.filters.sourceExam === urlSourceExam &&
-            saved.filters.loFilter === urlLo);
+            saved.filters.loFilter === urlLo &&
+            saved.filters.search === urlSearch);
 
         if (sameAsUrl) {
           setChapter(saved.filters.chapter || "");
@@ -203,7 +206,7 @@ function PracticeContent() {
     return () => {
       active = false;
     };
-  }, [searchParams, hasExplicitUrlFilter, urlChapter, urlSourceExam, urlLo]);
+  }, [searchParams, hasExplicitUrlFilter, urlChapter, urlSourceExam, urlLo, urlSearch]);
 
   // Hydrate user's saved notes & bookmarks
   useEffect(() => {

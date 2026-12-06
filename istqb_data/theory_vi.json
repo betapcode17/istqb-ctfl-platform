@@ -658,10 +658,46 @@
           "vi": "Phân biệt kiểm thử xác nhận (confirmation) và hồi quy (regression)"
         },
         {
+          "code": "FL-2.2.4",
+          "k_level": "K2",
+          "en": "Summarize the different forms of acceptance testing (UAT, OAT, Contractual/Regulatory, Alpha & Beta)",
+          "vi": "Tóm tắt các hình thức kiểm thử chấp nhận (UAT, OAT, Hợp đồng/Pháp lý, Alpha & Beta)"
+        },
+        {
           "code": "FL-2.3.1",
           "k_level": "K2",
           "en": "Summarize maintenance testing and its triggers",
           "vi": "Tóm tắt kiểm thử bảo trì và các tác nhân kích hoạt"
+        },
+        {
+          "code": "FL-2.3.2",
+          "k_level": "K1",
+          "en": "Recognize that non-functional tests evaluate 'how well' the system behaves across test levels (v3.1)",
+          "vi": "Nhận biết các loại kiểm thử phi chức năng đánh giá 'hệ thống hoạt động tốt thế nào' (v3.1)"
+        },
+        {
+          "code": "FL-2.3.4",
+          "k_level": "K2",
+          "en": "Compare change-related confirmation and regression testing purposes (v3.1)",
+          "vi": "Đối chiếu mục đích của kiểm thử xác nhận và hồi quy liên quan đến thay đổi (v3.1)"
+        },
+        {
+          "code": "FL-2.3.5",
+          "k_level": "K2",
+          "en": "Explain why functional, non-functional, and white-box test types apply at any test level (v3.1)",
+          "vi": "Giải thích vì sao các loại hình kiểm thử áp dụng được ở mọi cấp độ kiểm thử (v3.1)"
+        },
+        {
+          "code": "FL-2.4.1",
+          "k_level": "K2",
+          "en": "Summarize triggers and scope factors for maintenance testing (v3.1)",
+          "vi": "Tóm tắt tác nhân kích hoạt và yếu tố quyết định phạm vi kiểm thử bảo trì (v3.1)"
+        },
+        {
+          "code": "FL-2.4.2",
+          "k_level": "K2",
+          "en": "Describe the role of impact analysis in maintenance testing (v3.1)",
+          "vi": "Mô tả vai trò của phân tích tác động (impact analysis) trong kiểm thử bảo trì (v3.1)"
         }
       ],
       "sections": [
@@ -1146,6 +1182,12 @@
           "vi": "Áp dụng kiểm thử chuyển đổi trạng thái để thiết kế test case"
         },
         {
+          "code": "FL-4.2.5",
+          "k_level": "K2",
+          "en": "Explain how to derive test cases from a use case covering basic, exceptional, and error behaviors (v3.1)",
+          "vi": "Giải thích cách suy dẫn test case từ Use Case phủ hành vi cơ bản, ngoại lệ và xử lý lỗi (v3.1)"
+        },
+        {
           "code": "FL-4.3.1",
           "k_level": "K2",
           "en": "Explain statement testing",
@@ -1554,6 +1596,18 @@
           "vi": "Giải thích các biện pháp ứng phó với rủi ro sản phẩm đã phân tích"
         },
         {
+          "code": "FL-5.2.5",
+          "k_level": "K1",
+          "en": "Give examples of factors that influence the effort related to testing (v3.1)",
+          "vi": "Nêu các nhóm yếu tố ảnh hưởng đến công sức kiểm thử (v3.1)"
+        },
+        {
+          "code": "FL-5.2.6",
+          "k_level": "K2",
+          "en": "Explain the difference between metrics-based and expert-based test estimation techniques (v3.1)",
+          "vi": "Phân biệt hai nhóm kỹ thuật ước lượng dựa trên số đo (metrics-based) và chuyên gia (expert-based) (v3.1)"
+        },
+        {
           "code": "FL-5.3.1",
           "k_level": "K1",
           "en": "Recall metrics used for testing",
@@ -1582,6 +1636,12 @@
           "k_level": "K3",
           "en": "Prepare a defect report",
           "vi": "Lập báo cáo lỗi (defect report)"
+        },
+        {
+          "code": "FL-5.5.2",
+          "k_level": "K2",
+          "en": "Distinguish between project and product risks and apply risk-based testing (v3.1)",
+          "vi": "Phân biệt rủi ro dự án và rủi ro sản phẩm trong kiểm thử dựa trên rủi ro (v3.1)"
         }
       ],
       "sections": [
@@ -1744,6 +1804,30 @@
         {
           "en": "test automation",
           "vi": "tự động hóa kiểm thử"
+        },
+        {
+          "en": "data-driven testing",
+          "vi": "kiểm thử hướng dữ liệu"
+        },
+        {
+          "en": "keyword-driven testing",
+          "vi": "kiểm thử hướng từ khóa"
+        },
+        {
+          "en": "pilot project",
+          "vi": "dự án thí điểm"
+        },
+        {
+          "en": "test harness",
+          "vi": "bộ khung chạy thử (stubs/drivers)"
+        },
+        {
+          "en": "test comparator",
+          "vi": "công cụ so sánh kết quả"
+        },
+        {
+          "en": "coverage measurement tool",
+          "vi": "công cụ đo độ phủ mã"
         }
       ],
       "learning_objectives_list": [
@@ -1754,10 +1838,28 @@
           "vi": "Giải thích cách các loại công cụ kiểm thử hỗ trợ hoạt động kiểm thử"
         },
         {
+          "code": "FL-6.1.2",
+          "k_level": "K1",
+          "en": "Summarize benefits and risks of test execution and test automation tools (v3.1)",
+          "vi": "Tóm tắt lợi ích và rủi ro khi sử dụng công cụ thực thi & tự động hóa kiểm thử (v3.1)"
+        },
+        {
           "code": "FL-6.2.1",
           "k_level": "K1",
-          "en": "Recall the benefits and risks of test automation",
-          "vi": "Nhớ các lợi ích và rủi ro của tự động hóa kiểm thử"
+          "en": "Recall the benefits and risks of test automation (and main principles for selecting a tool)",
+          "vi": "Nhớ các lợi ích, rủi ro của tự động hóa kiểm thử và nguyên tắc lựa chọn công cụ"
+        },
+        {
+          "code": "FL-6.2.2",
+          "k_level": "K1",
+          "en": "State the objectives for using pilot projects to introduce tools (v3.1)",
+          "vi": "Nêu 4 mục tiêu sử dụng dự án thí điểm (Pilot Project) khi đưa công cụ vào tổ chức (v3.1)"
+        },
+        {
+          "code": "FL-6.2.3",
+          "k_level": "K1",
+          "en": "Identify the success factors for evaluation, implementation, deployment, and on-going support of test tools in an organization (v3.1)",
+          "vi": "Xác định các yếu tố thành công khi đánh giá, triển khai nhân rộng và duy trì công cụ trong tổ chức (v3.1)"
         }
       ],
       "sections": [
@@ -1771,102 +1873,174 @@
             "FL-6.1.2"
           ],
           "key_points": [
-            "Test management tools: quản lý SDLC, yêu cầu, tests, defects, cấu hình.",
-            "Static testing tools: hỗ trợ review và static analysis.",
-            "Test design & implementation tools: hỗ trợ sinh test cases, test data (data preparation tools) và test procedures.",
-            "Test execution & coverage tools: chạy test tự động và đo độ phủ.",
-            "Non-functional testing tools: kiểm thử phi chức năng khó hoặc không thể làm bằng tay.",
-            "DevOps tools: hỗ trợ delivery pipeline, theo dõi workflow, build tự động, CI/CD.",
-            "Collaboration tools: hỗ trợ giao tiếp; Scalability & deployment standardization tools (máy ảo, container Docker) chuẩn hóa và mở rộng môi trường; và mọi công cụ phụ trợ khác (kể cả spreadsheet)."
+            "6.1.1 Tám nhóm công cụ chuẩn CTFL v4.0: (1) Test management tools; (2) Static testing tools; (3) Test design & implementation tools (data preparation); (4) Test execution & coverage tools; (5) Non-functional testing tools; (6) DevOps tools (CI/CD, workflow, automated builds); (7) Collaboration tools; (8) Scalability & deployment standardization tools (máy ảo VM, container Docker) + công cụ phụ trợ khác (spreadsheet).",
+            "6.1.2 Phân biệt công cụ con hay gặp trong đề thi: Static analysis tools dành cho developer (đo cyclomatic complexity, kiểm chuẩn code, tìm biến chưa khởi tạo/dead code — KHÔNG đo được code coverage!); Test harness / unit test framework giả lập môi trường (stubs/drivers); Test comparator đối chiếu actual vs expected; Coverage tool đo % cấu trúc mã chạy động; Dynamic analysis tool tìm memory leak lúc chạy; Test management tool tổng hợp test metrics & tích hợp với các tool khác; CM tool quản lý phiên bản testware trên nhiều cấu hình môi trường."
           ],
           "blocks": [
             {
               "type": "bullets",
+              "heading_en": "6.1.1. Eight Tool Categories by Supported Activities (CTFL v4.0 — FL-6.1.1)",
+              "heading_vi": "6.1.1. Tám Nhóm Công cụ Kiểm thử theo Hoạt động Hỗ trợ (FL-6.1.1)",
               "en": [
-                "Test management tools: facilitate management of SDLC, requirements, tests, defects, configuration.",
-                "Static testing tools: support reviews and static analysis.",
-                "Test design and test implementation tools: facilitate generation of test cases, test data, and test procedures.",
-                "Test execution and test coverage tools: facilitate automated test execution and coverage measurement.",
-                "Non-functional testing tools: perform non-functional testing difficult or impossible manually.",
-                "DevOps tools: support DevOps delivery pipeline, workflow tracking, automated builds, CI/CD.",
-                "Collaboration tools: facilitate communication.",
-                "Tools supporting scalability and deployment standardization: e.g., virtual machines, containerization tools.",
-                "Any other tool that assists in testing (e.g., a spreadsheet in a testing context)."
+                "Test management tools: facilitate management of SDLC, requirements, tests, defects, configuration, and test metrics reporting (whereas standalone defect management tools track defects only).",
+                "Static testing tools: support human reviews and perform static code/model analysis.",
+                "Test design and test implementation tools: facilitate generation of test cases, test data (data preparation tools), and test procedures.",
+                "Test execution and test coverage tools: primary purpose is running automated test scripts against the test object and measuring structural coverage.",
+                "Non-functional testing tools: perform load, stress, performance, or security testing that is difficult or impossible manually (also facilitate dynamic test execution).",
+                "DevOps tools: support automated delivery pipelines, workflow tracking, automated build processes, and CI/CD (also facilitate automated test execution).",
+                "Collaboration tools: facilitate team communication and shared understanding.",
+                "Tools supporting scalability and deployment standardization: virtual machines (VMs) and containerization tools (e.g., Docker) providing identical, disposable, reproducible test environments, plus any general tool assisting testing (e.g., spreadsheets)."
               ],
               "vi": [
-                "Công cụ quản lý kiểm thử: tăng hiệu quả quản lý SDLC, yêu cầu, test cases, defects và cấu hình.",
-                "Công cụ kiểm thử tĩnh: hỗ trợ quy trình review và phân tích tĩnh (static analysis).",
-                "Công cụ thiết kế & cài đặt kiểm thử: hỗ trợ sinh test cases, dữ liệu test (test data) và test procedures.",
-                "Công cụ thực thi & đo độ phủ: hỗ trợ chạy test tự động và đo lường coverage.",
-                "Công cụ kiểm thử phi chức năng: thực hiện các bài test hiệu năng/tải/bảo mật khó làm thủ công.",
-                "Công cụ DevOps: hỗ trợ pipeline bàn giao, theo dõi luồng việc, build tự động, CI/CD.",
-                "Công cụ cộng tác (Collaboration tools): hỗ trợ giao tiếp trong nhóm.",
-                "Công cụ mở rộng & chuẩn hóa triển khai: máy ảo (VM), container (Docker).",
-                "Bất kỳ công cụ nào hỗ trợ kiểm thử (kể cả bảng tính spreadsheet dùng trong bối cảnh kiểm thử)."
+                "Công cụ quản lý kiểm thử (Test management tools): tăng hiệu quả quản lý SDLC, yêu cầu, test cases, defects, cấu hình và tổng hợp báo cáo test metrics (khác với defect management tool đơn lẻ chỉ quản lý lỗi).",
+                "Công cụ kiểm thử tĩnh (Static testing tools): hỗ trợ quy trình review và phân tích tĩnh mã nguồn/mô hình.",
+                "Công cụ thiết kế & hiện thực kiểm thử (Test design & implementation tools): hỗ trợ sinh test cases, khởi tạo dữ liệu test (data preparation tools) và test procedures.",
+                "Công cụ thực thi & đo độ phủ (Test execution & coverage tools): mục đích chính là chạy các test script tự động trên đối tượng kiểm thử và đo lường độ phủ cấu trúc.",
+                "Công cụ kiểm thử phi chức năng (Non-functional testing tools): thực hiện các bài test tải/chịu tải/hiệu năng/bảo mật khó hoặc bất khả thi nếu làm tay (cũng là nhóm hỗ trợ thực thi test).",
+                "Công cụ DevOps: hỗ trợ pipeline bàn giao, theo dõi luồng công việc (workflow), build tự động và CI/CD (cũng trực tiếp hỗ trợ thực thi test tự động).",
+                "Công cụ cộng tác (Collaboration tools): hỗ trợ giao tiếp và chia sẻ thông tin trong nhóm.",
+                "Công cụ mở rộng & chuẩn hóa triển khai: máy ảo (VM), container (Docker) tạo môi trường đồng nhất, tái lập được theo nhu cầu, cùng mọi công cụ phụ trợ khác (như bảng tính spreadsheet)."
+              ]
+            },
+            {
+              "type": "bullets",
+              "heading_en": "6.1.2. Specific Sub-Tools & Classic Exam Distinctions",
+              "heading_vi": "6.1.2. Phân biệt Chi tiết các Công cụ Con & Lưu ý Đề thi",
+              "en": [
+                "Static analysis tools: Most suitable for developers; measure code complexity (cyclomatic complexity), check coding standard compliance, and spot pattern defects (dead code, undefined variables). They CANNOT measure code coverage, and non-blocking static/compiler warnings must NEVER be ignored.",
+                "Test harnesses & unit test frameworks: Simulate the operational environment in which a component runs using stubs and drivers.",
+                "Test comparators: Automatically compare actual outputs/files/databases with expected results.",
+                "Coverage measurement tools vs. Dynamic analysis tools: Coverage tools measure % of code structures (statements, branches) exercised during execution; dynamic analysis tools find runtime defects such as memory leaks and pointer errors while software runs.",
+                "Configuration management (CM) tools: Necessary for storing and versioning testware/software across multiple hardware, OS, compiler, or browser configurations; test management tools should interface with CM, requirements, and execution tools."
+              ],
+              "vi": [
+                "Static analysis tools (Công cụ phân tích tĩnh): Phù hợp nhất cho developer; đo độ phức tạp mã (cyclomatic complexity), kiểm tra tuân thủ chuẩn lập trình, bắt lỗi mẫu (dead code, biến chưa gán giá trị). Lưu ý: KHÔNG THỂ đo code coverage (độ phủ mã chỉ đo khi chạy động), và TUYỆT ĐỐI không phớt lờ các cảnh báo (warnings) dù mã vẫn biên dịch được.",
+                "Test harnesses & unit test frameworks: Giả lập môi trường vận hành của thành phần cần test thông qua các bộ phận giả lập stubs và drivers.",
+                "Test comparators: Tự động đối chiếu kết quả đầu ra/tệp/CSDL thực tế với kết quả kỳ vọng.",
+                "Coverage tools vs. Dynamic analysis tools: Coverage tool đo tỷ lệ % cấu trúc mã (statement, branch) đã được thực thi; Dynamic analysis tool phát hiện lỗi thời gian chạy như rò rỉ bộ nhớ (memory leaks) khi phần mềm đang chạy.",
+                "Configuration management (CM) tools: Bắt buộc để lưu trữ và quản lý phiên bản testware gắn với từng cấu hình phần cứng/HĐH/trình duyệt; Test management tool nên kết nối (interface) với các công cụ CM, quản lý yêu cầu và thực thi test."
               ]
             }
           ]
         },
         {
           "section": "6.2",
-          "title": "Lợi ích và Rủi ro của Tự động hóa Kiểm thử",
-          "title_en": "6.2. Benefits and Risks of Test Automation",
-          "title_vi": "6.2. Lợi ích và Rủi ro của Test Automation",
+          "title": "Lợi ích, Rủi ro, Triển khai Thí điểm (Pilot), Nhân rộng & Chiến lược Test Automation",
+          "title_en": "6.2. Benefits, Risks, Tool Selection, Pilot Projects, Rollout & Automation Scripting (6.2.1 – 6.2.4)",
+          "title_vi": "6.2. Lợi ích, Rủi ro, Triển khai Pilot, Nhân rộng & Chiến lược Tự động hóa (6.2.1 – 6.2.4)",
           "learning_objectives": [
             "FL-6.2.1",
             "FL-6.2.2",
             "FL-6.2.3"
           ],
           "key_points": [
-            "Mua công cụ chưa đảm bảo thành công; luôn cần nỗ lực triển khai, bảo trì và đào tạo.",
-            "Lợi ích: (1) Tiết kiệm thời gian giảm việc thủ công lặp lại; (2) Ngăn lỗi con người nhờ tính nhất quán & lặp lại; (3) Đánh giá khách quan hơn & đo chỉ số quá phức tạp với người; (4) Truy cập số liệu báo cáo dễ hơn (thống kê, biểu đồ, failure rates, duration); (5) Giảm thời gian chạy -> phát hiện lỗi sớm, phản hồi nhanh, time-to-market nhanh hơn; (6) Có thêm thời gian thiết kế test mới sâu và hiệu quả hơn.",
-            "Rủi ro: (1) Kỳ vọng phi thực tế về lợi ích công cụ; (2) Ước lượng sai thời gian/chi phí/công sức triển khai và BẢO TRÌ test script; (3) Dùng công cụ khi test thủ công phù hợp hơn; (4) Quá phụ thuộc vào công cụ (quên tư duy phản biện của con người); (5) Phụ thuộc nhà cung cấp (phá sản, ngừng hỗ trợ, hỗ trợ kém); (6) Dùng mã nguồn mở bị bỏ rơi hoặc cập nhật liên tục gây gãy; (7) Công cụ không tương thích nền tảng phát triển; (8) Không tuân thủ yêu cầu pháp lý/tiêu chuẩn an toàn."
+            "6.2.1 Lợi ích & Rủi ro (FL-6.2.1): Tiết kiệm giờ chạy lặp lại, nhất quán/ngừa lỗi thao tác con người, đo độ phủ phức tạp khách quan, phản hồi nhanh, giải phóng giờ thiết kế test sâu. Lưu ý: Thực thi (execution) nhanh hơn nhưng hiện thực script (implementation) lâu hơn; đo độ phủ khách quan KHÔNG tự làm tăng độ phủ; không thể sinh test nếu thiếu test basis. Rủi ro: kỳ vọng ảo, đánh giá thấp công sức BẢO TRÌ testware, ỷ lại công cụ quên tư duy phản biện, phụ thuộc vendor/open-source ngừng hỗ trợ, không tương thích nền tảng, vi phạm chuẩn an toàn/pháp lý.",
+            "6.2.2 Nguyên tắc chọn công cụ & Dự án thí điểm — Pilot Project (FL-6.2.2): Nguyên tắc vàng 'Quy trình trước – Công cụ sau' (phân tích quy trình hiện tại trước rồi mới tìm công cụ hỗ trợ). Bốn mục tiêu chuẩn của Pilot Project: (1) Học hiểu sâu công cụ; (2) Đánh giá độ khớp với quy trình hiện có & điểm cần sửa; (3) Quyết định cách chuẩn để dùng, quản lý, lưu trữ, bảo trì công cụ & test assets; (4) Đánh giá lợi ích có đạt được với chi phí hợp lý không.",
+            "6.2.3 Yếu tố thành công khi triển khai & nhân rộng công cụ (FL-6.2.3): Tuân thủ lộ trình 6 bước: Pilot project -> Điều chỉnh quy trình -> Đào tạo (Training) -> Triển khai tăng dần từng bước (Stepwise / Incremental rollout) -> Huấn luyện kèm cặp (Coaching / Mentoring) -> Theo dõi chi phí, lợi ích & bài học từ các dự án đầu. CẤM tung đồng loạt cho tất cả các nhóm cùng lúc (big-bang).",
+            "6.2.4 Kỹ thuật viết kịch bản tự động hóa, Bảo trì Testware & ROI: Tách dữ liệu khỏi script (Data-driven testing) và tách cả từ khóa hành động nghiệp vụ + dữ liệu khỏi script (Keyword-driven testing) để dễ bảo trì hơn Capture/Playback thô; kiểm soát phiên bản test assets; tính toán ROI phức tạp do phải gộp chi phí bản quyền, đào tạo, viết script và bảo trì dài hạn."
           ],
           "blocks": [
             {
               "type": "bullets",
-              "heading_en": "Potential Benefits of Test Automation",
-              "heading_vi": "Lợi ích tiềm năng của Test Automation",
+              "heading_en": "6.2.1a. Potential Benefits of Test Automation (FL-6.2.1 / FL-6.1.2)",
+              "heading_vi": "6.2.1a. Lợi ích tiềm năng của Test Automation (FL-6.2.1 / FL-6.1.2)",
               "en": [
-                "Time saved by reducing repetitive manual work (regression tests, re-entering data, comparing results, coding standards).",
-                "Prevention of simple human errors through greater consistency and repeatability.",
-                "More objective assessment (e.g., coverage) and measures too complicated for humans to determine.",
-                "Easier access to testing information (statistics, graphs, failure rates, test execution duration).",
-                "Reduced test execution times providing earlier defect detection, faster feedback, and faster time to market.",
-                "More time for testers to design new, deeper, and more effective tests."
+                "Time saved by reducing repetitive manual work (running regression tests, re-entering identical test data, comparing expected vs. actual results, checking coding standards).",
+                "Prevention of simple human errors through greater consistency and repeatability (tests run in the exact same order and frequency every time).",
+                "More objective assessment (e.g., coverage) and providing measures too complicated for humans to derive (Note: objective measurement alone does NOT increase coverage — testers must write new tests; and tools CANNOT generate tests without access to the test basis or from code alone).",
+                "Easier access to testing information to support management and reporting (statistics, graphs, failure rates, test execution duration).",
+                "Reduced test execution times providing earlier defect detection, faster feedback, and faster time to market (Note: test EXECUTION is faster, whereas test IMPLEMENTATION / script creation takes MORE initial effort than manual testing).",
+                "More time in each iteration for testers to design new, deeper, and more effective manual/exploratory tests."
               ],
               "vi": [
-                "Tiết kiệm thời gian nhờ giảm việc thủ công lặp lại (chạy regression, nhập lại dữ liệu, so sánh kết quả, kiểm tra chuẩn code).",
-                "Ngăn ngừa sai sót đơn giản của con người nhờ tính nhất quán và khả năng lặp lại chính xác.",
-                "Đánh giá khách quan hơn (như độ phủ) và cung cấp các phép đo quá phức tạp để con người tự tính.",
-                "Dễ dàng truy cập dữ liệu phục vụ quản lý & báo cáo (thống kê, biểu đồ, tỷ lệ fail, thời gian chạy).",
-                "Giảm thời gian thực thi giúp phát hiện lỗi sớm hơn, phản hồi nhanh hơn và ra thị trường nhanh hơn.",
-                "Giúp tester có thêm thời gian thiết kế các bài test mới, sâu sắc và hiệu quả hơn."
+                "Tiết kiệm thời gian nhờ giảm việc thủ công lặp lại (chạy lại bộ hồi quy, nhập lại cùng dữ liệu, đối chiếu kết quả, kiểm tra chuẩn code).",
+                "Ngăn ngừa sai sót đơn giản của con người nhờ tính nhất quán và khả năng lặp lại cao hơn (luôn chạy đúng thứ tự, tần suất và dữ liệu).",
+                "Đánh giá khách quan hơn và cung cấp các phép đo độ phủ quá phức tạp để con người tự tính (Lưu ý bẫy đề: đo khách quan KHÔNG tự làm tăng độ phủ; và công cụ KHÔNG THỂ sinh test case nếu không tiếp cận test basis hoặc chỉ đọc mã nguồn).",
+                "Dễ dàng truy cập thông tin phục vụ quản lý & báo cáo (thống kê, biểu đồ, tỷ lệ lỗi, thời lượng chạy).",
+                "Rút ngắn thời gian thực thi (test execution nhanh hơn) giúp phát hiện lỗi sớm, phản hồi nhanh và ra thị trường nhanh hơn (Lưu ý: khâu viết/hiện thực script — test implementation — lại tốn NHIỀU thời gian ban đầu hơn test tay).",
+                "Giải phóng thời gian trong mỗi vòng lặp để tester thiết kế các bài kiểm thử mới, sâu sắc và hiệu quả hơn."
               ]
             },
             {
               "type": "bullets",
-              "heading_en": "Potential Risks of Test Automation",
-              "heading_vi": "Rủi ro tiềm ẩn của Test Automation",
+              "heading_en": "6.2.1b. Potential Risks of Test Automation (FL-6.2.1 / FL-6.1.2)",
+              "heading_vi": "6.2.1b. Rủi ro tiềm ẩn của Test Automation (FL-6.2.1 / FL-6.1.2)",
               "en": [
-                "Unrealistic expectations about tool benefits (functionality and ease of use).",
-                "Inaccurate estimations of time, costs, and effort to introduce the tool, maintain test scripts, and change manual processes.",
-                "Using a test tool when manual testing is more appropriate.",
-                "Relying on a tool too much, e.g., ignoring human critical thinking.",
-                "Dependency on tool vendor (going out of business, retiring/selling tool, poor support).",
-                "Using open-source software that may be abandoned or require frequent internal component updates.",
-                "Automation tool incompatible with the development platform.",
-                "Choosing an unsuitable tool that fails to comply with regulatory requirements or safety standards."
+                "Unrealistic expectations about the benefits of a tool (including functionality and ease of use).",
+                "Inaccurate estimations of time, costs, and effort required to introduce a tool, maintain test scripts/testware, and change the existing manual test process.",
+                "Using a test tool when manual testing is more appropriate (e.g., automating unstable brand-new UI features or one-off usability checks).",
+                "Relying on a tool too much — e.g., ignoring the need for human critical thinking when analyzing test results (and testing responsibility is NEVER shared with the tool vendor).",
+                "Dependency on the tool vendor, which may go out of business, retire the tool, sell it to another vendor, or provide poor support/upgrades.",
+                "Using open-source software that may be abandoned (no further updates) or whose internal components require frequent updates.",
+                "The automation tool is not compatible with the development platform (unable to pass inputs or retrieve outputs from the test object).",
+                "Choosing an unsuitable tool that does not comply with regulatory requirements or safety standards, or neglecting version control of test assets inside the tool."
               ],
               "vi": [
-                "Kỳ vọng phi thực tế về tính năng và sự dễ dùng của công cụ.",
-                "Ước lượng thiếu chính xác thời gian, chi phí, công sức triển khai, bảo trì test script và thay đổi quy trình thủ công.",
-                "Lạm dụng công cụ trong khi kiểm thử thủ công phù hợp hơn.",
-                "Quá phụ thuộc vào công cụ, xem nhẹ tư duy phản biện của con người.",
-                "Phụ thuộc nhà cung cấp (phá sản, khai tử/bán công cụ, hỗ trợ chậm).",
-                "Phần mềm mã nguồn mở có nguy cơ bị ngừng phát triển hoặc phải cập nhật thành phần quá thường xuyên.",
-                "Công cụ tự động hóa không tương thích với nền tảng phát triển.",
-                "Chọn công cụ không tuân thủ các quy định pháp lý hoặc tiêu chuẩn an toàn."
+                "Kỳ vọng phi thực tế về lợi ích của công cụ (cả về tính năng lẫn độ dễ sử dụng).",
+                "Ước lượng sai thời gian, chi phí và công sức cần thiết để đưa công cụ vào, BẢO TRÌ test scripts/testware và thay đổi quy trình kiểm thử thủ công hiện có.",
+                "Dùng công cụ tự động khi kiểm thử thủ công phù hợp hơn (vd: cố tự động hóa tính năng giao diện mới tinh chưa ổn định).",
+                "Quá ỷ lại vào công cụ — xem nhẹ tư duy phản biện của con người khi phân tích kết quả test (trách nhiệm kiểm thử vẫn thuộc đội dự án, KHÔNG chia sẻ cho nhà cung cấp tool).",
+                "Phụ thuộc vào nhà cung cấp công cụ (phá sản, khai tử/ngừng hỗ trợ công cụ trong tương lai, bán cho bên khác hoặc hỗ trợ kém).",
+                "Dùng phần mềm mã nguồn mở có nguy cơ bị bỏ rơi (ngừng cập nhật) hoặc các thành phần nội bộ đòi hỏi cập nhật liên tục gây gãy script.",
+                "Công cụ tự động hóa không tương thích với nền tảng phát triển (không thể truyền đầu vào hoặc đọc kết quả đầu ra từ đối tượng kiểm thử).",
+                "Chọn công cụ không đáp ứng yêu cầu pháp lý/tiêu chuẩn an toàn, hoặc sao nhãng quản lý phiên bản (version control) các tài sản test bên trong công cụ."
+              ]
+            },
+            {
+              "type": "bullets",
+              "heading_en": "6.2.2. Tool Selection Principles & Pilot Project Objectives (FL-6.2.2)",
+              "heading_vi": "6.2.2. Nguyên tắc Lựa chọn Công cụ & 4 Mục tiêu của Dự án Thí điểm — Pilot Project (FL-6.2.2)",
+              "en": [
+                "'Process First, Tool Second' Golden Rule: Perform an analysis of the organization's current test process FIRST (strengths, weaknesses, maturity) and then assess whether tool support can improve it — introducing a tool will NEVER force a chaotic process to become good.",
+                "Pre-pilot selection criteria: Define clear tool requirements, check compatibility with technology stack & existing tools (avoiding tool duplication), evaluate vendor support/training, licensing vs. open-source vs. custom build, and estimate initial & ongoing costs.",
+                "Pilot Project Goal 1: Learn more details about the tool (strengths, weaknesses, technical capabilities in practice).",
+                "Pilot Project Goal 2: Evaluate how the tool fits with existing processes and practices, and determine what would need to change.",
+                "Pilot Project Goal 3: Decide on standard ways of using, managing, storing, and maintaining the tool and the test assets (naming conventions, modularity, version control).",
+                "Pilot Project Goal 4: Assess whether the expected benefits will be achieved at reasonable cost (validating the ROI business case before organization-wide rollout)."
+              ],
+              "vi": [
+                "Nguyên tắc vàng 'Quy trình trước – Công cụ sau': Phải phân tích quy trình kiểm thử hiện tại của tổ chức TRƯỚC (điểm mạnh, điểm yếu, độ trưởng thành) rồi mới đánh giá liệu công cụ có hỗ trợ cải thiện được không — công cụ KHÔNG BAO GIỜ tự ép một quy trình yếu kém trở thành quy trình tốt.",
+                "Tiêu chí lựa chọn trước Pilot: Xác định rõ yêu cầu tính năng, kiểm tra tương thích công nghệ và tránh trùng lặp công cụ sẵn có, đánh giá năng lực hỗ trợ/đào tạo của vendor, mô hình cấp phép (thương mại, mã nguồn mở, tự viết) và ước tính chi phí.",
+                "Mục tiêu Pilot Project 1: Học và hiểu sâu chi tiết về công cụ (ưu nhược điểm thực tế không thấy rõ trên tài liệu quảng cáo).",
+                "Mục tiêu Pilot Project 2: Đánh giá mức độ công cụ khớp với quy trình và thực hành hiện có, xác định những gì cần thay đổi.",
+                "Mục tiêu Pilot Project 3: Quyết định cách thức chuẩn hóa để sử dụng, quản lý, lưu trữ và bảo trì công cụ cùng các tài sản kiểm thử (test assets, quy ước đặt tên, cấu trúc thư mục, quản lý phiên bản).",
+                "Mục tiêu Pilot Project 4: Đánh giá liệu các lợi ích kỳ vọng có đạt được với mức chi phí hợp lý hay không (thẩm định bài toán chi phí – lợi ích trước khi nhân rộng)."
+              ]
+            },
+            {
+              "type": "bullets",
+              "heading_en": "6.2.3. Success Factors for Tool Deployment & Organization-Wide Rollout (FL-6.2.3)",
+              "heading_vi": "6.2.3. Các Yếu tố Thành công khi Triển khai & Nhân rộng Công cụ trong Tổ chức (FL-6.2.3)",
+              "en": [
+                "Recommended 6-Step Rollout Lifecycle: (1) Run Pilot project -> (2) Adapt and improve processes to fit tool usage -> (3) Provide training for users -> (4) Roll out incrementally (stepwise introduction) to the rest of the organization -> (5) Provide ongoing coaching and mentoring -> (6) Follow up on actual costs, benefits, and metrics.",
+                "Define clear usage guidelines and internal standards based on findings from the pilot project.",
+                "Collect usage information and lessons learned from early projects to continuously improve how the tool is used.",
+                "Major NEGATIVE Factor (Classic Exam Trap): Introducing the tool to ALL test teams across the organization simultaneously ('big-bang rollout') overloads support, amplifies Resistance/mistakes, and undermines deployment success!"
+              ],
+              "vi": [
+                "Chuỗi 6 bước chuẩn khi đưa công cụ vào tổ chức: (1) Thực hiện Dự án thí điểm (Pilot project) -> (2) Điều chỉnh & cải tiến quy trình cho khớp với công cụ (Adaptation of processes) -> (3) Đào tạo người dùng mới (Training) -> (4) Triển khai tăng dần từng bước (Stepwise / Incremental introduction) sang các nhóm còn lại -> (5) Huấn luyện, kèm cặp liên tục (Coaching & Mentoring) -> (6) Theo dõi sát chi phí và lợi ích thực tế (Follow-up of costs & benefits).",
+                "Ban hành hướng dẫn sử dụng chuẩn (usage guidelines) dựa trên kết quả chuẩn hóa từ dự án Pilot.",
+                "Thu thập dữ liệu sử dụng thực tế và bài học kinh nghiệm từ các dự án áp dụng đầu tiên để liên tục tối ưu cách dùng công cụ.",
+                "Yếu tố TIÊU CỰC gây thất bại (Bẫy đề thi kinh điển): Đưa công cụ áp dụng cho TẤT CẢ các nhóm kiểm thử trong tổ chức cùng một lúc (Big-bang rollout) sẽ gây quá tải hỗ trợ và dẫn đến thất bại!"
+              ]
+            },
+            {
+              "type": "bullets",
+              "heading_en": "6.2.4. Automation Scripting Approaches (Capture/Playback, Data-Driven, Keyword-Driven), Maintenance & ROI",
+              "heading_vi": "6.2.4. Kỹ thuật Kịch bản Tự động hóa (Capture/Playback, Data-Driven, Keyword-Driven), Bảo trì & Tính ROI",
+              "en": [
+                "Capture/Playback (Linear scripting): Records manual UI actions directly into scripts containing hard-coded inputs and sequences; easy to start, but fragile and costly to maintain whenever the UI changes (unsuitable for unstable new features).",
+                "Data-Driven Testing: Separates test inputs and expected results from the test script (storing them in an external spreadsheet/table/file) so the SAME control script can run repeatedly across many different data sets.",
+                "Keyword-Driven Testing: Separates both high-level domain action keywords (e.g., 'Login', 'Create_Order') AND test data from the underlying tool script; minimizes maintenance effort when the application changes (update only one keyword handler) and enables non-programmers/domain experts to design automated tests.",
+                "Testware Maintenance & Expected Results: Automated tests MUST verify expected results automatically via comparators/assertions (never leave expected results outside only for manual checking) and all test scripts/data must be kept under strict version control.",
+                "Return on Investment (ROI) Calculation: Determining automation ROI is tricky (NOT easy) — upfront investment (licenses, environment setup, process adaptation, training, script creation) + ongoing testware maintenance must be weighed against recurring savings from repeated automated execution over the product's lifetime."
+              ],
+              "vi": [
+                "Capture/Playback (Ghi – Phát lại tuyến tính): Ghi trực tiếp thao tác tay thành script chứa cứng dữ liệu và trình tự bấm; dễ khởi tạo lúc đầu nhưng cực kỳ dễ gãy và tốn công sửa khi giao diện thay đổi (không nên tự động hóa ngay tính năng mới chưa ổn định).",
+                "Data-Driven Testing (Kiểm thử hướng dữ liệu): Tách dữ liệu đầu vào và kết quả kỳ vọng ra khỏi script điều khiển (lưu vào bảng tính/tệp riêng), giúp CÙNG MỘT SCRIPT chạy lặp lại với nhiều bộ dữ liệu khác nhau.",
+                "Keyword-Driven Testing (Kiểm thử hướng từ khóa): Tách cả từ khóa hành động nghiệp vụ (vd: 'Đăng_nhập', 'Tạo_đơn') VÀ dữ liệu ra khỏi script thông dịch của công cụ; khi ứng dụng đổi chỉ cần cập nhật một nơi xử lý từ khóa, đồng thời người không rành lập trình vẫn thiết kế được kịch bản.",
+                "Bảo trì Testware & Đối chiếu Kết quả: Công cụ tự động phải tích hợp kiểm chứng kết quả mong đợi tự động (không tách expected results ra ngoài để tester tự dò tay) và mọi script/dữ liệu phải được quản lý phiên bản (version control) chặt chẽ.",
+                "Bài toán hoàn vốn ROI (Return on Investment): Tính ROI của tự động hóa rất phức tạp (KHÔNG hề dễ) — phải cân đối toàn bộ chi phí đầu tư ban đầu (mua tool, dựng môi trường, đào tạo, viết script) + chi phí bảo trì định kỳ so với phần công sức thực thi thủ công tiết kiệm được qua nhiều chu kỳ chạy."
               ]
             }
           ]

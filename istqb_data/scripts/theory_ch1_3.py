@@ -381,7 +381,13 @@ CHAPTERS_1_TO_3 = [
             {"code": "FL-2.2.1", "k_level": "K2", "en": "Distinguish the different test levels", "vi": "Phân biệt các cấp độ kiểm thử khác nhau"},
             {"code": "FL-2.2.2", "k_level": "K2", "en": "Distinguish the different test types", "vi": "Phân biệt các loại hình kiểm thử khác nhau"},
             {"code": "FL-2.2.3", "k_level": "K2", "en": "Distinguish confirmation testing from regression testing", "vi": "Phân biệt kiểm thử xác nhận (confirmation) và hồi quy (regression)"},
+            {"code": "FL-2.2.4", "k_level": "K2", "en": "Summarize the different forms of acceptance testing (UAT, OAT, Contractual/Regulatory, Alpha & Beta)", "vi": "Tóm tắt các hình thức kiểm thử chấp nhận (UAT, OAT, Hợp đồng/Pháp lý, Alpha & Beta)"},
             {"code": "FL-2.3.1", "k_level": "K2", "en": "Summarize maintenance testing and its triggers", "vi": "Tóm tắt kiểm thử bảo trì và các tác nhân kích hoạt"},
+            {"code": "FL-2.3.2", "k_level": "K1", "en": "Recognize that non-functional tests evaluate 'how well' the system behaves across test levels (v3.1)", "vi": "Nhận biết các loại kiểm thử phi chức năng đánh giá 'hệ thống hoạt động tốt thế nào' (v3.1)"},
+            {"code": "FL-2.3.4", "k_level": "K2", "en": "Compare change-related confirmation and regression testing purposes (v3.1)", "vi": "Đối chiếu mục đích của kiểm thử xác nhận và hồi quy liên quan đến thay đổi (v3.1)"},
+            {"code": "FL-2.3.5", "k_level": "K2", "en": "Explain why functional, non-functional, and white-box test types apply at any test level (v3.1)", "vi": "Giải thích vì sao các loại hình kiểm thử áp dụng được ở mọi cấp độ kiểm thử (v3.1)"},
+            {"code": "FL-2.4.1", "k_level": "K2", "en": "Summarize triggers and scope factors for maintenance testing (v3.1)", "vi": "Tóm tắt tác nhân kích hoạt và yếu tố quyết định phạm vi kiểm thử bảo trì (v3.1)"},
+            {"code": "FL-2.4.2", "k_level": "K2", "en": "Describe the role of impact analysis in maintenance testing (v3.1)", "vi": "Mô tả vai trò của phân tích tác động (impact analysis) trong kiểm thử bảo trì (v3.1)"},
         ],
         "sections": [
             {
