@@ -189,11 +189,39 @@ router.get("/", requireAuth, async (req: Request, res: Response) => {
         { $project: hiddenProjection },
       ]);
     } else {
-      items = await Question.find(filter, hiddenProjection)
-        .sort({ source_exam: 1, question_number: 1 })
-        .skip((pg - 1) * lim)
-        .limit(lim)
-        .lean();
+      const parseChapterNum = (ch?: string | null): number => {
+        const m = String(ch || "").match(/\d+/);
+        return m ? parseInt(m[0], 10) : 999;
+      };
+      const parseLoParts = (lo?: string | null): [number, number, number] => {
+        const m = String(lo || "").match(/(\d+)\.(\d+)\.(\d+)/);
+        return m ? [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)] : [999, 999, 999];
+      };
+
+      const allMatching = await Question.find(filter, hiddenProjection).lean();
+      allMatching.sort((a, b) => {
+        if (!source_exam) {
+          const chDiff = parseChapterNum(a.chapter) - parseChapterNum(b.chapter);
+          if (chDiff !== 0) return chDiff;
+
+          const loA = parseLoParts(a.learning_objective);
+          const loB = parseLoParts(b.learning_objective);
+          for (let i = 0; i < 3; i++) {
+            if (loA[i] !== loB[i]) return loA[i] - loB[i];
+          }
+        }
+
+        const examDiff = String(a.source_exam || "").localeCompare(String(b.source_exam || ""));
+        if (examDiff !== 0) return examDiff;
+
+        return String(a.question_number || "").localeCompare(
+          String(b.question_number || ""),
+          undefined,
+          { numeric: true, sensitivity: "base" }
+        );
+      });
+
+      items = allMatching.slice((pg - 1) * lim, pg * lim);
     }
 
     res.json({ total, page: pg, limit: lim, questions: items });
