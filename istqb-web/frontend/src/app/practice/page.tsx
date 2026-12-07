@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Eye,
+  EyeOff,
   Filter,
   RotateCcw,
   Shuffle,
@@ -46,6 +48,7 @@ interface PartTarget {
 
 interface AnswerCheckResp {
   isCorrect: boolean;
+  revealedOnly?: boolean;
   correct_answers: string[];
   explanation?: string | null;
   explanation_vi?: string | null;
@@ -112,6 +115,7 @@ function PracticeContent() {
   const [selectedMap, setSelectedMap] = useState<Record<string, string[]>>({});
   const [revealedMap, setRevealedMap] = useState<Record<string, AnswerCheckResp>>({});
   const [revealingId, setRevealingId] = useState<string | null>(null);
+  const [revealingAll, setRevealingAll] = useState(false);
   const [bookmarkedMap, setBookmarkedMap] = useState<Record<string, boolean>>({});
   const [notesMap, setNotesMap] = useState<Record<string, string>>({});
   const [theoryLo, setTheoryLo] = useState<string | null>(null);
@@ -333,7 +337,7 @@ function PracticeContent() {
       return rawQuestions.filter((q) => Boolean(revealedMap[q.id]));
     }
     if (statusFilter === "wrong") {
-      return rawQuestions.filter((q) => revealedMap[q.id] && !revealedMap[q.id].isCorrect);
+      return rawQuestions.filter((q) => revealedMap[q.id] && !revealedMap[q.id].revealedOnly && !revealedMap[q.id].isCorrect);
     }
     return rawQuestions;
   }, [rawQuestions, revealedMap, statusFilter]);
@@ -419,7 +423,7 @@ function PracticeContent() {
     });
     setRevealedMap((prev) => {
       const old = prev[qId];
-      if (old) {
+      if (old && !old.revealedOnly) {
         setSessionStats((st) => ({
           correct: old.isCorrect ? Math.max(0, st.correct - 1) : st.correct,
           wrong: !old.isCorrect ? Math.max(0, st.wrong - 1) : st.wrong,
@@ -499,6 +503,71 @@ function PracticeContent() {
       setRevealingId(null);
     }
   }, [current, revealedMap, selectedMap, meta, rawQuestions, theoryChapters, completedItems, markItemsCompleted]);
+
+  const handleRevealAllAnswers = useCallback(async () => {
+    const unrevealedIds = questions.filter((q) => !revealedMap[q.id]).map((q) => q.id);
+    if (unrevealedIds.length === 0) return;
+
+    setRevealingAll(true);
+    try {
+      const res = await apiFetch<{
+        answers: Record<
+          string,
+          {
+            correct_answers: string[];
+            explanation?: string | null;
+            explanation_vi?: string | null;
+            explanation_images?: string[];
+          }
+        >;
+      }>("/api/practice/reveal-all", {
+        method: "POST",
+        body: JSON.stringify({ questionIds: unrevealedIds }),
+      });
+
+      if (statusFilter === "unanswered") {
+        setStatusFilter("all");
+      }
+      setRevealedMap((prev) => {
+        const next = { ...prev };
+        for (const id of unrevealedIds) {
+          const ans = res.answers?.[id];
+          if (!ans || next[id]) continue;
+          const picked = selectedMap[id] || [];
+          const hasPicked = picked.length > 0;
+          const s = [...new Set(picked.map((x) => x.toLowerCase()))].sort();
+          const c = [...new Set((ans.correct_answers || []).map((x) => x.toLowerCase()))].sort();
+          const isCorrect = hasPicked && s.length === c.length && s.every((v, i) => v === c[i]);
+          next[id] = {
+            isCorrect,
+            revealedOnly: true,
+            correct_answers: ans.correct_answers,
+            explanation: ans.explanation,
+            explanation_vi: ans.explanation_vi,
+            explanation_images: ans.explanation_images,
+          };
+        }
+        return next;
+      });
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Không thể tải tất cả đáp án.");
+    } finally {
+      setRevealingAll(false);
+    }
+  }, [questions, revealedMap, selectedMap, statusFilter]);
+
+  const handleHideRevealedOnly = useCallback(() => {
+    const visibleIds = new Set(questions.map((q) => q.id));
+    setRevealedMap((prev) => {
+      const next = { ...prev };
+      for (const id of visibleIds) {
+        if (next[id]?.revealedOnly) {
+          delete next[id];
+        }
+      }
+      return next;
+    });
+  }, [questions]);
 
   const handleResetCurrentPart = useCallback(() => {
     const qIds = new Set(rawQuestions.map((q) => q.id));
@@ -761,8 +830,10 @@ function PracticeContent() {
   const partAnsweredCount = rawQuestions.filter((q) => Boolean(revealedMap[q.id])).length;
   const partCorrectCount = rawQuestions.filter((q) => revealedMap[q.id]?.isCorrect).length;
   const partWrongCount = rawQuestions.filter(
-    (q) => revealedMap[q.id] && !revealedMap[q.id].isCorrect
+    (q) => revealedMap[q.id] && !revealedMap[q.id].revealedOnly && !revealedMap[q.id].isCorrect
   ).length;
+  const unrevealedVisibleCount = questions.filter((q) => !revealedMap[q.id]).length;
+  const revealedOnlyVisibleCount = questions.filter((q) => Boolean(revealedMap[q.id]?.revealedOnly)).length;
   const partUnansweredCount = rawQuestions.length - partAnsweredCount;
   const showPartCompletionBanner =
     rawQuestions.length > 0 &&
@@ -785,12 +856,34 @@ function PracticeContent() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold dark:border-slate-800 dark:bg-slate-900">
               <span className="text-emerald-600">Đúng: {sessionStats.correct}</span>
               <span className="text-slate-300">|</span>
               <span className="text-rose-600">Sai: {sessionStats.wrong}</span>
             </div>
+            {questions.length > 0 && unrevealedVisibleCount > 0 && (
+              <button
+                type="button"
+                disabled={revealingAll}
+                onClick={handleRevealAllAnswers}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 disabled:opacity-50 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
+                title={`Hiện đáp án của ${unrevealedVisibleCount} câu chưa mở`}
+              >
+                <Eye className="h-3.5 w-3.5" />
+                {revealingAll ? "Đang mở đáp án..." : "Hiện tất cả đáp án"}
+              </button>
+            )}
+            {questions.length > 0 && unrevealedVisibleCount === 0 && revealedOnlyVisibleCount > 0 && (
+              <button
+                type="button"
+                onClick={handleHideRevealedOnly}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                title="Ẩn các đáp án đã mở nhanh"
+              >
+                <EyeOff className="h-3.5 w-3.5" /> Ẩn đáp án đã mở
+              </button>
+            )}
             <button
               type="button"
               onClick={handleResetSession}
@@ -999,15 +1092,37 @@ function PracticeContent() {
                 ))}
               </div>
 
-              {partAnsweredCount > 0 && (
-                <button
-                  type="button"
-                  onClick={handleResetCurrentPart}
-                  className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 transition hover:bg-amber-500 hover:text-white dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-300"
-                >
-                  <RotateCcw className="h-3 w-3" /> Làm lại mục đang chọn ({partAnsweredCount} câu)
-                </button>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {unrevealedVisibleCount > 0 && (
+                  <button
+                    type="button"
+                    disabled={revealingAll}
+                    onClick={handleRevealAllAnswers}
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white disabled:opacity-50 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                  >
+                    <Eye className="h-3 w-3" />
+                    {revealingAll ? "Đang mở đáp án..." : `Hiện tất cả đáp án (${unrevealedVisibleCount})`}
+                  </button>
+                )}
+                {unrevealedVisibleCount === 0 && revealedOnlyVisibleCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleHideRevealedOnly}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    <EyeOff className="h-3 w-3" /> Ẩn đáp án đã mở
+                  </button>
+                )}
+                {partAnsweredCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleResetCurrentPart}
+                    className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 transition hover:bg-amber-500 hover:text-white dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-300"
+                  >
+                    <RotateCcw className="h-3 w-3" /> Làm lại mục đang chọn ({partAnsweredCount} câu)
+                  </button>
+                )}
+              </div>
             </div>
           )}
 

@@ -96,6 +96,52 @@ router.post("/practice/answer", requireAuth, async (req: AuthRequest, res: Respo
   }
 });
 
+// Reveal answers & explanations for multiple practice questions without recording mistakes
+router.post("/practice/reveal-all", requireAuth, async (req: AuthRequest, res: Response) => {
+  try {
+    const { questionIds } = req.body as { questionIds?: unknown };
+    if (!Array.isArray(questionIds)) {
+      res.status(400).json({ error: "Thiếu danh sách questionIds." });
+      return;
+    }
+
+    const ids = [...new Set(questionIds.filter((id): id is string => typeof id === "string" && id.trim().length > 0))].slice(0, 1000);
+    if (ids.length === 0) {
+      res.json({ answers: {} });
+      return;
+    }
+
+    const questions = await Question.find({ id: { $in: ids } })
+      .select("id correct_answers explanation explanation_vi explanation_images learning_objective knowledge")
+      .lean();
+
+    const answers: Record<string, {
+      correct_answers: string[];
+      explanation?: string | null;
+      explanation_vi?: string | null;
+      explanation_images?: string[];
+      learning_objective?: string | null;
+      knowledge?: string | null;
+    }> = {};
+
+    for (const q of questions) {
+      answers[q.id] = {
+        correct_answers: q.correct_answers,
+        explanation: q.explanation,
+        explanation_vi: q.explanation_vi,
+        explanation_images: q.explanation_images,
+        learning_objective: q.learning_objective,
+        knowledge: q.knowledge,
+      };
+    }
+
+    res.json({ answers });
+  } catch (err) {
+    console.error("[PRACTICE] reveal-all error:", err);
+    res.status(500).json({ error: "Không thể tải tất cả đáp án." });
+  }
+});
+
 async function translateChunkEnToVi(chunk: string): Promise<string> {
   const headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",

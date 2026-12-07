@@ -534,23 +534,27 @@ export function QuestionCard({
       )}
 
       {/* Explanation Panel (ONLY rendered after clicking Xem đáp án or submitting exam) */}
-      {revealResult && (
+      {revealResult && (() => {
+        const hasSelection = selected.length > 0;
+        const showPositiveBanner = isUserCorrect || !hasSelection;
+        return (
         <div
           className={`mt-5 rounded-xl border p-4 ${
-            isUserCorrect
+            showPositiveBanner
               ? "border-emerald-200 bg-emerald-50/50 dark:border-emerald-900/60 dark:bg-emerald-950/20"
               : "border-rose-200 bg-rose-50/50 dark:border-rose-900/60 dark:bg-rose-950/20"
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              {isUserCorrect ? (
+              {showPositiveBanner ? (
                 <CheckCircle2 className="h-5 w-5 text-emerald-600" />
               ) : (
                 <XCircle className="h-5 w-5 text-rose-600" />
               )}
               <span className="text-sm font-bold text-slate-900 dark:text-white">
-                {isUserCorrect ? "Chính xác!" : "Chưa chính xác"} · Đáp án đúng:{" "}
+                {hasSelection ? (isUserCorrect ? "Chính xác! · " : "Chưa chính xác · ") : ""}
+                Đáp án đúng:{" "}
                 <span className="uppercase text-emerald-700 dark:text-emerald-400">
                   {effCorrect.join(", ")}
                 </span>
@@ -776,7 +780,8 @@ export function QuestionCard({
             </div>
           )}
         </div>
-      )}
+        );
+      })()}
 
       {/* Footer source info */}
       <div className="mt-4 flex items-center justify-between text-[11px] text-slate-400">
